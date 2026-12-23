@@ -1,0 +1,350 @@
+#store hd
+0|1/2-inch x 10 ft. PEX-B Pipe in White|APOLLO|7.96|1000848589
+0|1/2-inch x 25 ft. PEX-B Pipe in White|APOLLO|14.97|1000144871
+0|1/2-inch x 100 ft. PEX-B Pipe in White|APOLLO|38.98|1000144862
+0|1/2-inch x 100 ft. PEX-B Pipe in Blue|APOLLO|38.98|1000677710
+0|1/2-inch x 25 ft. PEX-B Pipe in Blue|APOLLO|14.97|1001013606
+0|1/2-inch x 100 ft. PEX-B Pipe in Red|APOLLO|38.98|1000677711
+1|3/4-inch x 10 ft. PEX-B Pipe in White|APOLLO|8.98|1000850991
+1|3/4-inch x 25 ft. PEX-B Pipe in White|APOLLO|21.98|1000144867
+1|3/4-inch x 100 ft. PEX-B Pipe in White|APOLLO|77.97|1000144860
+1|3/4-inch x 5 ft. PEX-B Pipe in White|APOLLO|5.98|1001013602
+1|3/4-inch x 50 ft. PEX-B Pipe in Red|APOLLO|42.98|1001012294
+1|3/4-inch x 25 ft. PEX-B Pipe in Blue|APOLLO|21.98|1001012297
+2|1/2 in. Brass PEX-B Barb 90-Degree Elbow|APOLLO|2.68|1001012352
+2|1/2 inch Brass Push-to-Connect 90 Degree Elbow|SharkBite Max|11.48|1000792286
+2|1/2-inch Brass PEX-B Barb 90-Degree Elbow (10-Pack)|APOLLO|24.12|1001929127
+2|1/2-inch x 1/2-inch x 1/2-inch Brass PEX-B Barb Tee|APOLLO|3.48|1001012287
+2|90° Elbow Lead Free Brass 1/2 inch PEX Pack of 50|Aqua-Dynamic|57.98|1001712388
+2|1/2 in. Plastic PEX-B Barb 90-Degree Elbow (5-Pack)|APOLLO|9.47|1001012898
+3|1/2-inch Copper PEX Crimp Ring (25-Pack)|APOLLO|10.97|1001012689
+3|PEX Crimp Rings Copper 1/2 inch Pack of 200|Aqua-Dynamic|49.98|1001769533
+3|1/2-inch Stainless Steel PEX Barb Pinch Clamp Ring (10-Pack)|APOLLO|6.48|1001013657
+3|PEX Crimp Rings Copper 1/2 inch Pack of 1000|Aqua-Dynamic|218|1001769535
+4|1/2-inch Solder Brass Full Port Ball Valve Pack of 5|Aqua-Dynamic|31.98|1001815356
+4|1/2-inch Threaded Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|15.98|1000789584
+4|1/2-inch Solder Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|15.97|1000789760
+4|1/2-inch Solder Brass Full Port Ball Valve with Drain Pack of 3|Aqua-Dynamic|20.98|1001815359
+4|1/2 inch Brass Push-to-Connect Ball Valve|SharkBite Max|26.94|1000789731
+4|1/2 in. Brass PEX-B Barb Ball Valve|APOLLO|12.97|1001012670
+4|1/2-inch Compression x 1/2 Compression Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|25.98|1000789580
+5|3/4-inch Solder Brass Full Port Ball Valve with Drain Pack of 3|Aqua-Dynamic|31.98|1001815360
+5|3/4-inch Threaded Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|24.98|1000789583
+5|3/4-inch Solder Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|20.98|1000789759
+5|3/4 in. Brass PEX-B Barb Ball Valve with Drain and Mounting Pad|APOLLO|16.03|1001945733
+5|3/4-inch Solder Brass Full Port Ball Valve Pack of 5|Aqua-Dynamic|53.98|1001815357
+5|3/4-inch Threaded Forged Brass Full Port Ball Valve|Aqua-Dynamic|24.18|1000427713
+6|1/2 inch Brass Push-to-Connect Straight Coupling|SharkBite Max|13.68|1000791803
+6|1/2 inch Brass Push-to-Connect Tee|SharkBite Max|14.98|1000792818
+6|1/2 inch Brass Push-to-Connect End Stop|SharkBite Max|9.98|1000792772
+6|ProLock 1/2 inch Push-to-Connect Plastic Coupling Fitting|SharkBite|7.97|1001833987
+7|Copper Pipe Type M 1/2-inch x 3 Foot Straight Length|Great Lakes Copper|17.94|1000169936
+7|1/2-inch x 12 ft. Straight Length Type L Copper Pipe|Great Lakes Copper|59.97|1000124164
+7|1/2-inch x 12 ft. Copper Type M Straight Pipe|Great Lakes Copper|47.94|1000124160
+7|Copper Pipe Type M 1/2-inch x 6 Foot Straight Length|Great Lakes Copper|36.94|1000124161
+7|Copper Pipe Type L 1/2-inch x 6 Foot Straight Length|Great Lakes Copper|37.78|1000173271
+8|Fitting Copper 90 Degree Elbow 1/2 Inch Copper To Copper|Aqua-Dynamic|1.17|1000116950
+8|Fitting Copper 90 Degree Elbow 1/2 Inch Copper To Copper (25-Pack)|Aqua-Dynamic|19.98|1000818846
+8|Fitting Copper 45 Degree Elbow 1/2 Inch Copper To Copper|Aqua-Dynamic|1.78|1000116941
+8|Drop Ear Elbow 1/2 Inch Female Threaded x 1/2 Inch Solder Brass Lead Free|Aqua-Dynamic|8.72|1000792059
+8|Fitting Copper Coupling 1/2 Inch|Aqua-Dynamic|1.28|1000117461
+9|1-1/2 inch ABS Hub x Hub P-Trap Union Joint|LESSO|7.48|1000116227
+9|1.5-inch ABS Pivoting P-Trap with Cleanout|LESSO|10.97|1000160064
+9|1-1/2 In. ABS P-Trap Less C/O Hub|LESSO|6.68|1000116212
+9|2 In. ABS P-Trap Less C/O Hub|LESSO|11.28|1000116215
+9|1-1/2 inch ABS P-Trap Union Joint & C/O Hub|LESSO|7.98|1000114130
+9|1-1/2" P-Trap with 1-1/4" Reducing Washer, Direct Connection, Plastic|Oatey|16.98|1001848090
+10|118 mL ABS Cement in Yellow|Oatey|8.12|1000118510
+10|236 mL ABS Cement Yellow|Oatey|11.99|1000118513
+10|946 mL ABS Cement Yellow|Oatey|19.94|1000425120
+10|236 mL Cleaner / ABS Handipack|Oatey|20.35|1000820663
+11|Pipe Thread Sealant Tape|Husky|1.48|1000841553
+11|1/2-inch x 520-inch Thread Seal Tape|Orbit|2.22|1000743745
+11|1/2 inch x 480 inch White Tape|Masters|0.98|1000153549
+11|1/2-inch x 480-inch White PTFE Tape High Density (Pack of 10)|Aqua-Dynamic|9.98|1001790088
+11|1/2 inch x 480 inch Yellow T-Tape (gas)|Masters|9.47|1000421129
+12|Toilet Wax Bowl Ring with Sleeve and 2.25-inch Brass Bolts|Oatey|14.48|1000430244
+12|Extension Toilet Wax Ring With Sleeve & 3 Inch Brass Bolts|Oatey|27.97|1000430245
+12|Jumbo Reinforced Flanged Wax Gasket|Oatey|8.24|1000837166
+12|WaxFree Seal Kit|Korky|19.98|1001034712
+12|Toilet Bowl Wax Ring with Flange (3-Pack)|Oatey|12.47|1000837167
+12|Perfect Seal Toilet Wax Ring with Bolts|Danco|21.98|1000798663
+12|Wax Bowl Ring|Pro-Kit|3.28|1000118445
+13|400A Universal Toilet Tank Fill Valve|Fluidmaster|18.98|1000131456
+13|PerforMax Fill Valve|Fluidmaster|25.98|1001617702
+13|400ACN Universal Toilet Fill Valve (3-Pack)|Fluidmaster|44.98|1000667410
+13|Quiet-Fill Platinum Fill Valve|Korky|24.37|1000838066
+13|2-Piece Universal Toilet Repair Kit - Fill Valve and Flapper|Fluidmaster|29.98|1000181462
+13|QuietFill Toilet Fill Valve|Korky|19.98|1001695406
+14|2 inch Universal PerforMAX Toilet Flapper with Microban|Fluidmaster|12.98|1000110879
+14|Ultra Saver Flapper|Korky|16.47|1000838063
+14|Universal 3" Flapper|Fluidmaster|17.98|1001692629
+14|3-inch Universal Toilet Tank Flapper|Korky|27.53|1000839478
+14|Coast Tank Flapper|MOEN|7.98|1000514847
+14|Universal Tank Flapper - 3 Way|MOEN|8.58|1000514856
+15|3/8-inch Comp x 1/2-inch FIP x 16-inch Stainless Steel Faucet Connector|Aqua-Dynamic|5.74|1000777337
+15|3/8-inch Comp x 1/2-inch FIP x 20-inch Stainless Steel Faucet Connector|Aqua-Dynamic|6.68|1000777254
+15|3/8-inch Comp x 1/2-inch FIP x 12-inch Stainless Steel Faucet Connector|Aqua-Dynamic|4.28|1000777253
+15|3/8-inch Comp x 1/2-inch FIP x 30-inch Stainless Steel Faucet Connector|Aqua-Dynamic|10.74|1000777701
+15|3/8-inch Copper x 3/8-inch Comp x 12-inch Stainless Steel Faucet Connector|Aqua-Dynamic|5.94|1000847756
+16|6 ft Braided Stainless Steel Washer Fill Hoses (2-Pack)|Smart Choice|48|1001847523
+16|3/4 x 3/4 x 72-inch Stainless Steel Washing Machine Connector (2-Pack)|Aqua-Dynamic|26.98|1001022670
+16|3/4 x 3/4 x 60-inch Stainless Steel Washing Machine Connector (2-Pack)|Aqua-Dynamic|26.98|1001023502
+16|Washing Machine Filler Hose - 8 ft Rubber|MOEN|29.68|1000514475
+16|Washing Machine Filler Hose - 5 ft Rubber|MOEN|15.36|1000514476
+16|Washing Machine Connector Kit|Flex-Connect|37.15|1000729491
+17|Adler Pull Down Kitchen Faucet in Spot Resist Stainless|MOEN|224|1001512508
+17|Fairbury 2S Single Handle Pull-Down Kitchen Faucet, Polished Chrome|American Standard|128|1001605339
+17|Medina Single Handle Pullout Kitchen Faucet with PowerClean|MOEN|180|1001036960
+17|Nicoli Single-Handle Pull-Down Kitchen Faucet, Stainless|Delta|199|1001936117
+17|Maximillion 1-Handle Pull Down Kitchen Faucet, Chrome|Pfister|149|1001907601
+17|Mali Pull Down Kitchen Faucet in Chrome|MOEN|198|1001625147
+18|1/3 HP Reinforced Thermoplastic Pedestal Sump Pump|Everbilt|129|1000150640
+18|1/2 HP Plastic Sump Pump w/ Tethered Float Switch|Everbilt|249|1000425911
+18|1/3 HP Aluminum Sump Pump w/ Vertical Switch|Everbilt|238|1000143220
+18|1/2 HP Big Combination Sump Pump System with Backup|Basement Watchdog|689|1001050193
+18|1/3 HP Submersible Utility Pump with 25 ft Hose|Everbilt|148|1001931079
+18|1/6 HP Portable Submersible Utility Pump|Everbilt|109|1000668924
+19|39 Gallon (178L) 6 Year 3kW Electric Water Heater|Rheem|679|1000792307
+19|Performance Plus 39 Gallon (178L) 9 Year 3.8kW Electric Water Heater|Rheem|779|1000792899
+19|Performance 50 Gallon (189L) 6 Year 40,000 BTU Natural Gas Water Heater|Rheem|1199|1000792347
+19|Performance Platinum 40 Gallon (151L) 12 Year 40,000 BTU Gas Water Heater|Rheem|1249|1000792346
+19|Performance 50 Gallon (189L) 36,000 BTU Power Vent Gas Water Heater|Rheem|1619|1000792787
+19|Performance Plus 63 Gallon (285L) 9 Year 4.5kW Electric Water Heater|Rheem|999|1000793062
+#store rona
+0|White PEX Tubing 1/2-in x 10-ft|WATERLINE|9.89|15875260
+0|Waterline 1/2-in x 4-ft Blue PEX Tubing|WATERLINE|3.99|15875381
+0|SteamWay Super Flex PEX Pipe 1/2-in x 100-ft - Blue|STEAMWAY|71.99|332087240
+0|Waterline 1/2-in x 4-ft Red PEX Tubing|WATERLINE|3.99|15875409
+1|White PEX Tubing 3/4-in x 10-ft|WATERLINE|11.19|15875261
+1|Waterline 3/4-in x 4-ft White PEX Tubing|WATERLINE|5.39|15875411
+1|SteamWay PEX Pipe 3/4-in x 50-ft - Blue|STEAMWAY|39.5|332087238
+2|Waterline 1/2-in 90-degree PEX Elbow|WATERLINE|2.69|1159190
+2|Waterline 25-Pack 1/2-in PEX Elbows|WATERLINE|33.29|1587124
+2|90° PEX Elbow 1/2 in. (poly-alloy)|BOW|2.19|00305431
+2|0.5-in 90-dg CPVC/PEX Drop Elbow|WATERLINE|8.29|15875225
+2|Pex-Ready 1/2-in x 1/2-in x 1/2-in Tee|PEX-READY|3.69|1159195
+3|0.5-in PEX Crimp Ring (bag)|WATERLINE|44.29|15875218
+3|Waterline CrimpRite Rings PEX Black 1/2-in 10/Pack|WATERLINE|5.39|15875139
+3|0.5-in PEX Crimp Ring (bag)|WATERLINE|39.49|15875249
+3|Waterline 6-Pack 1/2-in PEX Stainless Steel Clamps|WATERLINE|4.99|15875180
+3|PEX Pipe Clamp 1/2" - Box of 50 - Stainless Steel|SURLOK|28.19|15875132
+4|Ball Valve - Forged-Brass Solder Ends - 1/2''|AQUA-DYNAMIC|16.19|01735367
+4|PVC Straight Ball Valve|AQUA-DYNAMIC|6.29|0173123
+4|Ball Valve with Straight Handle - Forged Brass - 1/2''|AQUA-DYNAMIC|15.19|01735352
+4|Waterline 1/2-in Ball Valve with Lever Handle|WATERLINE|27.19|15875302
+5|Ball Valve - Straight Handle - Forged Brass - 3/4" Threaded|AQUA-DYNAMIC|24.19|01735384
+5|Ball Valve with Drain - Forged Brass - 3/4"|AQUA-DYNAMIC|32.99|01735370
+5|Ball Valve - Forged Brass Compression Ends - 3/4"|AQUA-DYNAMIC|30.49|01735366
+5|Ball Valve - Forged-Brass Solder Ends - 3/4''|AQUA-DYNAMIC|23.29|01735382
+5|Waterline PEX 3/4-in Full Port Valve with Lever Handle|WATERLINE|19.99|15875191
+5|Waterline 3/4-in Ball Valve with Lever|WATERLINE|41.49|15875301
+6|AMERICAN VALVE 1/2-in Coupling CPVC Fitting|AMERICAN VALVE|4.79|32105156
+6|PEX Coupling 3/4 x 1/2" Poly-alloy|BOW|2.29|00305459
+6|Black Iron Coupling - 1/2"|AQUA-DYNAMIC|3.49|0173770
+7|M Type Copper Pipe 6-ft x 1/2-in|GREAT LAKES COPPER|35.99|0144015
+7|L-Type Copper Pipe 1/2-in x 6-ft|GREAT LAKES COPPER|36.99|0144013
+8|Bow 90-degree Copper Elbow - 1/2-in|BOW|1.29|00305617
+8|Bow 90-degree 1/2-in Copper Elbow|BOW|2.49|00305557
+8|Bow Copper 90° Elbow - 1/2-inch - 5-Pack|BOW|6.19|00305540
+8|Bow 90-degree Drop Ear Copper Elbow - 1/2-in|BOW|7.89|00305589
+8|Bow 90-degree CF Copper Drop Ear Elbow - 1/2-in|BOW|8.99|00305548
+9|IPEX 1 1/2-in Black ABS DWV P-Trap H x H|IPEX|6.89|00685851
+9|IPEX 1 1/2-in ABS DWV Pivoting P-Trap Union with Cleanout|IPEX|11.59|0081029
+9|IPEX 1.5-in ABS DWV Hub P-Trap with Cleanout/Union|IPEX|8.89|00685856
+9|IPEX 1 1/2-in ABS DWV Pivoting P-Trap Union Hub|IPEX|8.49|00685864
+9|IPEX 1 1/2-in ABS DWV P-Trap with Cleanout H x H|IPEX|10.29|00685853
+10|Oatey Yellow Medium-Bodied ABS Cement - 118 mL|OATEY|9.89|11205254
+10|ABS Cement - Medium-bodied - Yellow - 237 mL|OATEY|14.99|11205255
+10|ABS Cement - Medium Bodied - Yellow - 946 mL|OATEY|21.99|11205257
+10|Oatey ABS Cement and Cleaner Pack|OATEY|23.19|11205283
+11|Waterlines PTFE Tape|OATEY|4.69|1120036
+11|VALU+ Thread Seal Tape 1/2-in x 480-in - White|VALU+|1.09|11205311
+11|Belanger 0.5-in x 40-ft Thread Sealing Tape|BELANGER|1.09|1236365
+11|Oatey 1/2-in x 21.8 ft White Seal Tape|OATEY|3.29|11205236
+12|Oatey Johni-Ring Wax Ring with Sleeve - 3-in or 4-in|OATEY|13.19|11205246
+12|Oatey Hercules Johni-Ring 4-in Reinforced Wax Gasket|OATEY|16.19|11205243
+12|Oatey Johni-Ring Jumbo 4-in Wax Ring|OATEY|10.49|11205244
+12|Oatey Wax Ring with Flange - 3-in or 4-in - 3-Pack|OATEY|8.99|11205289
+12|Oatey Johni-Ring Wax 4-in Wax Gasket|OATEY|4.09|11205242
+13|Fluidmaster 400A Universal Toilet Fill Valve|FLUIDMASTER|19.29|0355007
+13|Fluidmaster 400H Performax Toilet Fill Valve|FLUIDMASTER|33.29|20345016
+13|Korky QuietFill Toilet Valve - Universal|KORKY|25.19|7365001
+13|KOHLER Silent Fill Toilet Valve Kit|KOHLER|35.99|332045134
+13|Fluidmaster 3-Pack Fill Valve|FLUIDMASTER|52.49|20345014
+14|Master Plumber Toilet Flapper - Universal Fit - Rubber|MASTER PLUMBER|9.79|6784094
+14|Master Plumber Toilet Flapper - Chemical Resistant - Rustproof Chain|MASTER PLUMBER|9.89|6784180
+14|Master Plumber Toilet Flapper - Vinyl - 3-in|MASTER PLUMBER|15.59|67845609
+14|Fluidmaster Toilet Tank Flapper - Universal|FLUIDMASTER|16.19|0355022
+14|Korky 3-in Red Rubber Toilet Flapper|KORKY|12.2|30738437
+15|Flexible Connector for Faucet - Stainless Steel|AQUA-DYNAMIC|4.69|0173154
+15|Aqua Dynamic 1/2-in x 3/8-in x 20-in Stainless Faucet Connector|AQUA-DYNAMIC|7.39|0173155
+15|Aqua-Dynamic Faucet Connector - 3/8-in Comp x 1/2-in FIP|AQUA-DYNAMIC|11.49|01735589
+15|Aqua Dynamic 12-in x 1/2-in Stainless Steel Connector|AQUA-DYNAMIC|6.79|0173025
+15|Aqua-Dynamic Braided SS Connector 3/8 x 1/2 x 30-in|AQUA-DYNAMIC|11.99|01735339
+16|Whirlpool Washer Fill Hoses - 4-ft - PEX - Pack of 2|WHIRLPOOL|12.99|30006594
+16|VALU+ Set of 2 PVC Washing Machine Hoses - 72-in|VALU+|21.19|91875000
+16|Aqua Dynamic Stainless Steel Washing Machine Connector Kit|AQUA-DYNAMIC|29.69|01735577
+16|Flexible Washer Connector 3/4" x 60" - Pack of 2|AQUA-DYNAMIC|29.69|01735496
+16|UV Hot and Cold Washing Machine Connection Kit with Elbows|UV|25.99|330656521
+17|MOEN Joric 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|180|15025987
+17|BYH Reach 1-Handle Pull-Down Kitchen Faucet - Brushed Nickel|BYH|68.85|332105015
+17|Cantrio Koncepts Pull-Down Dual-Spray Kitchen Faucet - Brushed Gold|CANTRIO KONCEPTS|125.3|332114800
+17|MOEN Adler 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|159|15025803
+17|MOEN Arlia 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|289.99|15025990
+18|Zoeller Pro 1/3-HP Cast Iron Submersible Sump Pump|ZOELLER|434.99|83645003
+18|Burcam Column Sump Pump - 1/3 hp - 115 V|BURCAM|137.99|0668090
+18|Zoeller Pro 1/2-HP Cast Iron Vertical Switch Sump Pump|ZOELLER|424.99|83645006
+18|Zoeller Basement Sentry Battery Backup Combo Sump Pump|ZOELLER|1059.99|83645009
+18|Burcam 1/4-HP Thermoplastic Submersible Sump Pump|BURCAM|199.99|56595021
+#store ct
+0|Waterline Flexible Lightweight PEX Pipe, White, 1/2-in x 50-ft||29.99|waterline-flexible-lightweight-pex-pipe-white-1-2-in-x-50-ft-0631424p
+0|Waterline PEX Plumbing Pipe, Blue, 1/2-in x 100-ft||39.99|waterline-pex-plumbing-pipe-blue-1-2-in-x-100-ft-1-2-cm-x-30-48-m-0632564p
+0|Waterline Flexible Strong PEX Pipe, White, 1/2-in x 100-ft||39.99|waterline-flexible-strong-pex-pipe-white-1-2-in-x-100-ft-0632562p
+0|Waterline Flexible Lightweight PEX Pipe, White, 1/2-in x 4-ft||3.99|waterline-flexible-lightweight-pex-pipe-white-1-2-in-x-4-ft-0631419p
+1|Waterline Flexible Strong PEX Pipe, White, 3/4-in x 10-ft||14.99|waterline-flexible-strong-pex-pipe-white-3-4-in-x-10-ft-0632567p
+1|Waterline PEX Plumbing Pipe, White, 3/4-in x 50-ft||52.99|waterline-pex-plumbing-pipe-white-3-4-in-x-50-ft-1-9-cm-x-15-24-m-0632568p
+1|Waterline Flexible Strong PEX Pipe, White, 3/4-in x 4-ft||6.49|waterline-flexible-strong-pex-pipe-white-3-4-in-x-4-ft-0632565p
+2|Waterline Solid Brass 90-Degree Elbow for PEX Pipes, 1/2-in, 25-pk||32.99|waterline-solid-brass-90-degree-elbow-for-pex-pipes-1-2-in-25-pk-0631411p
+2|Waterline Solid Brass 90-Degree Elbow for PEX Pipes, 1/2-in||2.79|waterline-solid-brass-90-degree-elbow-for-pex-pipes-1-2-in-0631461p
+2|Waterline PEX Poly 90-Degree Elbow, 1/2-in||1.69|waterline-pex-poly-pipe-with-90-degree-elbow-1-2-in-0631786p
+2|Waterline Push N' Connect 90-Degree Elbow, 1/2-in, 4-pk||24.99|waterline-push-n-connect-90-degree-elbow-1-2-in-4-pk-0631924p
+3|Waterline Copper Crimp Ring for PEX Fittings, 1/2-in, 6-pk||3.29|waterline-copper-crimp-ring-for-pex-fittings-1-2-in-6-pk-0632547p
+3|Waterline Copper Crimp Ring for PEX Fittings, 1/2-in, 100-pk||42.99|waterline-copper-crimp-ring-for-pex-fittings-1-2-in-100-pk-0632535p
+3|Waterline Cinch Clamp, for PEX Pipes, 1/2-in, 6-pk||3.99|waterline-cinch-clamp-for-pex-pipes-1-2-in-6-pk-0631403p
+3|Waterline Stainless Steel Clamp for PEX Pipes, 1/2-in, 50-pk||25.99|waterline-stainless-steel-clamp-for-pex-pipes-1-2-in-50-pk-0632537p
+4|Aqua-Dynamic Brass Full Port Ball Valve, Assorted Sizes||14.99|aqua-dynamic-brass-full-port-ball-valve-assorted-sizes-0633770p
+4|Aqua-Dynamic Brass Solder Full Port Ball Valve, Assorted Sizes||15.99|aqua-dynamic-brass-solder-full-port-ball-valve-assorted-sizes-0633775p
+6|Waterline Push N' Connect Straight Coupling, 1/2-in||13.99|waterline-push-n-connect-straight-coupling-1-2-in-0631800p
+6|Waterline Push N' Connect Polybutylene Coupling, 1/2 x 1/2-in||8.49|waterline-push-n-connect-polybutylene-coupling-1-2-x-1-2-in-0632559p
+6|Waterline Push'NConnect EconoPack Coupling Set, 1/2-in, 4-pk||22.99|waterline-push-nconnect-econopack-coupling-set-1-2-in-1-27-cm-4-pk-0631937p
+7|Great Lakes Copper Type M Copper Pipe, 1/2-in x 12-ft||29.93|great-lakes-copper-type-m-thin-wall-copper-pipe-1-2-in-x-12-ft-0631023p
+7|Great Lakes Copper Type M Copper Pipe, 1/2-in x 4-ft||29.99|great-lakes-copper-type-m-copper-pipe-1-2-in-x-4-ft-0631007p
+7|Great Lakes Copper Type L Copper Pipe, 1/2-in x 4-ft||37.99|great-lakes-copper-type-l-copper-pipe-1-2-in-x-4-ft-0631006p
+8|Bow Copper 90-Degree Elbow Pro-Pack, 1/2-in, 40-pk||59.99|bow-copper-90-degree-elbow-fitting-pro-pack-1-2-in-40-pk-0632785p
+8|Bow Copper 90-Degree Drop Ear Elbow to FIP, 1/2-in||8.49|bow-copper-90-degree-elbow-drop-ear-to-female-thread-pipe-1-2-in-0631230p
+8|Bow Copper 90-Degree Elbow, Assorted Sizes||1.69|bow-copper-90-degree-elbow-assorted-sizes-0631212p
+9|Bow ABS P-Trap Without Clean-Out, 1-1/2-in||6.29|bow-abs-p-trap-without-clean-out-for-sewer-and-drainage-fitting-1-1-2-in-0632061p
+9|Bow ABS/DWV Adjustable P-Trap with Clean Out, Assorted Sizes||9.99|bow-abs-dwv-adjustable-p-trap-adapter-with-clean-out-black-assorted-sizes-0632371p
+9|Bow ABS P-Trap Adapter with Clean-Out, 2-in||16.99|bow-abs-p-trap-adapter-with-clean-out-fitting-2-in-0632375p
+10|Oatey Premium Grade ABS Cement, Yellow, 118-mL||7.99|oatey-premium-grade-abs-cement-yellow-118-ml-0630892p
+10|Oatey Premium Grade ABS Cement, Yellow, 237-mL||11.49|oatey-premium-grade-abs-cement-yellow-237-ml-0639950p
+10|Oatey Cleaner/ABS Handy Pack, 118-mL||14.99|oatey-cleaner-abs-handy-pack-118-ml-0630899p
+11|PlumbShop Teflon Thread Seal Tape, 1/2 x 480-in||1.79|plumbshop-plumber-s-teflon-thread-seal-tape-1-2-x-480-in-0630018p
+11|PlumbShop Teflon Thread Seal Tape, 1/2 x 300-in||2.09|plumbshop-plumber-s-teflon-thread-seal-tape-1-2-x-300-in-0630091p
+11|PlumbShop Plumber's Tape, 3/4 x 300-in||2.59|plumbshop-plumber-s-tape-3-4-x-300-in-0630089p
+11|PlumbShop Pipe Thread Dope with PTFE, 1 oz||5.99|plumbshop-pipe-thread-dope-tube-with-ptfe-1oz-1-pk-0630878p
+12|PlumbShop Thick Bowl Wax Gasket with Sleeve||7.99|plumbshop-thick-bowl-wax-gasket-with-sleeve-0630578p
+12|PlumbShop Toilet Wax Ring with Sleeve, 3 or 4-in||2.99|plumbshop-toilet-wax-sealing-ring-with-sleeve-for-3-or-4-in-waste-pipes-0630540p
+12|Korky WaxFREE Toilet Seal & Bolts||19.99|korky-waxfree-toilet-seal-bolts-0632502p
+12|Fluidmaster Better Than Wax Toilet Gasket Kit||15.99|fluildmaster-better-than-wax-toilet-gasket-kit-0630571p
+13|Fluidmaster 400ACP4 Universal Fill Valve||23.99|fluidmaster-400acp4-universal-fill-valve-0630567p
+13|Korky QuietFILL Platinum Fill Valve||23.99|korky-quietfill-platinum-fill-toilet-valve-0630559p
+13|Fluidmaster Performax High Refill Rate Fill Valve||32.99|fluidmaster-performax-high-refill-rate-fill-valve-0635271p
+13|Korky Genuine TOTO Universal Fill Valve||39.99|korky-genuine-toto-universal-fill-valve-0630566p
+14|PlumbShop Toilet Flapper||7.99|plumbshop-toilet-flapper-0632964p
+14|Fluidmaster PerforMAX Adjustable Toilet Flapper, 2-in||15.99|fluildmaster-performax-adjustable-toilet-flapper-2-in-0630570p
+14|Fluidmaster Universal Adjustable Toilet Flapper, 3-in||17.99|fluidmaster-universal-adjustable-toilet-flapper-3-in-diameter-0636353p
+14|PlumbShop Hornet Toilet Flapper, 2-in||10.99|plumbshop-hornet-toilet-flapper-2-in-1-pk-0632998p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 12-in||6.29|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-12-in-0630740p
+15|PlumbShop SS Faucet Connector, 3/8 Comp x 3/8 Comp x 12-in||9.29|plumbshop-stainless-steel-faucet-connector-3-8-in-comp-x-3-8-in-comp-x-12-in-0630849p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 16-in||6.49|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-16-in-0630850p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 20-in||8.29|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-20-in-0630741p
+16|Waterline Braided Washing Machine Supply Kit with Elbows, 60-in||29.99|waterline-braided-universal-washing-machine-supply-kit-with-elbow-inlets-60-in-152-4-cm-0630859p
+16|PlumbShop Rubber Washing Machine Hose, 60-in, 2-pk||27.99|plumbshop-rubber-colour-coded-washing-machine-hose-3-8-x-60-in-2-pk-0630781p
+16|PlumbShop Stainless Steel Washing Machine Hose, 48-in||23.99|plumbshop-high-pressure-stainless-steel-washing-machine-hose-48-in-0630777p
+16|PlumbShop PVC Washing Machine Connector, 3/4-in x 6-ft||12.99|plumbshop-high-pressure-pvc-washing-machine-connector-black-3-4-in-x-6-ft-0630751p
+17|Danze Jasper Pull Down Kitchen Faucet, Stainless Steel||99.99|danze-jasper-single-handle-pull-down-kitchen-faucet-stainless-steel-0639841p
+17|Danze Terrazo Pull Down Kitchen Faucet, Stainless Steel||79.99|danze-terrazo-single-handle-pull-down-kitchen-faucet-stainless-steel-0633351p
+17|Pfister Modern Pull-Down Kitchen Faucet, Stainless Steel||269.99|pfister-modern-pull-down-kitchen-faucet-stainless-steel-0636456p
+17|Danze Terrazo Pull Down Kitchen Faucet, Matte Black||89.99|danze-terrazo-1-handle-pull-down-kitchen-faucet-matte-black-0634839p
+18|Mastercraft 1/3-HP Sump Pump with Vertical Switch||199.99|mastercraft-1-3-hp-electric-sump-pump-with-vertical-switch-0623404p
+18|Mastercraft 1/3-HP Cast-Iron Column Sump Pump||149.99|mastercraft-1-3-hpcast-iron-column-electric-sump-pump-0623585p
+18|Mastercraft 1/3-HP Cast-Iron Submersible Sump Pump, Tethered Switch||179.99|mastercraft-1-3-hp-cast-iron-submersible-electric-sump-pump-with-tethered-switch-0623584p
+18|Mastercraft 1/4-HP Submersible Sump Pump||154.99|mastercraft-1-4-hp-submersible-electric-sump-pump-0623579p
+18|Mastercraft 1/5-HP Submersible Utility Pump||79.99|mastercraft-1-5-hp-submersible-electric-utility-pump-0624146p
+19|GSW Top-Entry Electric Water Heater, 3000W, 182 L (40 gal)||699.99|gsw-g650sde-30-top-entry-electric-water-heater-3000w-240v-182-l-metallic-0630338p
+19|GSW Space Saver Electric Water Heater, 3000W, 182 L (40 gal)||599.99|gsw-ss650sde-30-space-saver-electric-water-heater-3000w-240v-182-l-metallic-0631290p
+19|GSW Bottom-Entry Electric Water Heater, 3000W, 182 L (40 gal)||679.99|gsw-g650sdeb-30-3000w-182-l-bottom-entry-electric-water-heater-0630141p
+#store sheret
+0|1/2" Vipert PEX White Pipe (per ft)|CB Supplies|0.47|155790
+0|1/2" AquaPEX White Pipe, 20' length (per ft)|Uponor|0.75|133106
+0|1/2" AquaPEX White Pipe, 300' coil (per ft)|Uponor|0.68|133098
+0|1/2" Vipert PEX Red Pipe (per ft)|CB Supplies|0.47|202969
+0|1/2" Vipert PEX Blue Pipe (per ft)|CB Supplies|0.47|202966
+1|3/4" Vipert PEX White Pipe (per ft)|CB Supplies|0.86|202974
+1|3/4" AquaPEX White Pipe, 20' length (per ft)|Uponor|1.48|133107
+1|3/4" Vipert PEX White Pipe, 100' coil (per ft)|CB Supplies|0.91|202956
+1|3/4" Vipert PEX Blue Pipe (per ft)|CB Supplies|0.91|202968
+2|1/2" PEX Brass 90 Elbow|CB Supplies|2.24|879938
+2|1/2" ProPEX EP 90 Elbow|Uponor|2.79|133192
+2|1/2" PEX Poly-Alloy 90 Elbow|CB Supplies|0.8|156086
+2|1/2" PEX x FPT Brass Drop Ear 90 Elbow|CB Supplies|7.85|879960
+2|1/2" PEX PPSU Cold Expansion 90 Elbow|CB Supplies|2.18|1488542
+3|1/2" PEX Copper Crimp Ring (each)|CB Supplies|0.55|202984
+3|1/2" CrimpRite Ring (each)|Lyn Car|0.44|1206859
+4|1/2" PEX Brass Ball Valve w/ Wing Handle|Kvc|7.56|973962
+4|1/2" PEX-Crimp Brass Mini Ball Valve w/ Wing Handle|M. A. Stewart|9.08|148302
+4|1/2" FIP Brass Ball Valve 600WOG|M. A. Stewart|14.35|2132640
+4|1/2" EZPress PEX Brass Ball Valve 400WOG|M. A. Stewart|15.62|144019
+4|1/2" FPT Brass CSA Gas Valve w/ Lever|M. A. Stewart|11.77|186652
+5|3/4" PEX Brass Ball Valve w/ Wing Handle|Kvc|10.37|973963
+5|3/4" PEX-Crimp Brass Mini Ball Valve w/ Wing Handle|M. A. Stewart|12.74|148304
+5|3/4" FIP Brass Ball Valve 600WOG|M. A. Stewart|21.1|2132641
+5|3/4" FIP Brass Full Port Ball Valve 600WOG|Kvc|17.95|1315305
+5|3/4" EZPress PEX Brass Ball Valve 400WOG|M. A. Stewart|19.51|144020
+6|1/2" x 1/2" SharkBite Max Coupling|Sharkbite|12.8|2697076
+6|1/2" x 1/2" SharkBite Max Slip Coupling|Sharkbite|26.51|2683449
+6|1/2" PB x 1/2" CTS SharkBite Max Transition Coupling|Sharkbite|18.54|2688292
+6|1/2" SharkBite CTS x PVC Sch. 40 Transition Coupling|Sharkbite|15.13|315164
+7|1/2" Type L Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|5.55|149017
+7|1/2" Type M Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|4.22|149007
+7|1/2" Type K Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|7.9|149049
+8|1/2" Wrot Copper 90 Elbow|CB Supplies|1.59|149101
+8|1/2" Wrot Copper 45 Elbow|CB Supplies|2.27|149125
+8|1/2" Wrot Copper Street 90 Elbow|CB Supplies|2.34|149110
+8|1/2" Cop x FPT Cast Copper Drop Ear 90 Elbow|CB Supplies|6.99|199681
+9|1-1/2" Hub ABS Sol Weld P-Trap|Canplas|5.99|152127
+9|1-1/2" Hub ABS P-Trap w/ Cleanout & Plug|Canplas|7.2|152123
+9|1-1/2" Hub ABS P-Trap w/ Union Connection|Canplas|7.73|152145
+9|1-1/2" Hub ABS P-Trap w/ Union & Cleanout|Canplas|7.88|152148
+10|118 mL ABS Cement Yellow|Schwartz|5.53|1794078
+10|236 mL ABS Cement Yellow|Schwartz|8.4|1794079
+10|473 mL ABS Cement Yellow|Schwartz|16.07|1794080
+10|946 mL ABS Cement Yellow|Schwartz|26.39|1794081
+11|12mm x 12m White Teflon Tape|Lyn Car|1.41|2684730
+11|12mm x 12m Pink Teflon Tape|Lyn Car|2.83|2684731
+11|12mm x 12m Yellow Teflon Gas Tape|Lyn Car|4.55|2684732
+12|Heavy Duty Wax Bowl Ring|OATEY|2.84|136396
+12|Kantleak Heavy Duty Wax Ring with Sleeve|OATEY|3.42|136397
+12|Maxwax Wax Bowl Ring|OATEY|5.6|136398
+12|Wax Free Toilet Seal|Fernco|10.83|142211
+13|Fill Valve|FLUIDMASTER|21.37|945875
+13|Fill Valve with Brass Shank|FLUIDMASTER|32.93|945876
+13|Universal Toilet Fill Valve|FLUIDMASTER|35.41|1016494
+13|KORKY 528 Universal Fill Valve|Korky|23.9|1203743
+13|Universal All-In-One Toilet Repair Kit (Fill Valve + Flapper)|FLUIDMASTER|55.13|1703659
+14|Hornet Universal Long Life Rubber Flapper|Master Plumber|8.54|17303
+14|Hornet 3" Long Life Flapper|Master Plumber|11.12|17079
+14|Universal Toilet Flapper|FLUIDMASTER|28.13|2144603
+14|Replacement Flapper for TOTO 3" Flush Valve|Toto|29.99|266627
+16|60" Flexible Washing Machine Connector 3/4" FHT|FLUIDMASTER|16.5|134987
+16|60" Flexible Washing Machine Connector 3/4" FHT|Lyn Car|21.06|1207959
+16|48" Flexible Washing Machine Connector 3/4" FHT|Lyn Car|20.36|1207958
+16|5' High Pressure Washing Machine Hose|Master Plumber|17.42|17249
+17|Chateau Kitchen Faucet|Moen|138.99|758
+17|Cast Brass Single Lever Kitchen Faucet|Chicago Faucet|374.66|618946
+18|Battery Backup Emergency Sump Pump System|Liberty Pumps|588.75|132534
+19|40 USG Natural Gas Atmospheric 40,000 Btu Water Heater|John Wood|1416.02|197091
+19|48 USG Electric 3000W Water Heater|John Wood|1248.02|197953
+#store robinson
+13|Silent Fill Toilet Valve Kit|Kohler|35.8|silent-fill-toilet-valve-kit
+13|Adjustable Fill Valve Kit|Kohler|37.6|adjustable-fill-valve-kit
+14|Flapper for Two-Piece Toilets with Class Five Technology|Kohler|22.2|flapper-for-two-piece-toilets-with-class-five-technology
+14|Flapper for One-Piece Toilets with Class Five Technology|Kohler|23.1|flapper-for-one-piece-toilets-with-class-five-technology
+14|Shark Fin Toilet Flapper|Kohler|19.85|shark-fin-toilet-flapper
+14|Flapper (Hinge)|Kohler|16.05|flapper-hinge
+17|Azure Pull Down Kitchen Faucet with 1-Jet Spray|Riobel|442|azure-pull-down-kitchen-faucet-with-1-jet-spray
+17|Studio Pull Down Kitchen Faucet|Aquabrass|269|studio-pull-down-kitchen-faucet
+17|Arte H16 Kitchen Faucet with Pull Down Spray|Baril|611|arte-h16-high-single-hole-kitchen-faucet-with-pull-down-spray
+17|Concetto Pull Out Kitchen Faucet, High Spout|Grohe|650|concetto-pull-out-kitchen-faucet-high-spout

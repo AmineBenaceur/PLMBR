@@ -139,7 +139,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
   <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
   <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
   <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
-  <p id="meta">Prices checked Dec 20, 2026</p>
+  <p id="meta">Prices checked Dec 23, 2026, 6:47 AM</p>
 </div></header>
 <nav class="tabs" aria-label="Views">
   <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
@@ -308,7 +308,7 @@ function render(){
     }).join("")||`<p class="empty">No prices for that search.</p>`;
   }else{
     V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p></div>`).join("")}</div>
-    <p class="note">${items.length} prices collected on Dec 20, 2026 from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+    <p class="note">${items.length} prices checked Dec 23, 2026, 6:47 AM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
   }
   const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
 }
@@ -337,7 +337,7 @@ $("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 $("store").addEventListener("change",e=>{S.store=e.target.value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
-$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 20, 2026`;
+$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 23, 2026, 6:47 AM`;
 render();
 }
 </script>

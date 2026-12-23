@@ -58,6 +58,10 @@ main{padding:20px 16px 40px}
 .item.sel{border-color:var(--pri)}
 .item .hd{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .item .ph{width:64px;height:64px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.item .loc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:6px}
+.item .loc a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:28px}
+.item .loc a:hover{color:var(--pri)}
+.item .loc .i{width:14px;height:14px;flex:none}
 .item .war{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--acc,#c2410c)}
 .item .nm{font-weight:700;font-size:15px;line-height:1.3}
 .item .br{font-size:13px;color:var(--mute);margin-top:2px}
@@ -136,13 +140,15 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 <header><div class="wrap">
   <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
   <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
   <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
-  <p id="meta">Prices checked Dec 23, 2026, 6:47 AM</p>
+  <p id="meta">Prices checked Dec 23, 2026, 4:00 PM</p>
 </div></header>
 <nav class="tabs" aria-label="Views">
   <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
@@ -175,11 +181,11 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 {
 const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters","Tankless water heaters","Air conditioners","Furnaces","Boilers","Water softeners","Pressure reducing valves","Expansion tanks","Whole-house water filters","Backflow & check valves","Quarter-turn shut-off valves","Water hammer arresters","Frost-free hose bibs","Shower valves","Toilets","Garbage disposals","Gas flex connectors","Thermostats","Furnace filters","ABS pipe","Pipe insulation","Pipe hangers & straps","Solder","Soldering flux","Propane torches","Pipe cutters","PEX crimp tools","Pipe wrenches","Drain augers & snakes","Plungers","Pipe dope & sealants"];
 const STORES={
- hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",url:id=>"https://www.homedepot.ca/search?q="+id},
- rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",url:id=>"https://www.rona.ca/en/search?q="+id},
- ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
- sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
- robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",url:id=>"https://www.robinsonco.ca/products/"+id}
+ hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",addr:"1818 16 Ave NW, Calgary T2M 0L8",tel:"403-284-7925",pro:"Pro Desk 403-284-7928",img:id=>"https://images.homedepot.ca/productimages/p_"+id+".jpg",url:id=>"https://www.homedepot.ca/search?q="+id},
+ rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",addr:"2909 Sunridge Way NE, Calgary T1Y 7K7",tel:"403-277-0044",img:id=>"https://cdn.rona.ca/images/"+id+"_M.jpg",url:id=>"https://www.rona.ca/en/search?q="+id},
+ ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",addr:"Pacific Place, 3516 8 Ave NE, Calgary T2A 6K5",tel:"403-248-6400",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
+ sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",addr:"1320 Highfield Cres SE, Calgary T2G 5M3",tel:"403-259-6671",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
+ robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",addr:"4120 Blackfoot Trail SE, Calgary T2G 4E6",tel:"403-245-8637",url:id=>"https://www.robinsonco.ca/products/"+id}
 };
 const STATUS=[
  ["Home Depot","live","Public prices pulled for the Calgary North Hill store."],
@@ -195,6 +201,7 @@ const STATUS=[
  ["Plumbateria","none","Showroom website only, with no online prices (call 403-243-9300)."],
  ["Kasa Supply","none","Couldn't find a Calgary web store. The Kasa Supply that shows up online is in Surrey, BC."]
 ];
+const SK={"Home Depot":"hd","RONA":"rona","Canadian Tire":"ct","Andrew Sheret":"sheret","BA Robinson / Robinson Supply":"robinson"};
 const STOP=new Set("in inch x the and with for of to a pex pipe ft foot each per pack pk".split(" "));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>"$"+(v<10?v.toFixed(2):v.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}));
@@ -205,7 +212,8 @@ document.getElementById("raw").textContent.split("\n").forEach(l=>{
   l=l.trim(); if(!l)return;
   if(l.startsWith("#store ")){store=l.slice(7);return}
   const [c,name,brand,price,id,img]=l.split("|");
-  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store,img:/^https:\/\//.test(img||"")?img:""};
+  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store,img:/^https:\/\//.test(img||"")?img:/^~/.test(img||"")?"https://media-www.canadiantire.ca/product/"+img.slice(1)+"?im=whresize&wid=200&hei=200":""};
+  if(!it.img&&STORES[store]&&STORES[store].img)it.img=STORES[store].img(id);
   enrich(it); it.key=items.length; items.push(it);
 });
 function enrich(it){
@@ -246,6 +254,8 @@ $("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CAT
 $("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
 $("sort").value=S.sort;
 
+const maps=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a);
+const loc=k=>{const s=STORES[k];return `<a href="${maps(s.addr)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>${esc(s.addr)}</a><a href="tel:${s.tel.replace(/\D/g,"")}"><svg class="i"><use href="#i-tel"/></svg>${esc(s.tel)}</a>`};
 const badge=k=>`<span class="badge" style="--dot:${STORES[k].c}">${esc(STORES[k].n)}</span>`;
 function filtered(){
   const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -276,6 +286,7 @@ function card(it,minUnit){
   return `<article class="item${sel?" sel":""}">
    <div class="hd">${it.img?`<img class="ph" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div>${it.war?`<div class="war">${esc(it.war)}</div>`:""}</div></div>
    <div><div class="pr">${money(it.price)}</div>${it.ul?`<div class="up">${money(it.unit)}${it.ul}${it.note?" · "+esc(it.note):""}</div>`:""}</div>
+   <div class="loc">${loc(it.store)}</div>
    <div class="ft">${badge(it.store)}${minUnit!=null&&it.unit===minUnit?'<span class="best">Lowest unit price</span>':""}
     <span class="act"><button data-fav="${it.key}" class="star${S.fav.has(fk(it))?" on":""}" aria-pressed="${S.fav.has(fk(it))}" aria-label="Save to my items"><svg class="i"><use href="#i-star"/></svg></button><button data-sim="${it.key}">Similar</button><button data-sel="${it.key}" class="${sel?"on":""}" aria-pressed="${sel}">${sel?"Added":"Compare"}</button><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener" aria-label="Open at store"><svg class="i"><use href="#i-ext"/></svg></a></span></div>
   </article>`;
@@ -312,8 +323,8 @@ function render(){
       ${rows.map((r,i)=>`<div class="brow${i?"":" win"}"><span class="lab">${esc(STORES[r.store].n)}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(6,r.unit/max*100)}%;background:${STORES[r.store].c}33"></span><span class="nm2">${esc(r.name)}</span></span><span class="v">${money(r.unit)}${esc(r.ul||"")}</span></div>`).join("")}</section>`;
     }).join("")||`<p class="empty">No prices for that search.</p>`;
   }else{
-    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p></div>`).join("")}</div>
-    <p class="note">${items.length} prices checked Dec 23, 2026, 6:47 AM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p>${SK[n]?`<div class="item"><div class="loc">${loc(SK[n])}</div></div>`:""}</div>`).join("")}</div>
+    <p class="note">${items.length} prices checked Dec 23, 2026, 4:00 PM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
   }
   const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
 }
@@ -342,7 +353,7 @@ $("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 $("store").addEventListener("change",e=>{S.store=e.target.value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
-$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 23, 2026, 6:47 AM`;
+$("meta").textContent=`${items.length} prices · 5 stores · 50 categories · checked Dec 23, 2026, 4:00 PM`;
 render();
 }
 </script>

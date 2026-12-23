@@ -58,6 +58,10 @@ main{padding:20px 16px 40px}
 .item.sel{border-color:var(--pri)}
 .item .hd{display:flex;gap:12px;align-items:flex-start;min-width:0}
 .item .ph{width:64px;height:64px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.item .loc{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:6px}
+.item .loc a{color:var(--mute);text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:28px}
+.item .loc a:hover{color:var(--pri)}
+.item .loc .i{width:14px;height:14px;flex:none}
 .item .war{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--acc,#c2410c)}
 .item .nm{font-weight:700;font-size:15px;line-height:1.3}
 .item .br{font-size:13px;color:var(--mute);margin-top:2px}
@@ -136,13 +140,15 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 </svg>
 <header><div class="wrap">
   <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
   <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
   <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
-  <p id="meta">Prices checked Dec 23, 2026, 6:47 AM</p>
+  <p id="meta">Prices checked Dec 23, 2026, 4:00 PM</p>
 </div></header>
 <nav class="tabs" aria-label="Views">
   <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
@@ -283,6 +289,129 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 19|Performance Platinum 40 Gallon (151L) 12 Year 40,000 BTU Gas Water Heater|Rheem|1249|1000792346
 19|Performance 50 Gallon (189L) 36,000 BTU Power Vent Gas Water Heater|Rheem|1619|1000792787
 19|Performance Plus 63 Gallon (285L) 9 Year 4.5kW Electric Water Heater|Rheem|999|1000793062
+20|Condensing Tankless Water Heater RX199 0.96 UEF 199k BTU|RINNAI|2160|1001862242
+20|Performance 1.5 - 5.0 GPM 18kW 5 Year Tankless Electric Water Heater|Rheem|827|1001070391
+20|Performance Platinum 9.5 GPM Wi-Fi Natural Gas High Efficiency Condensing Tankless Water Heater|Rheem|2100|1001850984
+20|Performance Platinum 9.5 GPM Natural Gas High Efficiency Condensing Tankless Water Heater|Rheem|1988|1001850980
+20|Performance 6kW 1.6 GPM 240-Volt Point of Use Tankless Electric Water Heater|Rheem|330|1001924819
+21|8,000 BTU Window Air Conditioner Cools 350 Sq. Ft. with Dehumidifier Mode and Remote|Vissani|298|1001834226
+21|10,000 BTU Dual Inverter Smart Wi-Fi Portable Air Conditioner|LG Electronics|648|1001221502
+21|5000 BTU Window Air Conditioner (Cools up to 150 Sq. Ft.)|Vissani|149|1001763223
+21|10,000 BTU Window Air Conditioner with Inverter Technology, Wi-Fi Enabled|Midea|448|1001950939
+21|10,000 BTU Inverter Window Air Conditioner Cools 450 Sq. Ft.|Vissani|347|1001834222
+22|EX38DTWN Natural Gas DV Wall Furnace - 38400 BTU, White|RINNAI|4714|1001774871
+22|HOTBLAST 3500 Sq. Ft. EPA Certified Wood Furnace|US Stove|3498|1001880736
+22|EX38DTWP DV Propane Wall Furnace - LP - 36500 BTU, White|RINNAI|4478|1001774876
+22|EX38DTN Natural Gas DV Wall Furnace - 38400 BTU, Beige|RINNAI|4478|1001774877
+23|I-SERIES Plus Natural Gas or Propane Heat Only Boiler 150,000 BTU|RINNAI|4115|1001952681
+23|I-SERIES Plus Natural Gas or Propane Combi Boiler 120,000 BTU heating / 199,000 BTU DHW|RINNAI|3798|1001952680
+23|I-SERIES Plus Natural Gas or Propane Heat Only Boiler 90,000 BTU|RINNAI|3337|1001952678
+23|I-SERIES Plus Natural Gas or Propane Heat Only Boiler 120,000 BTU|RINNAI|3992|1001952675
+23|I-SERIES Plus Natural Gas or Propane Combi Boiler 90,000 BTU heating / 99,000 BTU DHW|RINNAI|4043|1001952679
+24|Preferred Plus 42,000 Grain Water Softener|Rheem|878|1001688036
+24|Harmony Series 40,000 Grain Whole House Water Softener|Aquasure|1049|1001920918
+24|Harmony Series 64,000 Grain Whole House Water Softener|Aquasure|1420|1001920920
+24|Harmony Series 48,000 Grain Whole House Water Softener|Aquasure|1249|1001920919
+24|Preferred 32,000 Grain Water Softener|Rheem|778|1001688035
+25|Pressure Reducing Valve Compact 3/4-inch Union PEX|Aqua-Dynamic|138|1001912052
+25|3/4 inch Pressure Reducing Valve|Cash Acme|62.26|1001959663
+25|Water Pressure Reducing Valve 1/2-inch Female Union x 1/2-inch Female Lead Free|Aqua-Dynamic|142|1001754354
+25|Water Pressure Reducing Valve 3/4-inch Female Union x 3/4-inch Female Lead Free|Aqua-Dynamic|142|1001754355
+25|Pressure Reducing Valve 1-inch Female Union x 1-inch Female|Aqua-Dynamic|279|1001912050
+26|2 Gallon Thermal Expansion Tank 3/4 inch MIP for 30-160 gal Water Heaters|Eastman|54.98|1000850984
+27|Whole House Water Filter System w/ Sediment and Carbon Block Filters|iSpring|593|1001103079
+27|Whole House Water Filter System w/ Sediment, Carbon Block, and Iron & Manganese Filters|iSpring|752|1001201103
+27|WGB21B 2-Stage Whole House Water Filtration System|iSpring|224|1001201099
+27|Whole House Well Water Filter System, Removes Iron and Sulfur|PRO+AQUA|1517|1001958298
+28|1-1/2 inch Universal Check Valve|Everbilt|23.98|1001053225
+28|1 inch Bronze Check Valve|Everbilt|22.65|1001053911
+28|1-1/4 inch - 1/2 inch Sump Check Valve|Everbilt|11.31|1001053226
+28|1/2-inch Threaded Forged Brass In Line Check Valve Lead Free (Pack of 5)|Aqua-Dynamic|62.98|1001790023
+29|1/2-inch PEX-B Barb x 1/4-inch Compression Quarter-Turn Angle Stop Valve|APOLLO|11.97|1001904143
+29|1/2 inch x 3/8 inch Push-to-Connect Compression Straight Stop Valve|SharkBite Max|14.98|1000791968
+29|1/2 inch x 3/8 inch Push-to-Connect Compression Angle Stop Valve|SharkBite Max|14.98|1000792771
+30|Water Hammer Arrester 3/4-inch Female Hose x Male Hose Pack of 2|Aqua-Dynamic|75.98|1001832167
+30|Water Hammer Arrester 3/8-inch Comp Pack of 2|Aqua-Dynamic|53.98|1001881309
+30|Washing Machine Box with Hammer Arrestor, 1/2 and 3/4 inch|SharkBite|124|1000845627
+30|1/2 inch PEX Tee Water Hammer Arrestor|Oatey|36.97|1001385684
+30|1/2 inch Water Hammer Arrestor Tee Fitting|SharkBite Max|45.78|1001615617
+31|1/2 inch x 12 inch Frost-Free Brass Sillcock, Anti-Siphon, Push-to-Connect|SharkBite|74.97|1001240136
+31|1/2 inch x 10 inch Frost-Free Brass Sillcock, Anti-Siphon, Push-to-Connect|SharkBite|67.97|1001240137
+31|1/2 inch Push Fit x 3/4 inch GHT Hose Bibb Sillcock Valve|Push 'N' Connect|19.8|1000723716
+31|Sillcock 1/2 Inch Threaded|Aqua-Dynamic|9.88|1000116804
+32|Posi-Temp Pressure-Balancing Tub and Shower Valve 1/2-inch IPS|MOEN|169|1000691634
+32|M-CORE 3-Series 1/2 in. 3 Port Shower Mixing Valve, Crimp PEX with Stops|MOEN|89|1001626001
+32|Posi-Temp Pressure-Balancing Tub and Shower Valve 1/2-inch CC|MOEN|142|1000690523
+32|Adler 4-Spray Shower Faucet with Rain Head in Chrome (Valve Included)|MOEN|138|1000535874
+33|Mainstream 2-Piece 4.8 LPF Standard Height Elongated Toilet in White|American Standard|198|1001877076
+33|2-Piece 6.0 LPF Single Flush Round Standard Toilet in White|Glacier Bay|99|1000669707
+33|Mainstream 2-Piece 4.8 LPF Chair Height Elongated Toilet in White|American Standard|238|1001877077
+33|Tofino 1-Piece 4.1/6.0 LPF Dual Flush Elongated Concealed Toilet in White|American Standard|198|1000736290
+34|Badger 5 1/2 HP In-Sink Food Waste Disposer|Insinkerator|239|1000461181
+34|Power .75HP Garburator Food Waste Disposer|Insinkerator|374|1001846147
+34|Evolution 1.0 HP Garburator Food Waste Disposer|Insinkerator|599|1001846148
+34|Prep Series 1/2 HP Continuous Feed Garbage Disposal with Power Cord|MOEN|184|1001675975
+35|48 inch Gas Dryer Connector Kit|Flex-Connect|39.98|1000103417
+36|X2P Programmable Thermostat, Single-Stage, 1 Heat/1 Cool|Honeywell Home|59.98|1001928383
+36|Smart Thermostat Essential Programmable Wi-Fi Thermostat|ecobee|149.99|1001906532
+36|Nest Wi-Fi Smart Thermostat|Google|125.99|1001585166
+36|X2S Smart Wi-Fi Thermostat, Conventional/Heat Pump|Honeywell Home|129|1001928386
+36|Electric Baseboard Heat Thermostat (Non-Programmable)|Aube|34.98|1000536256
+37|16 x 25 x 1 Air Filter MERV 11 MPR 1000 (4-Pack)|3M Filtrete|56.98|1000537515
+37|16x25x1 Pleated Air Filter MERV 8 MPR 700 (3-Pack)|HDX|13.98|1001643445
+37|16x25x1 Pleated Air Filter MERV 8 MPR 700 (12-Pack)|HDX|54|1001658136
+37|16 x 25 x 4 Air Filter MERV 11 MPR 1000 (2-Pack)|3M Filtrete|82.56|1001319422
+38|Cell Core 1 1/2 inch x 3 ft ABS DWV Pipe|IPEX|8.78|1000423248
+38|Cell Core 1 1/2 inch x 12 ft ABS DWV Pipe|IPEX|22.94|1000120764
+38|Cell Core 2 inch x 12 ft ABS DWV Pipe|IPEX|29.94|1000120775
+38|Cell Core 3 inch x 12 ft ABS DWV Pipe|IPEX|46.97|1000120780
+38|Cell Core 1 1/2 inch x 6 ft ABS DWV Pipe|IPEX|17.48|1000120770
+39|Pipe Insulation Self-Seal 5/8 inch x 1/2 inch wall 6 ft|Tundra|5.48|1001391015
+39|Pipe Insulation Self-Seal 7/8 inch x 1/2 inch wall 6 ft|Tundra|5.78|1001391028
+39|Pipe Insulation Self-Seal 1-1/8 inch x 1/2 inch wall 6 ft|Tundra|5.98|1001959097
+39|Pipe Insulation Self-Seal 1-3/8 inch x 1/2 inch wall 6 ft|Tundra|5.98|1001391029
+40|All Round Strapping, Steel, 22Ga 1/2-inch x 25 ft|Dahl|9.78|1000115950
+40|All Round Strapping, Steel, 24 Gauge, 3/4 inch x 25 ft|Dahl|11.48|1000115951
+40|All Round Strapping, Galvanized, 24Ga 3/4-inch x 25 ft|Dahl|11.21|1000115952
+41|4 oz Lead-Free Solder Kit with Flux|Harris|26.48|1001004345
+41|16 oz. 95/5 Lead Free Wire Solder|Oatey|68.97|1000114774
+41|8 oz. Lead Free Plumbing Solder|Harris|36.98|1001004343
+41|3 oz. Plumbing Solder|Harris|13.98|1000154007
+42|1.7 oz #5 Paste Flux|Oatey|12.97|1000114759
+42|Nitroflux Kit with 2 oz Solder Flux Paste and Brush|AIM|8.98|1001659545
+42|No 95 Lead-Free Tinning Flux 1.7 oz|Oatey|19.78|1001681850
+42|1 Lb No 5 Paste Flux|Oatey|20.97|1001057370
+43|WK2301 Propane Torch Kit|Bernzomatic|54.98|1000742339
+43|TS8000KC Max Heat Torch Kit|Bernzomatic|88.18|1000539664
+43|ScorchMSTR100 Propane Torch Kit|Primegrip|79.98|1001973893
+43|WT2301 Trigger Start Torch Head|Bernzomatic|38.48|1001002164
+44|Large Diameter Mini Tube Cutter|Husky|11.48|1000828570
+44|101 Close Quarters Tube Cutter 1/4 In. - 1 1/8 In.|RIDGID|45.22|1000131887
+44|Close Quarters Tubing Cutter Set (3-Piece)|Milwaukee Tool|64.98|1001090396
+44|2-inch Ratcheting ABS/PVC Pipe Cutter|Husky|29.98|1001627715
+44|M12 Cordless Copper Tubing Cutter (Tool Only)|Milwaukee Tool|148|1000732131
+45|1/2 in. and 3/4 in. PEX-B Crimp Tool|APOLLO|54.97|1001904304
+45|1/2-inch & 3/4-inch PEX Combo Crimp Tool for Copper Crimp Rings|Aqua-Dynamic|79.98|1001712382
+45|Crimp Tool Kit with 1/2 and 3/4 inch Stainless Steel Cinch Clamps|Aqua-Dynamic|60.98|1001755282
+45|Multi-Head PEX Crimp Tool Kit 3/8 in. to 1 in.|APOLLO|99.98|1001904306
+46|14 In. Aluminum Pipe Wrench|RIDGID|109|1000131858
+46|18 In. Aluminum Pipe Wrench|RIDGID|144|1000131860
+46|10 inch Pipe Wrench|Husky|12.97|1000769467
+46|14 inch Steel Pipe Wrench|Milwaukee Tool|59.98|1001589517
+46|14 inch Aluminum Pipe Wrench|Husky|23.97|1000769950
+47|1/4 in. x 25 ft. Power Drum Auger|Husky|36.32|1001536780
+47|TRAPSNAKE 25 ft. Auger with Cable Drive|Milwaukee Tool|69.98|1001698371
+47|18V ONE+ Cordless Drain Auger with 35 ft Cable (Tool Only)|RYOBI|198|1001930188
+47|EZ SPIN Drain Cleaning Snake Auger|RIDGID|74.98|1001931406
+47|18V ONE+ Cordless Drain Auger with 25 ft Cable (Tool Only)|RYOBI|134|1001930187
+48|Beehive MAX Plunger|Korky|27.84|1000838184
+48|Peek a Blue Toilet Plunger|MOEN|21.98|1000838563
+48|Bellows Plunger|HDX|5.8|1001929602
+48|PRO-FIX Force Cup Plunger|MOEN|8.98|1001951237
+49|Pro-Dope Pipe Thread Sealant 250 mL|Masters|25.95|1000421131
+49|4 oz Megaloc Thread Sealant|Hercules|10.96|1000723457
+49|1 oz White Pipe Joint Compound|Oatey|6.98|1000118480
+49|4 oz White Pipe Joint Compound|Oatey|13.09|1000118482
 #store rona
 0|White PEX Tubing 1/2-in x 10-ft|WATERLINE|9.89|15875260
 0|Waterline 1/2-in x 4-ft Blue PEX Tubing|WATERLINE|3.99|15875381
@@ -369,6 +498,131 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 18|Zoeller Pro 1/2-HP Cast Iron Vertical Switch Sump Pump|ZOELLER|424.99|83645006
 18|Zoeller Basement Sentry Battery Backup Combo Sump Pump|ZOELLER|1059.99|83645009
 18|Burcam 1/4-HP Thermoplastic Submersible Sump Pump|BURCAM|199.99|56595021
+20|Rinnai SENSEI RXP199IN 11.1-GPM 199K-BTU Condensing Tankless Water Heater w/ Built-in Pump|RINNAI|2553|332062882
+20|Rinnai SENSEI RX199IN 11.1-GPM 199K-BTU Condensing Tankless Water Heater - NG/LP|RINNAI|2080|332060124
+20|Rinnai SENSEI RX160IN 9.0-GPM 160K-BTU Condensing Tankless Water Heater - NG/LP|RINNAI|1824|332060126
+20|Rinnai Sensei RX-Series Condensing Tankless Water Heater 7.1 GPM 130,000 BTU|RINNAI|1658|332106241
+20|Onsen 26L 6.9-GPM 180K-BTU Indoor Tankless Water Heater Natural Gas with Vent Kit|ONSEN|1265|332020683
+21|Danby 12,000 BTU Window Air Conditioner ENERGY STAR|DANBY|518|332003660
+21|TCL 10,000 BTU Smart Window Air Conditioner|TCL|399|332023919
+21|TCL 12,000 BTU Smart Window Air Conditioner|TCL|489.99|332023923
+21|Arctic King 12,000 BTU 3-Speed Window Air Conditioner 550 sq ft|ARCTIC KING|399.99|21615014
+21|Arctic King 10,000 BTU Vertical Air Conditioner with Remote|ARCTIC KING|356|21615016
+22|Rinnai EX08DTN 8K BTU Direct-Vent Natural Gas Wall Furnace - Beige|RINNAI|2374|332060125
+22|Rinnai EX22DTP 22K BTU Direct-Vent Propane Wall Furnace - Beige|RINNAI|3761|332060121
+22|Rinnai EX08DTP 8K BTU Direct-Vent Propane Wall Furnace - Beige|RINNAI|2023|332089545
+22|Rinnai DT Series LPG Direct Vent Wall Furnace, max 21,500 BTU|RINNAI|2588|332080538
+23|Rinnai I-SERIES+ IP060S Heat Only Boiler 60K BTU NG/LP|RINNAI|2698|332062896
+23|Rinnai I-SERIES+ IP060160C Combi Boiler 160K/60K BTU 7.9-GPM NG/LP|RINNAI|3086|332062885
+23|Rinnai I-SERIES+ IP150199C Combi Boiler 199K/150K BTU 9.8-GPM NG/LP|RINNAI|4131|332062887
+23|Rinnai I-SERIES+ IP175199C Combi Boiler 199K/175K BTU 9.8-GPM NG/LP|RINNAI|4401|332062884
+23|Rinnai I-SERIES+ IP090099C Combi Boiler 99K/90K BTU 5.3-GPM NG/LP|RINNAI|3553|332062880
+24|Whirlpool 44,000 Grain Residential Water Softener|WHIRLPOOL|874.99|63215005
+24|Whirlpool 33,000 Grain Residential Water Softener|WHIRLPOOL|774.99|63215004
+24|Whirlpool 48,000 Grain Residential Water Softener|WHIRLPOOL|1029.99|63215006
+24|iSpring WCS Series 45,000 Grain Whole House Water Softener|ISPRING|1123.99|332100569
+25|3/4 inch Female x Female Brass Pressure Reducing Valve|WATTS|191.99|06795529
+25|3/4 x 3/4 inch Lead Free Brass Water Pressure Reducing Valve|WATTS|191.99|06795528
+25|Aqua-Dynamic Pressure Regulator 3/4 x 3/4-in Lead-Free Brass|AQUA-DYNAMIC|211.99|01735612
+27|Pro+Aqua Elite Whole House 3-Stage Well Water Filtration System|PRO+AQUA|1099|332078481
+27|iSpring WGB Series 3-Stage GAC Whole House Water Filter|ISPRING|698|332100566
+27|iSpring WGB32B 3-Stage Whole House Water Filter System|ISPRING|593.99|332067421
+27|iSpring WDS80K Anti-Scale Whole House Water Filter|ISPRING|278.99|332120649
+27|Express Water 3-Stage Sediment, KDF & Carbon Whole House Water Filtration System|EXPRESS WATER|772|332087717
+28|Zoeller Thermoplastic Check Valve|ZOELLER|84.99|83645015
+28|H2OPRO Thermoplastic Check Valve|H2OPRO|25.99|83645013
+28|H2OPRO Plastic Check Valve|H2OPRO|23.99|83645016
+28|Zoeller Thermoplastic Check Valve|ZOELLER|45.29|83645014
+28|H2OPRO Plastic Check Valve|H2OPRO|12.59|83645012
+29|Dahl 90 Degree Supply Stop Angle Valve|DAHL|23.19|36245105
+29|Waterline 1/2-in x 3/8-in Compression Angle Stop Valve|WATERLINE|9.69|15875189
+29|Dahl Brass In-Line Stop and Isolation Valve 1/4-in Compression|DAHL|21.29|36245094
+29|Angled Stop Valve - Compression - 5/8 x 3/8 inch - Chrome|AQUA-DYNAMIC|10.49|01735376
+29|Sioux Chief Shut Off Valve|SIOUX CHIEF|14.69|06795494
+30|Dahl Supply Stop Valve - Straight Turn - Water Hammer Arrestor - Brass|DAHL|26|36245106
+30|Dahl Chrome Straight Valve with Integrated Water Hammer Arrester|DAHL|28|36245139
+30|Dahl Straight Ball Valve with Water Hammer Arrester - 1/2 x 3/8 inch|DAHL|27|36245075
+30|Dahl Hose Valve with Water Hammer Arrestor 3/4-in|DAHL|71.49|36245150
+30|Waterline 1/2-in Copper Water Hammer Tee|WATERLINE|45.79|15875253
+31|1/2-in Sillcock|AQUA-DYNAMIC|12.79|01735265
+31|Brass Sillcock|AQUA-DYNAMIC|11.99|0173381
+31|Brass Sillcock|AQUA-DYNAMIC|9.89|0173380
+31|Sillcock - Brass - 1/2 x 3/4 inch - Push x MIP|AQUA-DYNAMIC|17.69|01735334
+32|MOEN Genta LX Posi-Temp Matte Black Shower System (valve included)|MOEN|225|332100434
+32|MOEN Align Matte Black Posi-Temp Shower Faucet Set|MOEN|278.25|332046836
+32|MOEN Adler Chrome 1 Handle Tub and Shower Faucet Valve Included|MOEN|148|1502197
+33|American Standard Reliant 2-Piece Chair-Height Elongated Toilet 4.8 LPF - White|AMERICAN STANDARD|202.3|00535186
+33|American Standard Reliant Complete Elongated Toilet 4.8 LPF - White|AMERICAN STANDARD|168.29|00535185
+33|VALU+ Spezia 2-Piece Elongated Toilet 4.84 LPF|VALU+|169.99|16905026
+33|American Standard Decor Elongated Skirted Toilet 4.8 LPF - White|AMERICAN STANDARD|319|00535169
+33|DeerValley Prism Elongated Dual Flush Toilet 12-in Rough-In|DEERVALLEY|402|332095098
+34|American Standard Elite 3/4-HP Continuous Feed Garbage Disposal|AMERICAN STANDARD|120|330853816
+34|Forno BrightDIAMOND 1 HP Continuous Feed Garbage Disposal|FORNO|289.99|332106232
+34|InSinkErator Power Series 3/4-HP Continuous Feed Garbage Disposal|INSINKERATOR|429.99|14295041
+34|Kraus Wasteguard 1/3-HP Continuous Feed Garbage Disposal|KRAUS|191|332002920
+34|InSinkErator Badger 5 1/2-HP Continuous Feed Garbage Disposal|INSINKERATOR|259.99|1429023
+35|Waterline Gas Connector 1/2in MIP x 1/2in MIP x 48in|WATERLINE|55.99|15875339
+35|Laflamme & Co Natural Gas Connector|LAFLAMME&CO|26.99|89955022
+35|Waterline Flexi-Connect Stainless Steel Gas Connector 36-in|WATERLINE|51.99|1587026
+35|Gas Connector for Ranges 1/2 x 1/2 x 48 inch MIP x FIP|WATERLINE|46.99|1587027
+35|Waterline Stainless Steel Gas Appliance Connector Kit 1/2-in MIP|WATERLINE|44.99|15875325
+37|VALU+ Air Filter MERV 8 16 x 25 x 1-in (3-Pack)|VALU+|14.39|13685038
+37|Filtrete Clean Living Pleated Air Filters 16 x 25 x 1-in 300 MPR (2-Pack)|FILTRETE|9.99|02095629
+37|Filtrete Dust Reduction Pleated Air Filter 16 x 25 x 1-in 300 MPR|FILTRETE|12.39|0209120
+37|Filtrete Ultra Allergen Pleated Air Filter 1500 MPR 16 x 25 x 1|FILTRETE|29.99|0209020
+37|Filtrete Maximum Allergen Pleated Air Filter 1900 MPR 16 x 20 x 1|FILTRETE|36.29|02095239
+38|Ipex 1-1/2-in x 12-ft ABS Cellcore DWV Pipe|IPEX|22.99|00685475
+38|Ipex 2-in x 12-ft ABS Cellcore Pipe|IPEX|33.29|00685472
+38|Ipex 3-in x 12-ft ABS Cellcore DWV Pipe|IPEX|51.49|00685478
+38|Ipex ABS Cell Core Pipe 1 1/2-in x 3-ft|IPEX|8.99|00685473
+38|Ipex ABS Cell Core Pipe 1 1/2-in x 6-ft|IPEX|17.99|00685474
+39|Frost King 1-in x 1/2-in x 6-ft Rubber Pipe Insulation|FROST KING|5.69|30738044
+39|Frost King 1/2-in x 1/2-in x 6-ft Foam Pipe Insulation|FROST KING|4.09|41537454
+39|Frost King 6-ft Self-Sealing Foam Pipe Insulation for 3/4-in copper|FROST KING|5.99|41537451
+39|Frost King 1/2-in x 3/4-in x 6-ft Foam Pipe Insulation|FROST KING|4.09|41537458
+39|Frost King 3-in x 1-in x 25-ft Pipe Wrap Insulation|FROST KING|14.39|30737861
+40|All Round Pipe Hanger|ALL ROUND|35.99|36245061
+40|1/2 inch Solid Copper Pipe Strap|BOW|7.59|0030153
+40|1 1/4 inch Epoxy Coated Steel Extended Pipe Hanger|WATERLINE|3.69|1587088
+40|1/2 inch Epoxy Coated Steel Extended Pipe Hanger|WATERLINE|3.19|1587041
+40|Dahl 1/2-in x 25-ft Perforated Steel Pipe Hanger|DAHL|9.49|51305253
+41|95/5 Lead Free Plumbing Wire Solder|OATEY|36.49|1120032
+41|Safe-Flo Silver Wire Solder - Lead Free - 28 g|OATEY|11.29|1120072
+41|No.5 Lead-Free Solder Paste - 1.7 oz|OATEY|8.29|11205261
+41|Silver Solder Kit|OATEY|36.29|1120099
+42|No.95 Lead-Free Tinning Flux - 1.7 oz|OATEY|12.49|11205285
+42|Harris Water Soluble Plumbing Flux - 1 oz|HARRIS|5.29|33555005
+42|Harris Lead-Free Plumbing Flux PF200 - 2 oz|HARRIS|9.79|33555006
+43|Bernzomatic Plumber Torch Set - Propane - 5 Pieces|BERNZOMATIC|59.49|12135010
+43|Bernzomatic 14.1-oz Handheld Propane Torch|BERNZOMATIC|87.99|0149047
+43|Bernzomatic FlameCommander Compact Propane Torch|BERNZOMATIC|62.49|70755000
+44|Brasscraft Tube Cutter for 1/8-in to 7/8-in Pipes|BRASSCRAFT|14.59|37355826
+44|Master Plumber Tube Cutter for 1/8-in to 1 1/8-in Pipes|MASTER PLUMBER|17.69|37355827
+44|Masco Tube Cutter for Pipes up to 1 1/2-in|MASCO|24.99|37355828
+44|Master Plumber 3/4-in Tube Cutter|MASTER PLUMBER|18.49|37356080
+44|Lenox Tubing Cutter for Tight Spaces - 1/2-in|LENOX|25.29|79915235
+45|Bow PEX Crimping Tool|BOW|144.99|00305454
+45|Bow 1/2-in Crimping Tool for PEX|BOW|70|0030197
+45|Waterline CrimpRite Crimping Tools Kit - 3 Pieces|WATERLINE|231.99|15875334
+45|Tooltech Xpert 1/2-in Offset PEX Crimp Tool|TOOLTECH XPERT|80.99|332090024
+46|Tooltech FirmGrip Pipe Wrench Set (8-10-14-18in) 4-Piece|TOOLTECH FIRMGRIP|49.99|330677828
+46|Pipe Wrench - 10-in - Steel|TOOLTECH|15.99|0033304
+46|Pipe Wrench - 14-in|TOOLTECH|22.49|0033305
+46|18-in Pipe Wrench|TOOLTECH|36.49|0033306
+46|Brasscraft 14-in Cast Iron Pipe Wrench|BRASSCRAFT|45.99|37356056
+47|VEVOR Drain Auger Drum Auto Feed 25-ft x 1/4-in|VEVOR|37.99|332121272
+47|Cobra Tools Drain Auger 1/4 in x 15 ft|COBRA TOOLS|18.59|67845909
+47|Cobra Tools Steel Drain Auger 1/2-in x 50-ft|COBRA TOOLS|66.99|67845916
+47|Aqua-Dynamic Electric Drain Auger with 50-ft Cable and Foot Switch|AQUA-DYNAMIC|444.99|01735597
+47|Einhell TE-DA 18/760 Cordless Drain Auger 7.6 m Cable 18 V|EINHELL|153|332062963
+48|Cobra Tools 4-in x 9-in Toilet Plunger|COBRA TOOLS|4.69|37355951
+48|Cobra 5-in Rubber Plunger with Wooden Handle|COBRA TOOLS|10.29|37355807
+48|Cobra Tools Plunger with Base 5 inch|COBRA TOOLS|21.99|67845913
+48|VALU+ Wood/Rubber Toilet Plunger|VALU+|4.79|90195124
+49|Oatey Megaloc 118-ml Multi-Purpose Thread Sealant|MEGALOC|12.19|11205298
+49|Oatey Pipe Joint Compound|OATEY|14.99|1120035
+49|Oatey 1 oz. Gray Pipe Joint Compound|OATEY|3.69|1120065
+49|Oatey Pipe Joint Compound|OATEY|7.89|1120097
 #store ct
 0|Waterline Flexible Lightweight PEX Pipe, White, 1/2-in x 50-ft||29.99|waterline-flexible-lightweight-pex-pipe-white-1-2-in-x-50-ft-0631424p
 0|Waterline PEX Plumbing Pipe, Blue, 1/2-in x 100-ft||39.99|waterline-pex-plumbing-pipe-blue-1-2-in-x-100-ft-1-2-cm-x-30-48-m-0632564p
@@ -438,6 +692,78 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 19|GSW Top-Entry Electric Water Heater, 3000W, 182 L (40 gal)||699.99|gsw-g650sde-30-top-entry-electric-water-heater-3000w-240v-182-l-metallic-0630338p
 19|GSW Space Saver Electric Water Heater, 3000W, 182 L (40 gal)||599.99|gsw-ss650sde-30-space-saver-electric-water-heater-3000w-240v-182-l-metallic-0631290p
 19|GSW Bottom-Entry Electric Water Heater, 3000W, 182 L (40 gal)||679.99|gsw-g650sdeb-30-3000w-182-l-bottom-entry-electric-water-heater-0630141p
+20|GSW 199KBTU ADAPT SC Condensing Tankless Water Heater with X3 Scale Protection||1999.99|gsw-199kbtu-adapttm-sc-standard-grey-condensing-tankless-water-heater-with-x3-scale-protection-0634979p|~fixing/plumbing/water-management/0634979/gsw-199kbtu-tankless-water-heater-with-x3-scale-protection-92c408dc-c747-4530-a60c-9a5d6bdbffad-jpgrendition.jpg
+20|Richmond Whole Home Electric Tankless Water Heater, 18000W||849.99|richmond-whole-home-electric-tankless-water-heater-metallic-18000w-5748080p|~fixing/plumbing/water-management/5748080/richmond-electric-tankless-water-heater-grey-18kw-c346067b-ad95-465f-801a-bc9bd718652e-jpgrendition.jpg
+20|Richmond Whole Home Electric Tankless Water Heater, 27000W||949.99|richmond-whole-home-electric-tankless-water-heater-metallic-27000w-5748081p|~fixing/plumbing/water-management/5748081/richmond-electric-tankless-water-heater-grey-27kw-88a1e360-a7c3-4e7d-b841-8e0870d82c5f-jpgrendition.jpg
+20|Richmond Whole Home Electric Tankless Water Heater, 36000W||1349.99|richmond-whole-home-electric-tankless-water-heater-metallic-36000w-5748082p|~fixing/plumbing/water-management/5748082/richmond-electric-tankless-water-heater-grey-36kw-aac50076-b707-4e92-b530-b9c2a92a0f47-jpgrendition.jpg
+21|Hisense 12K BTU L-Shaped Quiet Window Air Conditioner with WiFi||424.99|hisense-12k-btu-sacc-l-shaped-quiet-window-air-conditioner-ac-with-wifi-for-home-1431306p|~living/home-environment/summer-climate-control/1431306/hisense-l-shaped-12k-inverter-window-air-conditioner-d31dc304-106a-4df2-9343-d9b01ef6aaf9-jpgrendition.jpg
+21|Hisense 3-in-1 Portable Air Conditioner with Remote, 6,000 BTU||419.99|hisense-3-in-1-portable-air-conditioner-ac-with-remote-control-6-000-btu-white-4991244p|~fixing/home-environment/summer-climate-control/4991244/hisense-6k-portable-air-conditioner-de8b37f4-5c74-4ac7-87f9-20e3b5136f4a-jpgrendition.jpg
+21|For Living Manual Window Air Conditioner, 5,000 BTU||139.99|for-living-manual-window-air-conditioner-5-000-btu-white-0435234p|~fixing/home-environment/summer-climate-control/0435234/for-living-5000-btu-manual-window-air-conditioner-403dc928-3d4a-477c-95ea-f319682588be-jpgrendition.jpg
+21|NOMA Digital 2-Way Window Air Conditioner with Remote, 5,000 BTU||152.99|noma-digital-2-way-window-air-conditioner-with-remote-control-5-000-btu-white-1430078p|~fixing/home-environment/summer-climate-control/1430078/noma-5k-digital-window-air-conditioner-88217ed8-43ef-48b3-b3d8-625b14869dd8-jpgrendition.jpg
+24|Whirlpool WHES40 40,000-Grain Water Softener||719.99|whirlpool-whes40-40-000-grain-water-softener-grey-0621005p|~fixing/plumbing/water-management/0621005/whirlpool-40-000-grain-water-softener-f697caec-52e1-4ccc-b245-664552522224-jpgrendition.jpg
+24|Whirlpool WHES30 30,000-Grain Water Softener||649.99|whirlpool-whes30-30-000-grain-water-softener-grey-0621004p|~fixing/plumbing/water-management/0621004/whirlpool-30-000-grain-water-softener-5b0c5a95-5376-41da-8f60-f404cc75908b-jpgrendition.jpg
+24|Danze 40K Grain Cabinet Water Softener||599.99|danze-40k-grain-cabinet-water-softener-0621100p|~fixing/plumbing/water-management/0621100/danze-40k-grain-water-softener-e99287e8-5303-49ed-95d6-8e89061df995-jpgrendition.jpg
+27|Rainfresh R830F Whole House UV Water Disinfection System||399.99|rainfresh-r830f-whole-house-uv-water-disinfection-system-pre-filter-included-0621006p|~fixing/plumbing/water-management/0621006/rainfresh-uv-water-disinfection-system-8gpm-9753f55e-b7dc-43e8-ae44-5ccee9093f9d-jpgrendition.jpg
+27|Rainfresh BH010 High-Flow Whole House Water Filter Housing||129.99|rainfresh-bh010-high-flow-up-to-20-gpm-75-lpm-whole-house-water-filter-housing-0621077p|~fixing/plumbing/water-management/0621077/high-flow-water-filter-housing-c709afe2-c0fd-4138-88cc-315d54fcb30b-jpgrendition.jpg
+27|Rainfresh FC350 Whole House Water Filter with Valve in Head||64.99|rainfresh-fc350-whole-house-water-filter-with-valve-in-head-0621023p|~fixing/plumbing/water-management/0621023/rainfresh-whole-house-water-filter-system-dae34abb-6443-4d61-8677-3dd40643b1ab-jpgrendition.jpg
+27|Rainfresh FC005 Whole House/Under-Sink Water Filter Housing||49.99|rainfresh-fc005-whole-house-under-sink-water-filter-housing-0621025p|~fixing/plumbing/water-management/0621025/water-filter-housing-rainfresh-6a4b99cd-e754-4d16-b666-bd561a65ce8f-jpgrendition.jpg
+28|Superior Dual Rubber Check Valve, 1-1/4 & 1-1/2 inch, ABS||25.99|superior-dual-rubber-check-valve-1-1-4-in-1-1-2-in-abs-plastic-0624186p|~fixing/plumbing/water-management/0624186/dual-1-1-4-and-1-1-2-rubber-check-valve-7df1e282-5ed3-4652-87e6-5078dc1555d1-jpgrendition.jpg
+28|Superior 1-1/2 inch Check Valve||12.99|superior-1-1-2-in-check-valve-0623530p|~fixing/plumbing/water-management/0623530/1-5-wide-check-valve-52e19d87-7981-48dc-8e1b-2d769a37b458-jpgrendition.jpg
+28|Superior Brass Check Valve, 1 inch FNPT||34.99|superior-brass-check-valve-1-in-fnpt-fitting-noise-free-brass-0624178p|~fixing/plumbing/water-management/0624178/1-brass-check-valve-eab07c3b-c6e0-42e5-a9ce-a1c2db6ff787-jpgrendition.jpg
+28|Superior Sewage Pump Check Valve, 2 inch, ABS||64.99|superior-sewage-pump-check-valve-2-in-abs-plastic-0624185p|~fixing/plumbing/water-management/0624185/2-sewage-pump-check-valve-e4b6847f-2313-4cb2-bd58-b76c5c5a84e5-jpgrendition.jpg
+30|Hose Swivel Connector Water Hammer Arrestor, 3/4 inch||27.99|male-female-hose-swivel-connector-water-hammer-arrestor-3-4-in-0633847p|~fixing/plumbing/rough-plumbing/0633847/3-4-quick-connect-water-hammer-arrestor-91d2b92a-a85d-49ef-b4d8-86fc17f2dcdf-jpgrendition.jpg
+30|Waterline Water-Rester PNC Tee Water Hammer Arrestor for PEX, 1/2 inch||27.99|waterline-water-rester-pnc-tee-water-hammer-arrestor-lf-for-pex-pipes-1-2-in-0633846p|~fixing/plumbing/rough-plumbing/0633846/1-2-push-n-tunr-tee-water-hammer-arrestor-89dcf63e-26d2-4d0a-aab2-1b951de1c286-jpgrendition.jpg
+30|Waterline Water-Rester Water Hammer Arrestors, Assorted Sizes||24.99|waterline-water-rester-water-hammer-arrestors-assorted-sizes-0633848p|~fixing/plumbing/rough-plumbing/0633848/1-2-quick-connect-water-hammer-arrestor-d8e019be-2945-4d2b-ad2f-a70ac800ded1-jpgrendition.jpg
+31|PlumbShop Brass Frost-Free Wall Hydrant Valve, 14 inch||44.99|plumbshop-rough-brass-frost-free-wall-hydrant-valve-14-in-0633960p|~fixing/plumbing/rough-plumbing/0633960/wall-hydrant-valve-14-frost-free-6148779d-71c9-465c-bbc9-e9977b13cffc.png
+31|PlumbShop Brass Frost-Free Wall Hydrant Valve, 10 inch||32.99|plumbshop-rough-brass-frost-free-wall-hydrant-valve-10-in-0633790p|~fixing/plumbing/rough-plumbing/0633790/valve-wall-hydrant-10-freeze-protected-4a3a0889-cbc4-4a52-94ba-a7c9faeebd81.png
+31|PlumbShop Frost Free Wall Hydrant with Backflow, 10 inch||42.99|plumbshop-frost-free-wall-hydrant-with-backflow-10-in-0633963p|~fixing/plumbing/rough-plumbing/0633963/valve-frost-free-wall-hydrant-w-backflow-preventer-10--67aa2d1f-c71e-47da-bc22-a3b0b773f766.png
+33|Danze 1-Piece Elongated Toilet with Soft Close, 3.8/4.8 L||239.99|danze-1-piece-elongated-toilet-bowl-with-soft-close-white-3-8-4-8-l-0636438p|~fixing/plumbing/faucets-fixtures/0636438/danzea-1-piece-elongated-bowl-with-soft-close-white-3-8-4-8l-5506902c-8acc-4dda-8060-87c1705c2a22-jpgrendition.jpg
+33|Danze 2-Piece Elongated Dual Flush Toilet with Soft Close, 3.8/4.8 L||159.99|danze-2-piece-elongated-toilet-bowl-with-soft-close-white-3-8-4-8-l-dual-flush-0636436p|~fixing/plumbing/faucets-fixtures/0636436/danzea-2piece-elongated-bowl-with-soft-close-white-3-8-4-8l-1368732b-701b-476e-a330-819af12741dd-jpgrendition.jpg
+33|Danze 2-Piece Round Toilet with Soft Close, 4.8 L||139.99|danze-2-piece-round-toilet-bowl-with-soft-close-single-flush-white-4-8-l-0636429p|~fixing/plumbing/faucets-fixtures/0636429/danzea-2-piece-round-bowl-with-soft-close-white-4-8l-24b5d98c-bf4b-400b-bde0-6f90099be8b7-jpgrendition.jpg
+33|Danze 2-Piece Elongated Toilet with Soft Close, 3.8/4.8 L||199.99|danze-2-piece-elongated-toilet-bowl-with-soft-close-white-3-8-4-8-l-0636437p|~fixing/plumbing/faucets-fixtures/0636437/danzea-2-piece-elongated-bowl-with-soft-close-white-3-8-4-8l-660aa782-0f28-4420-9e07-ff115b665f8f-jpgrendition.jpg
+34|Insinkerator Badger 5 1/2-HP Continuous Feed Food Waste Disposer||264.99|insinkerator-badger-5-1-2-hp-continuous-feed-food-waste-disposer-0633580p|~fixing/plumbing/rough-plumbing/0633580/badger-5-waste-disposer-5bd6cf00-fcb1-465e-b118-e41a4ebe38f0-jpgrendition.jpg
+36|Honeywell Home RTH111B Non-Programmable Thermostat||28.99|honeywell-home-rth111b-non-programmable-thermostat-0529214p|~fixing/home-environment/winter-climate-control/0529214/honeywell-non-programmable-thermostat-426958a0-2e92-4968-8bc0-fac37c413b5e-jpgrendition.jpg
+36|Honeywell Aube TH209 Digital Electric Heat Thermostat||34.99|honeywell-aube-th209-non-programmable-digital-electric-heat-thermostat-0521476p|~living/home-environment/winter-climate-control/0521476/aube-th209-u-non-programmable-thermostat-b5499075-67ab-4f88-9c7e-589ffb21d7ac-jpgrendition.jpg
+36|Honeywell Home RTHC11B Single Stage Digital Non-Programmable Thermostat||49.99|honeywell-home-rthc11b-n-single-stage-digital-non-programmable-thermostat-battery-operated-white-0528919p|~living/home-environment/winter-climate-control/0528919/honeywell-home-non-programmable-thermostat-7628bbad-86f7-4ac8-abaa-f3a14a81cb5b-jpgrendition.jpg
+36|Honeywell Home RTHC20B 5-2 Day Programmable Thermostat||69.99|honeywell-home-rthc20b-n-5-2-day-single-stage-digital-programmable-thermostat-battery-operated-white-0528920p|~living/home-environment/winter-climate-control/0528920/honeywell-home-5-2-day-programmable-thermostat-f4b2fcde-2d2d-4d4a-9250-da725a0e8c73-jpgrendition.jpg
+37|BestAir MERV 8 Pleated Furnace Filters 16 x 25 x 1 (3-Pack)||12.99|bestair-merv-8-household-dust-reduction-pleated-furnace-air-filters-mpr-600-16-x-25-x-1-in-3-pk-3995026p|~fixing/home-environment/home-air-quality-accessories/3995026/bestair-merv-8-16x25-3-pack-fa6312c2-592b-4000-9411-93ba67a58131-jpgrendition.jpg
+37|Filtrete Micro Allergen Filter 1000 MPR 16 x 25 x 5||39.99|3mtm-filtretetm-allergen-defense-micro-allergen-filter-1000mpr-16-x-25-x-5-in-0641651p|~fixing/home-environment/home-air-quality-accessories/0641651/16x25x5-3m-filtrete-micro-1000mpr-filter-3a4f4811-75ac-492a-8670-3919bac07bb0-jpgrendition.jpg
+37|Filtrete Micro Allergen Air Filters 1000 MPR 16 x 25 x 1 (2-Pack)||37.99|3mtm-filtretetm-allergen-defense-micro-allergen-air-filters-1000mpr-16-x-25-x-1-in-2-pk-3996810p|~fixing/home-environment/home-air-quality-accessories/3996810/3m-filtrete-micro-1000mpr-filter-16x25x1-4ef60f75-4f6c-43dc-9db1-4ebe388e80df-jpgrendition.jpg
+37|Filtrete Micro Allergen Deep Pleat Filter 1000 MPR 16 x 25 x 4||39.99|3mtm-filtretetm-allergen-defense-micro-allergen-deep-pleat-air-filter-1000mpr-16-x-25-x-4-in-1-pk-0643404p|~fixing/home-environment/home-air-quality-accessories/0643404/16x25x4-3m-filtrete-micro-1000mpr-filter-d7072fd8-cefc-48b4-9dfe-d34b051c1488-jpgrendition.jpg
+38|Bow ABS Cell Core Pipe, 1-1/2 inch x 6 ft||20.99|bow-abs-cell-core-foam-pipe-with-corrosion-resistance-1-1-2-in-x-6-ft-0632777p|~fixing/plumbing/rough-plumbing/0632777/abs-pipes-1-a-foam-cell-core-6a--2adbe8e2-d585-4f00-a8a0-24d500232511-jpgrendition.jpg
+38|Bow ABS Cell Core Pipe, 2 inch x 6 ft||23.99|bow-abs-cell-core-foam-pipe-with-corrosion-resistance-2-in-x-6-ft-0632779p|~fixing/plumbing/rough-plumbing/0632779/abs-pipes-2a-foam-cell-core-6a--e253b60c-351c-4c06-ab02-2aa03944b7df-jpgrendition.jpg
+38|Bow ABS Cell Core Pipe, 1-1/4 inch x 6 ft||14.99|bow-abs-cell-core-foam-pipe-with-corrosion-resistance-1-1-4-in-x-6-ft-0632788p|~fixing/plumbing/rough-plumbing/0632788/abs-pipes-1-1-4-foam-cell-core-6a--fb3017bd-b2a2-4647-8e8e-613a71c39fc5-jpgrendition.jpg
+38|Bow ABS Cell Core Pipe, 1-1/2 inch x 12 ft||34.99|bow-abs-cell-core-foam-pipe-with-corrosion-resistance-1-1-2-in-x-12-ft-0632778p|~fixing/plumbing/rough-plumbing/0632778/abs-pipes-1-a-foam-cell-core-12a--b183def6-080b-4f8b-86a1-90fb35bded23-jpgrendition.jpg
+39|Armacell Foam Pipe Insulation Wrap, 1/2 inch x 3 ft||1.79|armacell-foam-pipe-insulation-wrap-1-2-in-x-3-ft-0630060p|~fixing/plumbing/rough-plumbing/0630060/pipe-wrap-1-2-x-3--4aae095f-cf68-4ab6-be82-db543f4d6fa9-jpgrendition.jpg
+40|Bow Copper Pipe Strap 1/2 inch (10-Pack)||6.99|bow-copper-pipe-strap-0631244p|~fixing/plumbing/rough-plumbing/0631244/strap-solid-copper-pipe-1-2-10-pack-69b662af-627e-4664-965e-94d349f74d03-jpgrendition.jpg
+40|MASTERS All Round Steel Strapping, 1/2 inch x 25 ft||9.99|masters-all-round-steel-strapping-to-hang-pipes-1-2-in-x-25-ft-0633641p|~fixing/plumbing/rough-plumbing/0633641/masters-strapping-steel-gauge-25ft-x-0-50in-c7f90ac6-6ce3-493e-8c48-0514d147f10b.png
+40|Plastic 2-Hole Pipe Strap, Assorted Sizes||2.99|mountable-plastic-2-hole-pipe-strap-assorted-sizes-0630077p|~fixing/plumbing/rough-plumbing/0630077/pipe-strap-1-2-plastic-5ac0d4d6-0636-4c67-b9c6-ae41fe159dd0-jpgrendition.jpg
+41|AIM Aquasol Lead-Free Silver Bearing Plumbing Solder Wire||19.99|aim-aquasol-lead-free-premium-silver-bearing-plumbing-solder-wire-assorted-amount-0586001p|~fixing/tools/welding-soldering/0586004/aim-aquasol-lead-free-solid-wire-solder-4-ounce-497ed69d-e82b-409e-aa94-ff024870c579-jpgrendition.jpg
+41|AIM 96/4 Dura-Pure Lead-Free Solder Wire, 1.5 mm, 28 g||23.99|aim-96-4-dura-pure-lead-free-solder-wire-1-5-mm-28-25-g-0587110p|~fixing/tools/welding-soldering/0587110/aim-96-4-dura-pure-lead-free-solder-wire-1-5mm-28-25-grams-daf9858e-cbe6-48ac-a589-fad65789e8fe-jpgrendition.jpg
+41|AIM Lead-Free Silver-Bearing Plumbing Soldering Kit, 57 g, 3-Pc||26.99|aim-lead-free-silver-bearing-plumbing-soldering-kit-57-g-3-pc-0586009p|~fixing/tools/welding-soldering/0586009/aim-plumber-s-soldering-kit-96cf5d57-96b5-4fcf-8f6d-39ddf586d068-jpgrendition.jpg
+42|AIM Nitroflux Soldering Paste, 57 g||8.29|aim-nitroflux-soldering-paste-57-g-0586007p|~fixing/tools/welding-soldering/0586007/aim-nitroflux-kit-2-ounce-solder-flux-and-brush-00edac97-6c89-4d30-8102-7582b7181b7f-jpgrendition.jpg
+42|AIM Nitroflux Soldering Paste, 454 g||19.99|aim-nitroflux-soldering-paste-454-g-0586017p|~fixing/tools/welding-soldering/0586017/aim-nitroflux-16-ounce-fa9da63d-d7da-4b3f-a650-b914a87ad470-jpgrendition.jpg
+43|Pro Torch Ergonomic Softgrip Torch Kit with Stainless Steel Burner||48.99|pro-torch-ergonomic-softgrip-torch-kit-with-stainless-steel-burner-0587254p|~fixing/tools/welding-soldering/0587254/pro-torch-ergonomic-softgrip-torch-kit-fa6fc9df-ac36-4528-8b77-212156f9fca4-jpgrendition.jpg
+43|Bernzomatic Utility Torch Kit, 400 g||59.99|bernzomatic-utility-torch-kit-400-g-0587513p|~fixing/tools/welding-soldering/0587513/bernzomatic-14-1-ounce-utility-torch-kit-e4877827-81f6-4273-94fc-f8ca68518b22-jpgrendition.jpg
+44|Mastercraft Tube Cutter, 1/8 to 7/8 inch||13.99|mastercraft-tube-cutter-1-8-in-to-7-8-in-0638778p|~fixing/plumbing/rough-plumbing/0638778/mastercraft-1-8-to-7-8-tube-cutter-1bcac364-c22c-47e8-a77f-c9bb05dff6bd.png
+44|BrassCraft Ratcheting PVC Cutter, 1-1/2 inch||28.99|brasscraft-capacity-ratcheting-pvc-cutter-1-1-2-in-4-cm-0585021p|~fixing/plumbing/rough-plumbing/0585021/pvc-cutter-up-to-1-1-2-in-cfe6813c-58a3-46e8-8a4e-c147b8c858fa.png
+44|Waterline PEX & Plumbing Tube Cutter||14.99|waterline-pex-plumbing-tube-cutter-0631776p|~fixing/plumbing/rough-plumbing/0631776/pex-plumbing-tube-cutter-151ce4bd-f294-4729-bc40-01fe4dba14f5-jpgrendition.jpg
+44|BrassCraft Copper Tube Cutter, 1/8 to 1-1/8 inch||17.99|brasscraft-copper-tube-cutter-1-8-in-to-1-1-8-in-0633663p|~fixing/plumbing/rough-plumbing/0633663/tube-cutter-1-8-in-to-1-1-8-in-be18c14f-ec52-4f89-96ed-d82080989e44-jpgrendition.jpg
+45|Dependable Combo PEX Crimp Tool with Pipe Cutter, 1/2 & 3/4 inch||109.99|dependable-plumbing-combo-pex-crimp-tool-with-pipe-cutter-1-2-3-4-in-0631600p|~fixing/plumbing/rough-plumbing/0631600/pex-crimp-tool-with-pipe-cutter-a0c0b974-7bc9-41f5-8096-eacbe5887127-jpgrendition.jpg
+45|Waterline Dependable PEX Angle Crimp Tool, 1/2 inch||144.99|waterline-dependable-pex-angle-crimp-tool-1-2-in-0632665p|~fixing/plumbing/rough-plumbing/0632665/dependable-1-2-pex-angle-crimp-tool-f7e63c53-9961-4286-a1e7-68e18c4b0ef9-jpgrendition.jpg
+46|Mastercraft Cast Iron Pipe Wrench, Assorted Sizes||14.99|mastercraft-cast-iron-pipe-wrench-set-assorted-sizes-with-non-slip-adjusting-ring-for-enhanced-torque-0588362p|~fixing/tools/sockets-wrenches/0588362/mastercraft-8-heavy-duty-pipe-wrench-cf2831c8-e60d-4658-85fb-bc19a5138ab4-jpgrendition.jpg
+46|Mastercraft Aluminum Pipe Wrench, Assorted Sizes||34.99|mastercraft-aluminum-pipe-wrench-assorted-sizes-0588390p|~fixing/tools/sockets-wrenches/0588391/mastercraft-14-aluminium-pipe-wrench-61651aed-364f-4e92-aecc-9c57274cb6f4-jpgrendition.jpg
+46|Mastercraft Cast Iron Pipe Wrench, 24 inch||39.99|mastercraft-cast-iron-pipe-wrench-24-in-0584793p|~fixing/tools/sockets-wrenches/0584793/mastercraft-24-straight-cast-iron-pipewrench-9f972f59-d620-49db-9ee0-1c60c59f6680.png
+46|Mastercraft Grip Breaker Pipe Wrench, 12 inch||34.99|mastercraft-grip-breaker-pipe-wrench-12-in-0580374p|~fixing/tools/sockets-wrenches/0580374/mastercraft-grip-breaker-wrench-b2c98fe8-ed22-4433-a4ea-9e1252cfcfbf.png
+47|PlumbShop Canister Auger with Spring Wire, 15 ft||19.99|plumbshop-ps2410-canister-auger-with-spring-wire-15-ft-0630877p|~fixing/plumbing/rough-plumbing/0630877/plumbshop-canister-auger-15--322209cd-76a0-49e0-8655-7b40eda938f4-jpgrendition.jpg
+47|Mastercraft Drum Auger||22.99|mastercraft-drum-auger-0638797p|~fixing/plumbing/rough-plumbing/0638797/mastercraft-drum-auger-4731af21-a4c6-4afe-8eff-3f4a4f34b834-jpgrendition.jpg
+47|PlumbShop Drum Auger Drill Drive, 1/4 inch x 25 ft||57.99|plumbshop-drum-auger-drill-drive-1-4-in-x-25-ft-0-63-cm-x-7-62-m-0630884p|~fixing/plumbing/rough-plumbing/0630884/plumbshop-drum-auger-drill-drive-1-4-x-25--cdac1f6b-9b06-4d50-8393-cf6bf3249e33-jpgrendition.jpg
+47|Cobra Galvanized Drain Auger, 1/2 inch x 50 ft||74.99|cobra-galvanized-drain-auger-with-speed-grip-handle-1-2-in-x-50-ft-0632751p|~fixing/plumbing/rough-plumbing/0632751/cobra-galvanized-drain-auger-1-2-x-50--829e371c-b702-4d81-b746-af714fbe6ae9-jpgrendition.jpg
+48|PlumbShop Heavy-Duty Cup Plunger, 18 inch||9.99|plumbshop-heavy-duty-cup-plunger-18-in-0638507p|~fixing/plumbing/rough-plumbing/0638507/plunger-6-cup-19-handle-18cbe104-c5e2-4541-aa1c-8e2b5574b461-jpgrendition.jpg
+48|Korky BeeHIVE MAX Toilet Plunger with T-Handle||27.99|korky-beehive-max-toilet-plunger-with-t-handle-0632500p|~fixing/plumbing/rough-plumbing/0632500/korky-beehive-toilet-plunger-fc762b4b-b25a-4b53-b85c-c85f3ba13a7a-jpgrendition.jpg
+48|PlumbShop Plunge & Store Plunger with Caddy||21.99|plumbshop-plunge-store-plunger-with-carry-caddy-white-0630885p|~fixing/plumbing/rough-plumbing/0630885/plumbshop-plunger-caddy-plunge-n-store-95e2dbf7-aa5d-4caa-a400-05d90c8ac2a2-jpgrendition.jpg
+48|PlumbShop Plunge-It High Efficiency Toilet Plunger||16.99|plumbshop-plunge-it-high-efficiency-toilet-plunger-low-flow-0630876p|~fixing/plumbing/rough-plumbing/0630876/plumbshop-plunge-it-low-flow-plunger-645ecfa0-da24-4894-b7be-aae0442e81a5-jpgrendition.jpg
+49|PlumbShop Pipe Thread Compound, 2 oz||4.99|plumbshop-pipe-thread-compound-2-oz-0630891p|~fixing/plumbing/rough-plumbing/0630891/plumbshop-pipe-dope-2-oz--b74c85bb-80b9-4018-874c-685e3d11437f.png
 #store sheret
 0|1/2" Vipert PEX White Pipe (per ft)|CB Supplies|0.47|155790
 0|1/2" AquaPEX White Pipe, 20' length (per ft)|Uponor|0.75|133106
@@ -509,27 +835,143 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 18|Battery Backup Emergency Sump Pump System|Liberty Pumps|588.75|132534
 19|40 USG Natural Gas Atmospheric 40,000 Btu Water Heater|John Wood|1416.02|197091
 19|48 USG Electric 3000W Water Heater|John Wood|1248.02|197953
+20|Sensei CX 199,000 Btu 11 GPM Commercial Tankless Water Heater|RINNAI|2212.99|2144631
+20|Sensei RX Natural Gas 199k Btu Residential Condensing Tankless Water Heater less Valves|RINNAI|1943.99|2144626
+20|Sensei RXP Natural Gas 199k Btu Recirculating Condensing Tankless Water Heater less Valves|RINNAI|2499.99|2144625
+20|Sensei RX Natural Gas 160k Btu Residential Condensing Tankless Water Heater less Valves|RINNAI|1779.99|2144623
+20|Sensei RX Natural Gas 130k Btu Residential Condensing Tankless Water Heater less Valves|RINNAI|1575.99|2144624
+21|Portable Air Conditioner 5k Btu|Forest Air|451.31|2020964
+21|Portable Air Conditioner 12k Btu|Forest Air|603.42|2020965
+21|DUO Smart Inverter Portable Air Conditioner 14k Btu|Midea|817.84|2432701
+21|2 Ton WA13NZ Versus Central Air Conditioner 13.4 SEER2|Weatherking|1698.62|1983110
+21|3 Ton WA13NZ Versus Central Air Conditioner 13.4 SEER2|Weatherking|2208.57|1983108
+22|3T 60k Btu 17 inch 1-Stage Constant Torque Gas Furnace|Weatherking|1831.53|1983096
+22|Upflow/Horizontal 60k Btu 96% Gas Furnace|Midea|2002.81|2399868
+22|Upflow/Horizontal 80k Btu 96% Gas Furnace|Midea|2110.7|2399869
+22|3T 70k Btu 17 inch 1-Stage Constant Torque Gas Furnace|Weatherking|1964.28|1983094
+22|3T 40k Btu 17 inch 1-Stage Constant Torque Gas Furnace|Weatherking|1791.03|1983086
+23|I-Series Plus Combi 120k Btu Heating / 199k Btu DHW Condensing Gas Boiler|RINNAI|3475.22|2281493
+24|Fusion 2 Water Softener System 45k Grain|Franklin Water Treatment|1483.43|2441224
+24|Fusion 2 Water Softener System 30k Grain|Franklin Water Treatment|1300.95|2508112
+24|Fusion 2 Water Softener System 60k Grain|Franklin Water Treatment|1646.87|2399353
+24|Fusion 2 Water Softener System (Cabinet) 30k Grain|Franklin Water Treatment|1449.3|2432648
+24|FSCF1 Stacked Carbon Water Filter & Softener System 30k Grain|Franklin Water Treatment|1604.84|2429146
+25|3/4 inch FPT 25-75 psi Water Pressure Reducing Valve LF25AUB-Z3|Watts|161.81|147389
+25|3/4 inch PEX 25-75 psi Water Pressure Reducing Valve LF25AUB|Watts|187.79|943364
+25|1 inch FPT 25-75 psi Water Pressure Reducing Valve LF25AUB-Z3|Watts|187.79|147391
+26|4.8 USG Fixed Bladder Hydronic Expansion Tank|CALEFACTIO|74.87|1050327
+26|4.4 USG Extrol Hydronic In-Line Expansion Tank EX-30|AMTROL|82.07|879815
+26|2.1 USG Fixed Bladder Hydronic Expansion Tank|CALEFACTIO|54.07|1050325
+26|2 USG Extrol Hydronic In-Line Expansion Tank EX-15|AMTROL|74.81|879813
+27|LR-BB50 Whole House Lead Reduction Water Filter System|Everpure|1113.3|1088952
+27|DuPlex 20 inch Big Blue Water Filter Housing System|Franklin Water Treatment|330.84|2432384
+27|Triple 20 inch Big Blue Water Filter Housing System|Franklin Water Treatment|485.09|2432385
+28|1/2 inch Reduced Pressure Backflow Preventer w/ Flood Sensor LF009|Watts|472.1|1900853
+28|3/4 inch FPT Brass Dual Check Backflow Preventer LF7RU2|Watts|80.57|147409
+28|1 inch LF07S Dual Check Valve|Watts|492.41|947288
+28|1-1/2 inch Sump Pump Check Valve BSC150B|Boshart|4.32|246578
+28|2 inch Hub PVC Ball Check Valve 208S|Flomatic|151.95|189777
+29|1/2 x 3/8 inch PEX x Comp 1/4 Turn Straight Stop Valve|BMI|13.77|136265
+29|1/2 x 3/8 inch PEX x Comp 1/4 Turn Angle Stop Valve|BMI|13.77|136266
+29|1/2 x 3/8 inch Cold Expansion x Comp 1/4 Turn Angle Stop Valve|BMI|10.97|136263
+29|1/2 x 1/4 inch PEX x Comp 1/4 Turn Straight Stop Valve|BMI|14|1105270
+30|1/2 x 3/8 inch PEX x Comp Angle Stop w/ Integral Water Hammer Arrestor|BMI|38.8|1106204
+30|LF15M2-B 3/4 inch MPT Water Hammer Arrester|Watts|69.64|391471
+30|LF15M2-A 1/2 inch MPT Water Hammer Arrester|Watts|43.3|391469
+30|LF15M2-C 1 inch MPT Water Hammer Arrester|Watts|101.72|391473
+30|3/4 inch Quiet Pipes Washing Machine Hammer Arrester|OATEY|27.2|741054
+31|4 inch Frost-Free Wall Hydrant 1/2 inch Cop/MPT LFFHB-1|Watts|148.36|267836
+31|6 inch Frost-Free Wall Hydrant 1/2 inch Cop/MPT LFFHB-1|Watts|152.42|404101
+32|M-Core 4-Port Shower Mixing Valve with Stops - PEX|Moen|88.58|1217038
+32|M-Core 4-Port Shower Mixing Valve with Stops - Copper|Moen|92.9|1220240
+32|M-Core 4-Port Shower Mixing Valve with Stops - Cold Expansion PEX|Moen|88.58|1220241
+32|Universal Tub/Shower Rough-In Valve with Stops (PEX Crimp)|Delta|79.52|22651
+33|Intelligent Elongated Smart Bidet Toilet|Duval|1849.64|2464726
+34|Contractor 333 Continuous Feed Garbage Disposal 3/4 HP|InSinkErator|393.28|2153675
+34|Badger 5 Continuous Feed Garbage Disposal 1/2 HP|InSinkErator|264.91|2504761
+34|GX PRO 1/2 HP Garbage Disposal|Moen|183.99|833336
+34|Pro 1000 Garbage Disposal 1 HP (with Cord)|InSinkErator|696.34|2153678
+36|PRO 1000 Vertical Non-Programmable Thermostat - Heat Only|Honeywell Home|62.48|137230
+36|FocusPRO N100 Non-Programmable Thermostat 1H/1C|Honeywell Home|46.16|2381072
+36|1-Heat Radiant Thermostat w/ Slab Sensor 079|Tekmar|161.9|265175
+36|Heat Only Thermostat 7-32C|Honeywell Home|55.36|137257
+37|16 x 25 x 1 inch Disposable Furnace Filter|Roto Aire|6.73|155320
+37|16 x 25 x 1 inch Pleated MERV 10 Furnace Filter|Roto Aire|13.15|155327
+37|16 x 20 x 1 inch Pleated MERV 10 Furnace Filter|Roto Aire|11.99|155328
+37|20 x 20 x 1 inch Pleated MERV 10 Furnace Filter|Roto Aire|13.48|155326
+38|1-1/2 inch ABS DWV Cellular Core Pipe (per ft)|Plastic Services Products|1.37|2020935
+38|2 inch ABS DWV Cellular Core Pipe (per ft)|Plastic Services Products|1.76|2020936
+38|3 inch ABS DWV Cellular Core Pipe (per ft)|Plastic Services Products|3.54|2020937
+38|4 inch ABS DWV Cellular Core Pipe (per ft)|Plastic Services Products|4.79|2020938
+39|7/8 inch ID x 1/2 inch x 6 ft Tubolit SelfSeal Pipe Insulation|Armacell|10.37|2597115
+39|5/8 x 1/2 inch x 6 ft Tubolit SelfSeal Pipe Insulation|Armacell|7.13|2593293
+39|1-1/8 x 1/2 inch x 6 ft Tubolit SelfSeal Pipe Insulation|Armacell|12.02|2593238
+39|1-3/8 x 1/2 inch x 6 ft Tubolit SelfSeal Pipe Insulation|Armacell|11.76|2649805
+40|1/2 inch Astro Alpha Pipe Clamp (each)|Canadian Astro|0.21|619011
+40|1/2 inch Astro Omega Pipe Clamp (each)|Canadian Astro|0.19|618999
+40|3/4 inch Astro Alpha Pipe Clamp (each)|Canadian Astro|0.23|619013
+40|3/4 inch 2-Hole Pipe Strap Electro-Galvanized (each)|CB Supplies|0.3|1879889
+41|95/5 Lead Free Solder 454 g|American Iron & Metal|94.94|1042166
+41|Premium Lead-Free Wire Solder, Silver 1 lb, 3 mm|Canada Metal|96.81|1387487
+41|Masters Soldering Paste 454 g|Masters|13.28|414669
+41|Masters Soldering Paste 57 g|Masters|5.85|414668
+42|Masters Tinning Flux Brush Top Jar 227 g|Masters|17.09|740242
+42|Griffon 80 mL Universal Flux S-39|Griffon|20.81|1387489
+42|Griffon 320 mL Universal Flux S-39|Griffon|53.77|1387490
+42|Harris Silver Flux 199 g|Air Liquide|61.98|1222210
+43|Vers-A-Flame Heating Torch HT-500FP|Victor|312.86|1782064
+44|1 inch Pipe Cutter - Metal Handle|Boshart|9.89|155932
+44|M12 Copper Tubing Cutter (Tool Only)|Milwaukee|281.22|138080
+44|Tubing Cutter|Milwaukee|42.31|1223878
+44|Internal Pipe Cutter IC1A for PVC, ABS, PEX|Reed|74.59|139010
+45|1 inch PEX Single Cavity Crimp Tool|Lyn Car|138.78|155924
+45|1/2 inch PEX Compact Angle Head Crimp Tool|Lyn Car|163.25|155926
+45|3/4 inch PEX Compact Angle Head Crimp Tool|Lyn Car|163.25|155927
+45|3/4 and 1/2 inch Combo Crimp Tool|Lyn Car|139.53|155925
+45|1/2 inch Single Cavity PEX Crimp Tool|Lyn Car|116.21|155922
+46|12 inch Spud Wrench|Ridgid|127.23|138569
+46|3-1/2 inch OD Aluminum Strap Wrench|Ridgid|94.5|138567
+47|M18 FUEL Drain Snake Kit with Cable Drive, 5/16 Cable|Milwaukee|847.45|387001
+47|M12 Drain Snake Kit|Milwaukee|534.95|138094
+47|M12 Airsnake Drain Cleaning Air Gun Kit|Milwaukee|803.78|371022
+47|M12 FUEL High Speed Chain Snake for 1-1/4 to 2 inch Pipes|Milwaukee|1864.26|2507837
+48|Hydro Blast Force Cup Plunger with 18 inch Wooden Handle|Master Plumber|8.07|1203762
+49|Blue Magic Industrial Pipe Thread Compound 284 mL|Whitlam J.C.|19.28|585158
+49|Masters Metallic Pipe Thread Sealant 250 mL|Masters|26.17|414691
+49|Blue Magic Industrial Pipe Thread Compound 473 mL|Whitlam J.C.|31.92|585173
+49|Talon PTFE Pipe Thread Compound 284 mL|Whitlam J.C.|22.67|165133
+49|Permatex Pipe Joint Compound 479 mL|CB Supplies|42.53|1118461
 #store robinson
-13|Silent Fill Toilet Valve Kit|Kohler|35.8|silent-fill-toilet-valve-kit
-13|Adjustable Fill Valve Kit|Kohler|37.6|adjustable-fill-valve-kit
-14|Flapper for Two-Piece Toilets with Class Five Technology|Kohler|22.2|flapper-for-two-piece-toilets-with-class-five-technology
-14|Flapper for One-Piece Toilets with Class Five Technology|Kohler|23.1|flapper-for-one-piece-toilets-with-class-five-technology
-14|Shark Fin Toilet Flapper|Kohler|19.85|shark-fin-toilet-flapper
-14|Flapper (Hinge)|Kohler|16.05|flapper-hinge
-17|Azure Pull Down Kitchen Faucet with 1-Jet Spray|Riobel|442|azure-pull-down-kitchen-faucet-with-1-jet-spray
-17|Studio Pull Down Kitchen Faucet|Aquabrass|269|studio-pull-down-kitchen-faucet
-17|Arte H16 Kitchen Faucet with Pull Down Spray|Baril|611|arte-h16-high-single-hole-kitchen-faucet-with-pull-down-spray
-17|Concetto Pull Out Kitchen Faucet, High Spout|Grohe|650|concetto-pull-out-kitchen-faucet-high-spout
+13|Silent Fill Toilet Valve Kit|Kohler|35.8|silent-fill-toilet-valve-kit|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/K-GP1138930.png?width=200
+13|Adjustable Fill Valve Kit|Kohler|37.6|adjustable-fill-valve-kit|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/K-GP1083167FillValveKit.png?width=200
+14|Flapper for Two-Piece Toilets with Class Five Technology|Kohler|22.2|flapper-for-two-piece-toilets-with-class-five-technology|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/KohlerGP1078441.jpg?width=200
+14|Flapper for One-Piece Toilets with Class Five Technology|Kohler|23.1|flapper-for-one-piece-toilets-with-class-five-technology|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/KohlerGP1039444.jpg?width=200
+14|Shark Fin Toilet Flapper|Kohler|19.85|shark-fin-toilet-flapper|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/K-GP1078440.png?width=200
+14|Flapper (Hinge)|Kohler|16.05|flapper-hinge|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/KohlerGP84995_GP84995.jpg?width=200
+17|Azure Pull Down Kitchen Faucet with 1-Jet Spray|Riobel|442|azure-pull-down-kitchen-faucet-with-1-jet-spray|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/RiobelAZ101C_AZ101C.jpg?width=200
+17|Studio Pull Down Kitchen Faucet|Aquabrass|269|studio-pull-down-kitchen-faucet|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Aquabrass3345NPC_3345N_Studio_Kitchen_Faucet.jpg?width=200
+17|Arte H16 Kitchen Faucet with Pull Down Spray|Baril|611|arte-h16-high-single-hole-kitchen-faucet-with-pull-down-spray|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/BarilCUI-9340-02L-YY_CUI-9340-02L-YY_8f69d319-b182-48c9-8eee-0f0ce29e3653.jpg?width=200
+17|Concetto Pull Out Kitchen Faucet, High Spout|Grohe|650|concetto-pull-out-kitchen-faucet-high-spout|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Grohe32665003_32665003.jpg?width=200
+33|D-Neo One-Piece Rimless Toilet|Duravit|620|d-neo-one-piece-rimless-toilet|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Duravit20080100U3_20080100U3.jpg?width=200
+33|Highline Two-Piece Toilet (Bowl Only)|Kohler|312|highline-two-piece-toilet-bowl-only|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Highline_Elongatedtoiletbowl-White_d4646cb5-ae04-413f-8632-e2b39916231b.png?width=200
+33|Starck 3 Wall-Mounted Compact Toilet (Bowl Only)|Duravit|711|starck-3-wall-mounted-compact-toilet-bowl-only|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Duravit2227090092_DUS_D222709.jpg?width=200
+33|DuraStyle One-Piece Toilet|Duravit|853|durastyle-one-piece-toilet|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Duravit2157010005_DUS_D215701.jpg?width=200
+33|Starck 2 One-Piece Toilet|Duravit|2188|starck-2-one-piece-toilet|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Duravit2133010005_DUS_D213301.jpg?width=200
+32|R45 1/2-Inch 3-Way Thermostatic/Pressure Balance Coaxial Valve Rough|Riobel|236|r45-1-2-inch-3-way-type-t-p-thermostatic-pressure-balance-coaxial-valve-rough|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Riobel-0.5inTherm_PressureBalanceRough-inValveWithupto5Functions-R45.png?width=200
+32|MasterShower 3/4-Inch 2- or 3-Way Transfer Valve|Kohler|371|mastershower-3-4-inch-2-or-3-way-transfer-valve|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Kohler728-K-NA_728-K-NA.jpg?width=200
+32|R23 1/2-Inch 2-Way Thermostatic/Pressure Balance Coaxial Valve Rough|Riobel|181.3|r23-1-2-inch-2-way-type-t-p-thermostatic-pressure-balance-coaxial-valve-rough|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Riobel-R23-0.5inTherm_PressureBalanceRough-inValveWithupto3Functions.png?width=200
+32|Grohtherm 1000 Thermostatic Shower Valve|Grohe|529|grohtherm-1000-thermostatic-shower-valve|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/Grohe34150003.jpg?width=200
+32|Zip B66 Pressure Balanced 2-Way Diverter Shower Control Valve|Baril|546|zip-collection-b66-complete-pressure-balanced-2-way-diverter-shower-control-valve|https://cdn.shopify.com/s/files/1/0602/9859/2454/files/BarilB66-9181-00-NN_B66-9181-00-NN.jpg?width=200
 </script>
 <script>
 {
 const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters","Tankless water heaters","Air conditioners","Furnaces","Boilers","Water softeners","Pressure reducing valves","Expansion tanks","Whole-house water filters","Backflow & check valves","Quarter-turn shut-off valves","Water hammer arresters","Frost-free hose bibs","Shower valves","Toilets","Garbage disposals","Gas flex connectors","Thermostats","Furnace filters","ABS pipe","Pipe insulation","Pipe hangers & straps","Solder","Soldering flux","Propane torches","Pipe cutters","PEX crimp tools","Pipe wrenches","Drain augers & snakes","Plungers","Pipe dope & sealants"];
 const STORES={
- hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",url:id=>"https://www.homedepot.ca/search?q="+id},
- rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",url:id=>"https://www.rona.ca/en/search?q="+id},
- ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
- sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
- robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",url:id=>"https://www.robinsonco.ca/products/"+id}
+ hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",addr:"1818 16 Ave NW, Calgary T2M 0L8",tel:"403-284-7925",pro:"Pro Desk 403-284-7928",img:id=>"https://images.homedepot.ca/productimages/p_"+id+".jpg",url:id=>"https://www.homedepot.ca/search?q="+id},
+ rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",addr:"2909 Sunridge Way NE, Calgary T1Y 7K7",tel:"403-277-0044",img:id=>"https://cdn.rona.ca/images/"+id+"_M.jpg",url:id=>"https://www.rona.ca/en/search?q="+id},
+ ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",addr:"Pacific Place, 3516 8 Ave NE, Calgary T2A 6K5",tel:"403-248-6400",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
+ sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",addr:"1320 Highfield Cres SE, Calgary T2G 5M3",tel:"403-259-6671",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
+ robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",addr:"4120 Blackfoot Trail SE, Calgary T2G 4E6",tel:"403-245-8637",url:id=>"https://www.robinsonco.ca/products/"+id}
 };
 const STATUS=[
  ["Home Depot","live","Public prices pulled for the Calgary North Hill store."],
@@ -545,6 +987,7 @@ const STATUS=[
  ["Plumbateria","none","Showroom website only, with no online prices (call 403-243-9300)."],
  ["Kasa Supply","none","Couldn't find a Calgary web store. The Kasa Supply that shows up online is in Surrey, BC."]
 ];
+const SK={"Home Depot":"hd","RONA":"rona","Canadian Tire":"ct","Andrew Sheret":"sheret","BA Robinson / Robinson Supply":"robinson"};
 const STOP=new Set("in inch x the and with for of to a pex pipe ft foot each per pack pk".split(" "));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=v=>"$"+(v<10?v.toFixed(2):v.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}));
@@ -555,7 +998,8 @@ document.getElementById("raw").textContent.split("\n").forEach(l=>{
   l=l.trim(); if(!l)return;
   if(l.startsWith("#store ")){store=l.slice(7);return}
   const [c,name,brand,price,id,img]=l.split("|");
-  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store,img:/^https:\/\//.test(img||"")?img:""};
+  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store,img:/^https:\/\//.test(img||"")?img:/^~/.test(img||"")?"https://media-www.canadiantire.ca/product/"+img.slice(1)+"?im=whresize&wid=200&hei=200":""};
+  if(!it.img&&STORES[store]&&STORES[store].img)it.img=STORES[store].img(id);
   enrich(it); it.key=items.length; items.push(it);
 });
 function enrich(it){
@@ -596,6 +1040,8 @@ $("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CAT
 $("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
 $("sort").value=S.sort;
 
+const maps=a=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a);
+const loc=k=>{const s=STORES[k];return `<a href="${maps(s.addr)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-pin"/></svg>${esc(s.addr)}</a><a href="tel:${s.tel.replace(/\D/g,"")}"><svg class="i"><use href="#i-tel"/></svg>${esc(s.tel)}</a>`};
 const badge=k=>`<span class="badge" style="--dot:${STORES[k].c}">${esc(STORES[k].n)}</span>`;
 function filtered(){
   const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -626,6 +1072,7 @@ function card(it,minUnit){
   return `<article class="item${sel?" sel":""}">
    <div class="hd">${it.img?`<img class="ph" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div>${it.war?`<div class="war">${esc(it.war)}</div>`:""}</div></div>
    <div><div class="pr">${money(it.price)}</div>${it.ul?`<div class="up">${money(it.unit)}${it.ul}${it.note?" · "+esc(it.note):""}</div>`:""}</div>
+   <div class="loc">${loc(it.store)}</div>
    <div class="ft">${badge(it.store)}${minUnit!=null&&it.unit===minUnit?'<span class="best">Lowest unit price</span>':""}
     <span class="act"><button data-fav="${it.key}" class="star${S.fav.has(fk(it))?" on":""}" aria-pressed="${S.fav.has(fk(it))}" aria-label="Save to my items"><svg class="i"><use href="#i-star"/></svg></button><button data-sim="${it.key}">Similar</button><button data-sel="${it.key}" class="${sel?"on":""}" aria-pressed="${sel}">${sel?"Added":"Compare"}</button><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener" aria-label="Open at store"><svg class="i"><use href="#i-ext"/></svg></a></span></div>
   </article>`;
@@ -662,8 +1109,8 @@ function render(){
       ${rows.map((r,i)=>`<div class="brow${i?"":" win"}"><span class="lab">${esc(STORES[r.store].n)}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(6,r.unit/max*100)}%;background:${STORES[r.store].c}33"></span><span class="nm2">${esc(r.name)}</span></span><span class="v">${money(r.unit)}${esc(r.ul||"")}</span></div>`).join("")}</section>`;
     }).join("")||`<p class="empty">No prices for that search.</p>`;
   }else{
-    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p></div>`).join("")}</div>
-    <p class="note">${items.length} prices checked Dec 23, 2026, 6:47 AM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p>${SK[n]?`<div class="item"><div class="loc">${loc(SK[n])}</div></div>`:""}</div>`).join("")}</div>
+    <p class="note">${items.length} prices checked Dec 23, 2026, 4:00 PM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
   }
   const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
 }
@@ -692,7 +1139,7 @@ $("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 $("store").addEventListener("change",e=>{S.store=e.target.value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
-$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 23, 2026, 6:47 AM`;
+$("meta").textContent=`${items.length} prices · 5 stores · 50 categories · checked Dec 23, 2026, 4:00 PM`;
 render();
 }
 </script>

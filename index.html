@@ -56,6 +56,9 @@ main{padding:20px 16px 40px}
 .item{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border:2px solid transparent;box-shadow:var(--shadow);transition:transform .2s var(--ease),border-color .2s var(--ease)}
 .item:hover{transform:translateY(-2px)}
 .item.sel{border-color:var(--pri)}
+.item .hd{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.item .ph{width:64px;height:64px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.item .war{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:var(--acc,#c2410c)}
 .item .nm{font-weight:700;font-size:15px;line-height:1.3}
 .item .br{font-size:13px;color:var(--mute);margin-top:2px}
 .item .pr{font-weight:800;font-size:26px;text-align:right;line-height:1}
@@ -520,7 +523,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 </script>
 <script>
 {
-const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters"];
+const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters","Tankless water heaters","Air conditioners","Furnaces","Boilers","Water softeners","Pressure reducing valves","Expansion tanks","Whole-house water filters","Backflow & check valves","Quarter-turn shut-off valves","Water hammer arresters","Frost-free hose bibs","Shower valves","Toilets","Garbage disposals","Gas flex connectors","Thermostats","Furnace filters","ABS pipe","Pipe insulation","Pipe hangers & straps","Solder","Soldering flux","Propane torches","Pipe cutters","PEX crimp tools","Pipe wrenches","Drain augers & snakes","Plungers","Pipe dope & sealants"];
 const STORES={
  hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",url:id=>"https://www.homedepot.ca/search?q="+id},
  rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",url:id=>"https://www.rona.ca/en/search?q="+id},
@@ -551,12 +554,13 @@ const items=[];let store="";
 document.getElementById("raw").textContent.split("\n").forEach(l=>{
   l=l.trim(); if(!l)return;
   if(l.startsWith("#store ")){store=l.slice(7);return}
-  const [c,name,brand,price,id]=l.split("|");
-  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store};
+  const [c,name,brand,price,id,img]=l.split("|");
+  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store,img:/^https:\/\//.test(img||"")?img:""};
   enrich(it); it.key=items.length; items.push(it);
 });
 function enrich(it){
   const n=it.name;
+  const wm=n.match(/(\d+|lifetime)[\s-]*(?:year|yr)s?\b(?![^]*btu\s*$)/i)||n.match(/\b(lifetime) warranty/i);it.war=wm?(/life/i.test(wm[1])?"Lifetime":wm[1]+"-yr")+" warranty":"";
   const m=n.match(/(\d-\d\/\d|\d\s\d\/\d|\d\/\d|\d\.\d|\d)\s*(?:-?\s*(?:in\b|inch|"|''|in\.))/i);
   it.size=m?m[1].replace(" ","-").replace("1.5","1-1/2").replace("0.5","1/2"):"";
   let pack=1,pm=n.match(/(?:pack of|box of|pk of)\s*(\d+)|(\d+)\s*-?\s*(?:pack|pk)\b|(\d+)\/pack/i);
@@ -587,7 +591,8 @@ try{const s=JSON.parse(localStorage.getItem("cpp")||"{}");if(s.sort)S.sort=s.sor
 const $=id=>document.getElementById(id);
 const save=()=>{try{localStorage.setItem("cpp",JSON.stringify({sort:S.sort,cat:S.cat,fav:[...S.fav]}))}catch(e){}};
 
-$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CATS.map((c,i)=>`<button class="chip" data-c="${i}">${esc(c)}</button>`)).join("");
+const HAS=new Set(items.map(i=>i.cat));if(!HAS.has(S.cat))S.cat=-1;
+$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CATS.map((c,i)=>HAS.has(i)?`<button class="chip" data-c="${i}">${esc(c)}</button>`:"")).join("");
 $("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
 $("sort").value=S.sort;
 
@@ -619,7 +624,7 @@ const perStore=(c,f)=>Object.keys(STORES).map(k=>{const xs=items.filter(i=>i.cat
 function card(it,minUnit){
   const sel=S.sel.has(it.key);
   return `<article class="item${sel?" sel":""}">
-   <div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div></div>
+   <div class="hd">${it.img?`<img class="ph" src="${esc(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div>${it.war?`<div class="war">${esc(it.war)}</div>`:""}</div></div>
    <div><div class="pr">${money(it.price)}</div>${it.ul?`<div class="up">${money(it.unit)}${it.ul}${it.note?" · "+esc(it.note):""}</div>`:""}</div>
    <div class="ft">${badge(it.store)}${minUnit!=null&&it.unit===minUnit?'<span class="best">Lowest unit price</span>':""}
     <span class="act"><button data-fav="${it.key}" class="star${S.fav.has(fk(it))?" on":""}" aria-pressed="${S.fav.has(fk(it))}" aria-label="Save to my items"><svg class="i"><use href="#i-star"/></svg></button><button data-sim="${it.key}">Similar</button><button data-sel="${it.key}" class="${sel?"on":""}" aria-pressed="${sel}">${sel?"Added":"Compare"}</button><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener" aria-label="Open at store"><svg class="i"><use href="#i-ext"/></svg></a></span></div>
@@ -645,7 +650,7 @@ function render(){
     const minUnit=S.cat>=0&&list.length?Math.min(...list.filter(x=>x.ul).map(x=>x.unit)):null;
     V.innerHTML=list.length?`<div class="grid">${list.map(it=>card(it,minUnit)).join("")}</div>`:`<p class="empty">Nothing matches that yet. Try a shorter search like “valve” or pick another category.</p>`;
   }else if(S.v==="compare"){
-    const cats=S.cat>=0?[S.cat]:CATS.map((_,i)=>i);
+    const cats=S.cat>=0?[S.cat]:CATS.map((_,i)=>i).filter(i=>HAS.has(i));
     const all=filtered();
     $("count").textContent="Cheapest per store";
     V.innerHTML=cats.map(c=>{

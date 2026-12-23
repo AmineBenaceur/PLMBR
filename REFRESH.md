@@ -43,3 +43,24 @@ const out=[];for(const i of [13,14,17]){const j=await fetch('/search/suggest.jso
 ```js
 (async(i)=>{let cards=[];for(let k=0;k<20;k++){cards=[...document.querySelectorAll('a[href*="/pdp/"]')].filter(a=>/\$\d/.test(a.innerText));if(cards.length>3)break;await new Promise(r=>setTimeout(r,700))}const seen=new Set(),res=[];for(const a of cards){const id=a.getAttribute('href').split('?')[0].replace(/.*\/pdp\//,'').replace('.html','');if(seen.has(id))continue;seen.add(id);const X=a.innerText.split('\n').map(s=>s.trim()).filter(Boolean),p=X.find(s=>/\$\d/.test(s));if(!p||!OK[i](X[0]))continue;res.push(L(i,X[0],'',p.replace(/.*?\$([\d,.]+).*/,'$1').replace(',',''),id));if(res.length>=5)break}return res.join('\n')})(INDEX)
 ```
+
+## Faster method used since Dec 23 (preferred)
+Instead of rewriting whole store blocks, re-check prices of the curated items by id:
+build a `{id:price}` map per store from the newest data file, run each store's search terms in-page to collect fresh `{id:price}` for everything returned (HD pageSize=40 plus a search by code for misses; RONA re-search misses by SKU; Sheret size=40; Robinson `/products/<handle>.js` price/100; CT step through the 20 search pages with localStorage accumulation), return only changed prices, and patch them into a copy of the file. Items not found keep their old price. Treat a drop of more than 50% as suspect and keep the old price.
+Date text: replace the previous "checked <date>" (3 places in src/app.html) with the run's Calgary date/time.
+After building: republish the artifact, then copy index.html, src/app.html and the new data file into /home/user/plmbr, commit and push main (Pages workflow deploys).
+Last artifact version: 1798030496-f354
+
+## PENDING one-time expansion (Amine asked Dec 23): do this on the next run where the browser is reachable, then delete this section
+Goal: add categories 20-49 (already in src/app.html CATS), add photos (6th field `img`, https URL) to every item, and show warranties (the app parses "N Year"/"lifetime" from names automatically; also include store protection-plan/extended-warranty products if a search returns them, under the item's category name prefix "Protection plan:").
+Line format becomes `cat|name|brand|price|id|img`.
+New terms (index = 20 + position):
+```js
+const T2=["tankless water heater","air conditioner","furnace","boiler","water softener","pressure reducing valve","expansion tank","whole house water filter","check valve","1/4 turn shut off valve","water hammer arrestor","frost free hose bib","shower valve","toilet","garbage disposal","gas connector","thermostat","furnace filter","abs pipe","pipe insulation","pipe strap","lead free solder","soldering flux","propane torch","pipe cutter","pex crimp tool","pipe wrench","drain auger","plunger","pipe thread sealant"];
+const OK2=[n=>/tankless/i.test(n),n=>/air condition|heat pump|mini.?split/i.test(n)&&!/cover|filter|bracket|pad/i.test(n),n=>/furnace/i.test(n)&&!/filter|cement|igniter/i.test(n),n=>/boiler/i.test(n),n=>/soften/i.test(n)&&!/salt|cleaner/i.test(n),n=>/pressure/i.test(n)&&/valve|regulat/i.test(n),n=>/expansion tank/i.test(n),n=>/filter/i.test(n)&&/whole|house|system/i.test(n),n=>/check valve|backflow/i.test(n),n=>/valve/i.test(n)&&/stop|shut|turn/i.test(n),n=>/hammer/i.test(n),n=>/hose bib|sillcock|frost/i.test(n),n=>/shower/i.test(n)&&/valve/i.test(n),n=>/toilet/i.test(n)&&!/seat|flapper|fill|wax|bolt|brush|paper|cleaner|handle|lever/i.test(n),n=>/disposal|disposer/i.test(n)&&!/cleaner|wrench/i.test(n),n=>/gas/i.test(n)&&/connector/i.test(n),n=>/thermostat/i.test(n),n=>/furnace filter|air filter|merv|mpr/i.test(n),n=>/abs/i.test(n)&&/pipe/i.test(n)&&!/cement|trap|fitting|elbow/i.test(n),n=>/insulat/i.test(n),n=>/strap|hanger|clamp/i.test(n),n=>/solder/i.test(n)&&!/iron|gun|station/i.test(n),n=>/flux/i.test(n),n=>/torch/i.test(n),n=>/cutter/i.test(n),n=>/crimp/i.test(n)&&/tool/i.test(n),n=>/wrench/i.test(n),n=>/auger|snake/i.test(n),n=>/plunger/i.test(n),n=>/sealant|dope|compound/i.test(n)];
+const IMG=o=>{let r='';JSON.stringify(o,(k,v)=>{if(!r&&typeof v==='string'&&/^(https:)?\/\/\S+\.(jpe?g|png|webp)/i.test(v))r=v;return v});return r?(r.startsWith('//')?'https:'+r:r):''};
+```
+Per store: run T2 with OK2 like the main snippets (up to 5 items per term), appending `|img` from IMG(product) (HD/Sheret/Robinson JSON), `tile.querySelector('img')` src/data-src (RONA), or the card's img src (CT). Robinson only has toilets/shower valves, so run it for 32,33.
+For existing items: during the price pass also collect id->img and add the 6th field to every existing line found.
+Check images load from GitHub Pages; if a store's images fail (hotlink blocked), drop that store's img fields.
+After: tell Amine in the thread how many new items and categories were added, and that photos and warranty labels are in.

@@ -49,18 +49,13 @@ Instead of rewriting whole store blocks, re-check prices of the curated items by
 build a `{id:price}` map per store from the newest data file, run each store's search terms in-page to collect fresh `{id:price}` for everything returned (HD pageSize=40 plus a search by code for misses; RONA re-search misses by SKU; Sheret size=40; Robinson `/products/<handle>.js` price/100; CT step through the 20 search pages with localStorage accumulation), return only changed prices, and patch them into a copy of the file. Items not found keep their old price. Treat a drop of more than 50% as suspect and keep the old price.
 Date text: replace the previous "checked <date>" (3 places in src/app.html) with the run's Calgary date/time.
 After building: republish the artifact, then copy index.html, src/app.html and the new data file into /home/user/plmbr, commit and push main (Pages workflow deploys).
-Last artifact version: 1798030496-f354
+Last artifact version: 1798063733-cb0c
 
-## PENDING one-time expansion (Amine asked Dec 23): do this on the next run where the browser is reachable, then delete this section
-Goal: add categories 20-49 (already in src/app.html CATS), add photos (6th field `img`, https URL) to every item, and show warranties (the app parses "N Year"/"lifetime" from names automatically; also include store protection-plan/extended-warranty products if a search returns them, under the item's category name prefix "Protection plan:").
-Line format becomes `cat|name|brand|price|id|img`.
-New terms (index = 20 + position):
-```js
-const T2=["tankless water heater","air conditioner","furnace","boiler","water softener","pressure reducing valve","expansion tank","whole house water filter","check valve","1/4 turn shut off valve","water hammer arrestor","frost free hose bib","shower valve","toilet","garbage disposal","gas connector","thermostat","furnace filter","abs pipe","pipe insulation","pipe strap","lead free solder","soldering flux","propane torch","pipe cutter","pex crimp tool","pipe wrench","drain auger","plunger","pipe thread sealant"];
-const OK2=[n=>/tankless/i.test(n),n=>/air condition|heat pump|mini.?split/i.test(n)&&!/cover|filter|bracket|pad/i.test(n),n=>/furnace/i.test(n)&&!/filter|cement|igniter/i.test(n),n=>/boiler/i.test(n),n=>/soften/i.test(n)&&!/salt|cleaner/i.test(n),n=>/pressure/i.test(n)&&/valve|regulat/i.test(n),n=>/expansion tank/i.test(n),n=>/filter/i.test(n)&&/whole|house|system/i.test(n),n=>/check valve|backflow/i.test(n),n=>/valve/i.test(n)&&/stop|shut|turn/i.test(n),n=>/hammer/i.test(n),n=>/hose bib|sillcock|frost/i.test(n),n=>/shower/i.test(n)&&/valve/i.test(n),n=>/toilet/i.test(n)&&!/seat|flapper|fill|wax|bolt|brush|paper|cleaner|handle|lever/i.test(n),n=>/disposal|disposer/i.test(n)&&!/cleaner|wrench/i.test(n),n=>/gas/i.test(n)&&/connector/i.test(n),n=>/thermostat/i.test(n),n=>/furnace filter|air filter|merv|mpr/i.test(n),n=>/abs/i.test(n)&&/pipe/i.test(n)&&!/cement|trap|fitting|elbow/i.test(n),n=>/insulat/i.test(n),n=>/strap|hanger|clamp/i.test(n),n=>/solder/i.test(n)&&!/iron|gun|station/i.test(n),n=>/flux/i.test(n),n=>/torch/i.test(n),n=>/cutter/i.test(n),n=>/crimp/i.test(n)&&/tool/i.test(n),n=>/wrench/i.test(n),n=>/auger|snake/i.test(n),n=>/plunger/i.test(n),n=>/sealant|dope|compound/i.test(n)];
-const IMG=o=>{let r='';JSON.stringify(o,(k,v)=>{if(!r&&typeof v==='string'&&/^(https:)?\/\/\S+\.(jpe?g|png|webp)/i.test(v))r=v;return v});return r?(r.startsWith('//')?'https:'+r:r):''};
-```
-Per store: run T2 with OK2 like the main snippets (up to 5 items per term), appending `|img` from IMG(product) (HD/Sheret/Robinson JSON), `tile.querySelector('img')` src/data-src (RONA), or the card's img src (CT). Robinson only has toilets/shower valves, so run it for 32,33.
-For existing items: during the price pass also collect id->img and add the 6th field to every existing line found.
-Check images load from GitHub Pages; if a store's images fail (hotlink blocked), drop that store's img fields.
-After: tell Amine in the thread how many new items and categories were added, and that photos and warranty labels are in.
+
+## Dec 23 expansion (done)
+50 categories now (20-49 added: tankless, AC, furnaces, boilers, softeners, PRVs, expansion tanks, filters, check/backflow, stops, hammer arresters, hose bibs, shower valves, toilets, disposals, gas connectors, thermostats, furnace filters, ABS pipe, insulation, hangers, solder, flux, torches, cutters, crimp tools, wrenches, augers, plungers, sealants).
+Line format: `cat|name|brand|price|id|img` (img optional). Photos: HD and RONA images are built from the id in the app (no img field needed); Robinson uses full Shopify URLs; CT uses `~path` (app prefixes https://media-www.canadiantire.ca/product/); Sheret has no product photos.
+The price pass (id diff method) covers new categories automatically since they are in the data file. Search terms for 20-49 are in git history of this file if a full re-scrape is needed.
+Store addresses/phones are in STORES in src/app.html (HD North Hill, RONA+ Sunridge, CT Pacific Place, Sheret Highfield Cres SE, Robinson Blackfoot Trail SE).
+TODO when convenient: add CT photos for the 68 original CT items (old lines have no img).
+Last artifact version: see memory/plumbing-price-app.md or get_artifact.

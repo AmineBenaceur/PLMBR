@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLMBR</title>
+<meta name="claude:search" content="PLMBR is a mobile-first price comparison app for plumbing supplies in Calgary. Search or pick a category, sort by store or price, compare unit prices, save frequently bought parts and see similar products from other stores side by side. Bold green block design with orange deal highlights and a bottom tab bar, like a shopping app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ecfdf5,#03140f);--ink:light-dark(#052e22,#e7fbf2);--mute:light-dark(#47605a,#9fbcb2);
+ --card:light-dark(#fff,#0b231b);--line:light-dark(#c6eedb,#173a2e);--soft:light-dark(#d9f7e8,#10352a);
+ --pri:light-dark(#047857,#10b981);--pri-d:light-dark(#064e3b,#052e22);--on-pri:light-dark(#fff,#03140f);
+ --acc:light-dark(#c2410c,#fb923c);--acc-bg:light-dark(#ffedd5,#3b1a08);
+ --shadow:0 1px 2px rgba(5,46,34,.06),0 6px 20px -8px rgba(5,46,34,.18);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.pr,.big,.logo{font-family:Rubik,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--pri)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--pri-d);color:#ecfdf5;padding:calc(16px + env(safe-area-inset-top)) 16px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:260px;border-radius:50%;border:38px solid #10b981;opacity:.35}
+header::before{content:"";position:absolute;right:120px;bottom:-70px;width:140px;height:140px;border-radius:50%;background:#ea580c;opacity:.85}
+header .wrap{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(34px,7vw,50px);letter-spacing:.04em;line-height:1}
+.logo .mk{width:44px;height:44px;border-radius:12px;background:#10b981;display:grid;place-items:center;color:#052e22}
+.logo .mk svg{width:26px;height:26px;stroke-width:2.4}
+.tag{margin:10px 0 16px;font-size:17px;color:#bdf3d9;max-width:36ch}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 14px;height:54px;max-width:640px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.search svg{color:#047857}
+.search input{flex:1;border:0;background:transparent;height:100%;font-size:16px;color:#052e22;outline:none}
+.search:focus-within{outline:3px solid #fb923c;outline-offset:2px}
+#meta{margin:12px 0 0;font-size:14px;color:#a7e9c9}
+nav.tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--pri-d);padding:6px;border-radius:20px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+nav.tabs button{height:56px;border:0;border-radius:14px;background:transparent;color:#a7e9c9;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;transition:background .2s var(--ease),color .2s var(--ease)}
+nav.tabs button[aria-pressed=true]{background:#10b981;color:#052e22}
+nav.tabs button:hover{color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.chip:hover{border-color:var(--pri)}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.row2{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.row2 select{height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;font-weight:600;flex:1 1 150px;max-width:260px}
+.count{font-size:14px;color:var(--mute);margin-left:auto;font-weight:600}
+main{padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.item{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border:2px solid transparent;box-shadow:var(--shadow);transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.item:hover{transform:translateY(-2px)}
+.item.sel{border-color:var(--pri)}
+.item .nm{font-weight:700;font-size:15px;line-height:1.3}
+.item .br{font-size:13px;color:var(--mute);margin-top:2px}
+.item .pr{font-weight:800;font-size:26px;text-align:right;line-height:1}
+.item .up{font-size:12px;color:var(--mute);text-align:right;margin-top:4px;font-weight:600}
+.item .ft{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px 4px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.best{font-size:12px;font-weight:800;color:var(--acc);background:var(--acc-bg);padding:4px 10px;border-radius:999px}
+.act{margin-left:auto;display:flex;gap:6px}
+.act button,.act a{height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--ink);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.act button:hover,.act a:hover{border-color:var(--pri)}
+.act button.on{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.act button.star{padding:0}
+.act button.star.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.act button.star.on svg{fill:currentColor}
+.act svg.i{width:18px;height:18px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+section.cmp{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+section.cmp h2{font-size:21px}
+section.cmp p.sub{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.8em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.brow .lab{font-weight:700}
+.brow .track{height:32px;background:var(--soft);border-radius:10px;position:relative;overflow:hidden}
+.brow .fill{height:100%;border-radius:10px}
+.brow .nm2{position:absolute;left:10px;right:10px;top:0;line-height:32px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.brow .v{text-align:right;font-family:Rubik,sans-serif;font-weight:700}
+.brow.win .v{color:var(--acc)}
+.stores{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.st{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.st h3{font-size:19px}
+.st .s{display:inline-block;margin:8px 0 4px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.s.live{background:#d1fae5;color:#065f46}.s.trade{background:#ffedd5;color:#9a3412}.s.none{background:#e2e8f0;color:#334155}
+.st p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:19;width:min(560px,calc(100% - 20px));background:var(--acc);color:#fff;padding:8px 8px 8px 16px;border-radius:16px;display:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.tray.show{display:block}
+.tray .wrap{display:flex;gap:8px;align-items:center;font-weight:700}
+.tray button{height:44px;border-radius:12px;border:0;padding:0 14px;font-weight:800}
+.tray .go{background:#fff;color:#9a3412;margin-left:auto}
+.tray .clr{background:transparent;color:#fff;text-decoration:underline}
+dialog{border:0;border-radius:24px 24px 0 0;padding:0;width:100%;max-width:860px;margin:auto auto 0;max-height:88vh;background:var(--bg);color:var(--ink)}
+@media(min-width:700px){dialog{border-radius:24px;margin:auto}}
+dialog::backdrop{background:rgba(3,20,15,.6)}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--pri-d);color:#ecfdf5;position:sticky;top:0}
+.dh h2{font-size:21px;flex:1}
+.dh button{height:44px;width:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.db{padding:14px 18px 22px;overflow:auto}
+.side{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.side>div{scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.side .pr{font-weight:800;font-size:28px}
+.side dl{margin:8px 0 0;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
+.side dt{color:var(--mute)}.side dd{margin:0;font-weight:700}
+.fq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.fq button{border:0;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.fq button:hover{transform:translateY(-3px)}
+.fq button:nth-child(4n+1){background:var(--pri-d);color:#ecfdf5}
+.fq button:nth-child(4n+1) small{color:#a7e9c9}
+.fq b{font-family:Rubik,sans-serif;font-size:17px}
+.fq .big{font-weight:800;font-size:32px;line-height:1.1}
+.fq .big small{font-size:15px;font-weight:600}
+.fq small{color:var(--mute);font-size:13px;font-weight:600}
+.fq .bars{display:grid;gap:4px;margin-top:8px}
+.fq .bars span{display:block;height:7px;border-radius:4px}
+h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);font-size:15px;max-width:60ch}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.item:hover,.fq button:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 7h9a4 4 0 0 1 4 4v10"/><path d="M3 12h7a1 1 0 0 1 1 1v8"/><path d="M3 5v9M14 21h4"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
+  <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
+  <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
+  <p id="meta">Prices checked Dec 20, 2026</p>
+</div></header>
+<nav class="tabs" aria-label="Views">
+  <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
+  <button data-v="browse" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Browse</button>
+  <button data-v="compare" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg>Cheapest</button>
+  <button data-v="stores" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg>Stores</button>
+</nav>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="chips" id="cats" role="group" aria-label="Category"></div>
+  <div class="row2">
+    <select id="sort" aria-label="Sort">
+      <option value="price">Price: low to high</option>
+      <option value="-price">Price: high to low</option>
+      <option value="unit">Unit price (per ft / each)</option>
+      <option value="store">Store</option>
+      <option value="name">Name</option>
+    </select>
+    <select id="store" aria-label="Store">
+      <option value="">All stores</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+</div></div>
+<main><div class="wrap" id="view"></div></main>
+<div class="tray" id="tray"><div class="wrap"><span id="tc"></span><button class="clr" id="clr">Clear</button><button class="go" id="go">Compare side by side</button></div></div>
+<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db" id="dbody"></div></dialog>
+
+<script id="raw" type="text/plain">#store hd
+0|1/2-inch x 10 ft. PEX-B Pipe in White|APOLLO|7.96|1000848589
+0|1/2-inch x 25 ft. PEX-B Pipe in White|APOLLO|14.97|1000144871
+0|1/2-inch x 100 ft. PEX-B Pipe in White|APOLLO|38.98|1000144862
+0|1/2-inch x 100 ft. PEX-B Pipe in Blue|APOLLO|38.98|1000677710
+0|1/2-inch x 25 ft. PEX-B Pipe in Blue|APOLLO|14.97|1001013606
+0|1/2-inch x 100 ft. PEX-B Pipe in Red|APOLLO|38.98|1000677711
+1|3/4-inch x 10 ft. PEX-B Pipe in White|APOLLO|8.98|1000850991
+1|3/4-inch x 25 ft. PEX-B Pipe in White|APOLLO|21.98|1000144867
+1|3/4-inch x 100 ft. PEX-B Pipe in White|APOLLO|77.97|1000144860
+1|3/4-inch x 5 ft. PEX-B Pipe in White|APOLLO|5.98|1001013602
+1|3/4-inch x 50 ft. PEX-B Pipe in Red|APOLLO|42.98|1001012294
+1|3/4-inch x 25 ft. PEX-B Pipe in Blue|APOLLO|21.98|1001012297
+2|1/2 in. Brass PEX-B Barb 90-Degree Elbow|APOLLO|2.68|1001012352
+2|1/2 inch Brass Push-to-Connect 90 Degree Elbow|SharkBite Max|11.48|1000792286
+2|1/2-inch Brass PEX-B Barb 90-Degree Elbow (10-Pack)|APOLLO|24.12|1001929127
+2|1/2-inch x 1/2-inch x 1/2-inch Brass PEX-B Barb Tee|APOLLO|3.48|1001012287
+2|90° Elbow Lead Free Brass 1/2 inch PEX Pack of 50|Aqua-Dynamic|57.98|1001712388
+2|1/2 in. Plastic PEX-B Barb 90-Degree Elbow (5-Pack)|APOLLO|9.47|1001012898
+3|1/2-inch Copper PEX Crimp Ring (25-Pack)|APOLLO|10.97|1001012689
+3|PEX Crimp Rings Copper 1/2 inch Pack of 200|Aqua-Dynamic|49.98|1001769533
+3|1/2-inch Stainless Steel PEX Barb Pinch Clamp Ring (10-Pack)|APOLLO|6.48|1001013657
+3|PEX Crimp Rings Copper 1/2 inch Pack of 1000|Aqua-Dynamic|218|1001769535
+4|1/2-inch Solder Brass Full Port Ball Valve Pack of 5|Aqua-Dynamic|31.98|1001815356
+4|1/2-inch Threaded Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|15.98|1000789584
+4|1/2-inch Solder Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|15.97|1000789760
+4|1/2-inch Solder Brass Full Port Ball Valve with Drain Pack of 3|Aqua-Dynamic|20.98|1001815359
+4|1/2 inch Brass Push-to-Connect Ball Valve|SharkBite Max|26.94|1000789731
+4|1/2 in. Brass PEX-B Barb Ball Valve|APOLLO|12.97|1001012670
+4|1/2-inch Compression x 1/2 Compression Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|25.98|1000789580
+5|3/4-inch Solder Brass Full Port Ball Valve with Drain Pack of 3|Aqua-Dynamic|31.98|1001815360
+5|3/4-inch Threaded Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|24.98|1000789583
+5|3/4-inch Solder Forged Brass Full Port Ball Valve Lead Free|Aqua-Dynamic|17.98|1000789759
+5|3/4 in. Brass PEX-B Barb Ball Valve with Drain and Mounting Pad|APOLLO|16.03|1001945733
+5|3/4-inch Solder Brass Full Port Ball Valve Pack of 5|Aqua-Dynamic|53.98|1001815357
+5|3/4-inch Threaded Forged Brass Full Port Ball Valve|Aqua-Dynamic|21.48|1000427713
+6|1/2 inch Brass Push-to-Connect Straight Coupling|SharkBite Max|13.68|1000791803
+6|1/2 inch Brass Push-to-Connect Tee|SharkBite Max|14.98|1000792818
+6|1/2 inch Brass Push-to-Connect End Stop|SharkBite Max|9.98|1000792772
+6|ProLock 1/2 inch Push-to-Connect Plastic Coupling Fitting|SharkBite|7.97|1001833987
+7|Copper Pipe Type M 1/2-inch x 3 Foot Straight Length|Great Lakes Copper|17.94|1000169936
+7|1/2-inch x 12 ft. Straight Length Type L Copper Pipe|Great Lakes Copper|59.97|1000124164
+7|1/2-inch x 12 ft. Copper Type M Straight Pipe|Great Lakes Copper|47.94|1000124160
+7|Copper Pipe Type M 1/2-inch x 6 Foot Straight Length|Great Lakes Copper|36.94|1000124161
+7|Copper Pipe Type L 1/2-inch x 6 Foot Straight Length|Great Lakes Copper|37.78|1000173271
+8|Fitting Copper 90 Degree Elbow 1/2 Inch Copper To Copper|Aqua-Dynamic|1.17|1000116950
+8|Fitting Copper 90 Degree Elbow 1/2 Inch Copper To Copper (25-Pack)|Aqua-Dynamic|19.98|1000818846
+8|Fitting Copper 45 Degree Elbow 1/2 Inch Copper To Copper|Aqua-Dynamic|1.78|1000116941
+8|Drop Ear Elbow 1/2 Inch Female Threaded x 1/2 Inch Solder Brass Lead Free|Aqua-Dynamic|8.72|1000792059
+8|Fitting Copper Coupling 1/2 Inch|Aqua-Dynamic|1.28|1000117461
+9|1-1/2 inch ABS Hub x Hub P-Trap Union Joint|LESSO|7.48|1000116227
+9|1.5-inch ABS Pivoting P-Trap with Cleanout|LESSO|10.97|1000160064
+9|1-1/2 In. ABS P-Trap Less C/O Hub|LESSO|6.68|1000116212
+9|2 In. ABS P-Trap Less C/O Hub|LESSO|11.28|1000116215
+9|1-1/2 inch ABS P-Trap Union Joint & C/O Hub|LESSO|7.98|1000114130
+9|1-1/2" P-Trap with 1-1/4" Reducing Washer, Direct Connection, Plastic|Oatey|16.98|1001848090
+10|118 mL ABS Cement in Yellow|Oatey|8.12|1000118510
+10|236 mL ABS Cement Yellow|Oatey|11.99|1000118513
+10|946 mL ABS Cement Yellow|Oatey|17.98|1000425120
+10|236 mL Cleaner / ABS Handipack|Oatey|20.35|1000820663
+11|Pipe Thread Sealant Tape|Husky|1.48|1000841553
+11|1/2-inch x 520-inch Thread Seal Tape|Orbit|2.22|1000743745
+11|1/2 inch x 480 inch White Tape|Masters|0.98|1000153549
+11|1/2-inch x 480-inch White PTFE Tape High Density (Pack of 10)|Aqua-Dynamic|9.98|1001790088
+11|1/2 inch x 480 inch Yellow T-Tape (gas)|Masters|9.47|1000421129
+12|Toilet Wax Bowl Ring with Sleeve and 2.25-inch Brass Bolts|Oatey|14.48|1000430244
+12|Extension Toilet Wax Ring With Sleeve & 3 Inch Brass Bolts|Oatey|15.78|1000430245
+12|Jumbo Reinforced Flanged Wax Gasket|Oatey|8.24|1000837166
+12|WaxFree Seal Kit|Korky|19.98|1001034712
+12|Toilet Bowl Wax Ring with Flange (3-Pack)|Oatey|8.78|1000837167
+12|Perfect Seal Toilet Wax Ring with Bolts|Danco|21.98|1000798663
+12|Wax Bowl Ring|Pro-Kit|3.28|1000118445
+13|400A Universal Toilet Tank Fill Valve|Fluidmaster|18.98|1000131456
+13|PerforMax Fill Valve|Fluidmaster|25.98|1001617702
+13|400ACN Universal Toilet Fill Valve (3-Pack)|Fluidmaster|44.98|1000667410
+13|Quiet-Fill Platinum Fill Valve|Korky|24.37|1000838066
+13|2-Piece Universal Toilet Repair Kit - Fill Valve and Flapper|Fluidmaster|29.98|1000181462
+13|QuietFill Toilet Fill Valve|Korky|19.98|1001695406
+14|2 inch Universal PerforMAX Toilet Flapper with Microban|Fluidmaster|12.98|1000110879
+14|Ultra Saver Flapper|Korky|16.47|1000838063
+14|Universal 3" Flapper|Fluidmaster|17.98|1001692629
+14|3-inch Universal Toilet Tank Flapper|Korky|27.53|1000839478
+14|Coast Tank Flapper|MOEN|7.98|1000514847
+14|Universal Tank Flapper - 3 Way|MOEN|8.58|1000514856
+15|3/8-inch Comp x 1/2-inch FIP x 16-inch Stainless Steel Faucet Connector|Aqua-Dynamic|5.74|1000777337
+15|3/8-inch Comp x 1/2-inch FIP x 20-inch Stainless Steel Faucet Connector|Aqua-Dynamic|6.68|1000777254
+15|3/8-inch Comp x 1/2-inch FIP x 12-inch Stainless Steel Faucet Connector|Aqua-Dynamic|4.28|1000777253
+15|3/8-inch Comp x 1/2-inch FIP x 30-inch Stainless Steel Faucet Connector|Aqua-Dynamic|10.74|1000777701
+15|3/8-inch Copper x 3/8-inch Comp x 12-inch Stainless Steel Faucet Connector|Aqua-Dynamic|5.94|1000847756
+16|6 ft Braided Stainless Steel Washer Fill Hoses (2-Pack)|Smart Choice|48|1001847523
+16|3/4 x 3/4 x 72-inch Stainless Steel Washing Machine Connector (2-Pack)|Aqua-Dynamic|26.98|1001022670
+16|3/4 x 3/4 x 60-inch Stainless Steel Washing Machine Connector (2-Pack)|Aqua-Dynamic|26.98|1001023502
+16|Washing Machine Filler Hose - 8 ft Rubber|MOEN|29.68|1000514475
+16|Washing Machine Filler Hose - 5 ft Rubber|MOEN|15.36|1000514476
+16|Washing Machine Connector Kit|Flex-Connect|37.15|1000729491
+17|Adler Pull Down Kitchen Faucet in Spot Resist Stainless|MOEN|224|1001512508
+17|Fairbury 2S Single Handle Pull-Down Kitchen Faucet, Polished Chrome|American Standard|128|1001605339
+17|Medina Single Handle Pullout Kitchen Faucet with PowerClean|MOEN|180|1001036960
+17|Nicoli Single-Handle Pull-Down Kitchen Faucet, Stainless|Delta|199|1001936117
+17|Maximillion 1-Handle Pull Down Kitchen Faucet, Chrome|Pfister|149|1001907601
+17|Mali Pull Down Kitchen Faucet in Chrome|MOEN|198|1001625147
+18|1/3 HP Reinforced Thermoplastic Pedestal Sump Pump|Everbilt|129|1000150640
+18|1/2 HP Plastic Sump Pump w/ Tethered Float Switch|Everbilt|249|1000425911
+18|1/3 HP Aluminum Sump Pump w/ Vertical Switch|Everbilt|238|1000143220
+18|1/2 HP Big Combination Sump Pump System with Backup|Basement Watchdog|689|1001050193
+18|1/3 HP Submersible Utility Pump with 25 ft Hose|Everbilt|148|1001931079
+18|1/6 HP Portable Submersible Utility Pump|Everbilt|109|1000668924
+19|39 Gallon (178L) 6 Year 3kW Electric Water Heater|Rheem|679|1000792307
+19|Performance Plus 39 Gallon (178L) 9 Year 3.8kW Electric Water Heater|Rheem|779|1000792899
+19|Performance 50 Gallon (189L) 6 Year 40,000 BTU Natural Gas Water Heater|Rheem|1199|1000792347
+19|Performance Platinum 40 Gallon (151L) 12 Year 40,000 BTU Gas Water Heater|Rheem|1249|1000792346
+19|Performance 50 Gallon (189L) 36,000 BTU Power Vent Gas Water Heater|Rheem|1619|1000792787
+19|Performance Plus 63 Gallon (285L) 9 Year 4.5kW Electric Water Heater|Rheem|999|1000793062
+#store rona
+0|White PEX Tubing 1/2-in x 10-ft|WATERLINE|9.89|15875260
+0|Waterline 1/2-in x 4-ft Blue PEX Tubing|WATERLINE|3.99|15875381
+0|SteamWay Super Flex PEX Pipe 1/2-in x 100-ft - Blue|STEAMWAY|71.99|332087240
+0|Waterline 1/2-in x 4-ft Red PEX Tubing|WATERLINE|3.99|15875409
+1|White PEX Tubing 3/4-in x 10-ft|WATERLINE|11.19|15875261
+1|Waterline 3/4-in x 4-ft White PEX Tubing|WATERLINE|5.39|15875411
+1|SteamWay PEX Pipe 3/4-in x 50-ft - Blue|STEAMWAY|39.5|332087238
+2|Waterline 1/2-in 90-degree PEX Elbow|WATERLINE|2.69|1159190
+2|Waterline 25-Pack 1/2-in PEX Elbows|WATERLINE|33.29|1587124
+2|90° PEX Elbow 1/2 in. (poly-alloy)|BOW|2.19|00305431
+2|0.5-in 90-dg CPVC/PEX Drop Elbow|WATERLINE|8.29|15875225
+2|Pex-Ready 1/2-in x 1/2-in x 1/2-in Tee|PEX-READY|3.69|1159195
+3|0.5-in PEX Crimp Ring (bag)|WATERLINE|44.29|15875218
+3|Waterline CrimpRite Rings PEX Black 1/2-in 10/Pack|WATERLINE|5.39|15875139
+3|0.5-in PEX Crimp Ring (bag)|WATERLINE|39.49|15875249
+3|Waterline 6-Pack 1/2-in PEX Stainless Steel Clamps|WATERLINE|4.99|15875180
+3|PEX Pipe Clamp 1/2" - Box of 50 - Stainless Steel|SURLOK|28.19|15875132
+4|Ball Valve - Forged-Brass Solder Ends - 1/2''|AQUA-DYNAMIC|16.19|01735367
+4|PVC Straight Ball Valve|AQUA-DYNAMIC|6.29|0173123
+4|Ball Valve with Straight Handle - Forged Brass - 1/2''|AQUA-DYNAMIC|15.19|01735352
+4|Waterline 1/2-in Ball Valve with Lever Handle|WATERLINE|27.19|15875302
+5|Ball Valve - Straight Handle - Forged Brass - 3/4" Threaded|AQUA-DYNAMIC|24.19|01735384
+5|Ball Valve with Drain - Forged Brass - 3/4"|AQUA-DYNAMIC|32.99|01735370
+5|Ball Valve - Forged Brass Compression Ends - 3/4"|AQUA-DYNAMIC|30.49|01735366
+5|Ball Valve - Forged-Brass Solder Ends - 3/4''|AQUA-DYNAMIC|23.29|01735382
+5|Waterline PEX 3/4-in Full Port Valve with Lever Handle|WATERLINE|18.19|15875191
+5|Waterline 3/4-in Ball Valve with Lever|WATERLINE|41.49|15875301
+6|AMERICAN VALVE 1/2-in Coupling CPVC Fitting|AMERICAN VALVE|4.79|32105156
+6|PEX Coupling 3/4 x 1/2" Poly-alloy|BOW|2.29|00305459
+6|Black Iron Coupling - 1/2"|AQUA-DYNAMIC|3.49|0173770
+7|M Type Copper Pipe 6-ft x 1/2-in|GREAT LAKES COPPER|34.99|0144015
+7|L-Type Copper Pipe 1/2-in x 6-ft|GREAT LAKES COPPER|37.79|0144013
+8|Bow 90-degree Copper Elbow - 1/2-in|BOW|1.29|00305617
+8|Bow 90-degree 1/2-in Copper Elbow|BOW|2.49|00305557
+8|Bow Copper 90° Elbow - 1/2-inch - 5-Pack|BOW|6.19|00305540
+8|Bow 90-degree Drop Ear Copper Elbow - 1/2-in|BOW|7.69|00305589
+8|Bow 90-degree CF Copper Drop Ear Elbow - 1/2-in|BOW|8.99|00305548
+9|IPEX 1 1/2-in Black ABS DWV P-Trap H x H|IPEX|6.89|00685851
+9|IPEX 1 1/2-in ABS DWV Pivoting P-Trap Union with Cleanout|IPEX|11.59|0081029
+9|IPEX 1.5-in ABS DWV Hub P-Trap with Cleanout/Union|IPEX|8.89|00685856
+9|IPEX 1 1/2-in ABS DWV Pivoting P-Trap Union Hub|IPEX|8.49|00685864
+9|IPEX 1 1/2-in ABS DWV P-Trap with Cleanout H x H|IPEX|9.99|00685853
+10|Oatey Yellow Medium-Bodied ABS Cement - 118 mL|OATEY|9.89|11205254
+10|ABS Cement - Medium-bodied - Yellow - 237 mL|OATEY|13.59|11205255
+10|ABS Cement - Medium Bodied - Yellow - 946 mL|OATEY|19.99|11205257
+10|Oatey ABS Cement and Cleaner Pack|OATEY|23.19|11205283
+11|Waterlines PTFE Tape|OATEY|4.69|1120036
+11|VALU+ Thread Seal Tape 1/2-in x 480-in - White|VALU+|1.09|11205311
+11|Belanger 0.5-in x 40-ft Thread Sealing Tape|BELANGER|1.09|1236365
+11|Oatey 1/2-in x 21.8 ft White Seal Tape|OATEY|3.29|11205236
+12|Oatey Johni-Ring Wax Ring with Sleeve - 3-in or 4-in|OATEY|13.19|11205246
+12|Oatey Hercules Johni-Ring 4-in Reinforced Wax Gasket|OATEY|16.19|11205243
+12|Oatey Johni-Ring Jumbo 4-in Wax Ring|OATEY|9.49|11205244
+12|Oatey Wax Ring with Flange - 3-in or 4-in - 3-Pack|OATEY|8.99|11205289
+12|Oatey Johni-Ring Wax 4-in Wax Gasket|OATEY|3.69|11205242
+13|Fluidmaster 400A Universal Toilet Fill Valve|FLUIDMASTER|19.29|0355007
+13|Fluidmaster 400H Performax Toilet Fill Valve|FLUIDMASTER|30.29|20345016
+13|Korky QuietFill Toilet Valve - Universal|KORKY|25.19|7365001
+13|KOHLER Silent Fill Toilet Valve Kit|KOHLER|35.99|332045134
+13|Fluidmaster 3-Pack Fill Valve|FLUIDMASTER|47.59|20345014
+14|Master Plumber Toilet Flapper - Universal Fit - Rubber|MASTER PLUMBER|9.79|6784094
+14|Master Plumber Toilet Flapper - Chemical Resistant - Rustproof Chain|MASTER PLUMBER|8.99|6784180
+14|Master Plumber Toilet Flapper - Vinyl - 3-in|MASTER PLUMBER|14.19|67845609
+14|Fluidmaster Toilet Tank Flapper - Universal|FLUIDMASTER|16.19|0355022
+14|Korky 3-in Red Rubber Toilet Flapper|KORKY|12.2|30738437
+15|Flexible Connector for Faucet - Stainless Steel|AQUA-DYNAMIC|4.29|0173154
+15|Aqua Dynamic 1/2-in x 3/8-in x 20-in Stainless Faucet Connector|AQUA-DYNAMIC|7.39|0173155
+15|Aqua-Dynamic Faucet Connector - 3/8-in Comp x 1/2-in FIP|AQUA-DYNAMIC|11.49|01735589
+15|Aqua Dynamic 12-in x 1/2-in Stainless Steel Connector|AQUA-DYNAMIC|6.19|0173025
+15|Aqua-Dynamic Braided SS Connector 3/8 x 1/2 x 30-in|AQUA-DYNAMIC|10.79|01735339
+16|Whirlpool Washer Fill Hoses - 4-ft - PEX - Pack of 2|WHIRLPOOL|12.99|30006594
+16|VALU+ Set of 2 PVC Washing Machine Hoses - 72-in|VALU+|21.19|91875000
+16|Aqua Dynamic Stainless Steel Washing Machine Connector Kit|AQUA-DYNAMIC|29.69|01735577
+16|Flexible Washer Connector 3/4" x 60" - Pack of 2|AQUA-DYNAMIC|29.69|01735496
+16|UV Hot and Cold Washing Machine Connection Kit with Elbows|UV|25.99|330656521
+17|MOEN Joric 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|180|15025987
+17|BYH Reach 1-Handle Pull-Down Kitchen Faucet - Brushed Nickel|BYH|68.85|332105015
+17|Cantrio Koncepts Pull-Down Dual-Spray Kitchen Faucet - Brushed Gold|CANTRIO KONCEPTS|125.3|332114800
+17|MOEN Adler 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|159|15025803
+17|MOEN Arlia 1-Handle Pull-Down Kitchen Faucet - Chrome|MOEN|289.99|15025990
+18|Zoeller Pro 1/3-HP Cast Iron Submersible Sump Pump|ZOELLER|394.99|83645003
+18|Burcam Column Sump Pump - 1/3 hp - 115 V|BURCAM|137.99|0668090
+18|Zoeller Pro 1/2-HP Cast Iron Vertical Switch Sump Pump|ZOELLER|384.99|83645006
+18|Zoeller Basement Sentry Battery Backup Combo Sump Pump|ZOELLER|1059.99|83645009
+18|Burcam 1/4-HP Thermoplastic Submersible Sump Pump|BURCAM|181.99|56595021
+#store ct
+0|Waterline Flexible Lightweight PEX Pipe, White, 1/2-in x 50-ft||29.99|waterline-flexible-lightweight-pex-pipe-white-1-2-in-x-50-ft-0631424p
+0|Waterline PEX Plumbing Pipe, Blue, 1/2-in x 100-ft||39.99|waterline-pex-plumbing-pipe-blue-1-2-in-x-100-ft-1-2-cm-x-30-48-m-0632564p
+0|Waterline Flexible Strong PEX Pipe, White, 1/2-in x 100-ft||39.99|waterline-flexible-strong-pex-pipe-white-1-2-in-x-100-ft-0632562p
+0|Waterline Flexible Lightweight PEX Pipe, White, 1/2-in x 4-ft||3.99|waterline-flexible-lightweight-pex-pipe-white-1-2-in-x-4-ft-0631419p
+1|Waterline Flexible Strong PEX Pipe, White, 3/4-in x 10-ft||14.99|waterline-flexible-strong-pex-pipe-white-3-4-in-x-10-ft-0632567p
+1|Waterline PEX Plumbing Pipe, White, 3/4-in x 50-ft||52.99|waterline-pex-plumbing-pipe-white-3-4-in-x-50-ft-1-9-cm-x-15-24-m-0632568p
+1|Waterline Flexible Strong PEX Pipe, White, 3/4-in x 4-ft||6.49|waterline-flexible-strong-pex-pipe-white-3-4-in-x-4-ft-0632565p
+2|Waterline Solid Brass 90-Degree Elbow for PEX Pipes, 1/2-in, 25-pk||32.99|waterline-solid-brass-90-degree-elbow-for-pex-pipes-1-2-in-25-pk-0631411p
+2|Waterline Solid Brass 90-Degree Elbow for PEX Pipes, 1/2-in||2.79|waterline-solid-brass-90-degree-elbow-for-pex-pipes-1-2-in-0631461p
+2|Waterline PEX Poly 90-Degree Elbow, 1/2-in||1.69|waterline-pex-poly-pipe-with-90-degree-elbow-1-2-in-0631786p
+2|Waterline Push N' Connect 90-Degree Elbow, 1/2-in, 4-pk||24.99|waterline-push-n-connect-90-degree-elbow-1-2-in-4-pk-0631924p
+3|Waterline Copper Crimp Ring for PEX Fittings, 1/2-in, 6-pk||3.29|waterline-copper-crimp-ring-for-pex-fittings-1-2-in-6-pk-0632547p
+3|Waterline Copper Crimp Ring for PEX Fittings, 1/2-in, 100-pk||42.99|waterline-copper-crimp-ring-for-pex-fittings-1-2-in-100-pk-0632535p
+3|Waterline Cinch Clamp, for PEX Pipes, 1/2-in, 6-pk||3.99|waterline-cinch-clamp-for-pex-pipes-1-2-in-6-pk-0631403p
+3|Waterline Stainless Steel Clamp for PEX Pipes, 1/2-in, 50-pk||25.99|waterline-stainless-steel-clamp-for-pex-pipes-1-2-in-50-pk-0632537p
+4|Aqua-Dynamic Brass Full Port Ball Valve, Assorted Sizes||14.99|aqua-dynamic-brass-full-port-ball-valve-assorted-sizes-0633770p
+4|Aqua-Dynamic Brass Solder Full Port Ball Valve, Assorted Sizes||15.99|aqua-dynamic-brass-solder-full-port-ball-valve-assorted-sizes-0633775p
+6|Waterline Push N' Connect Straight Coupling, 1/2-in||13.99|waterline-push-n-connect-straight-coupling-1-2-in-0631800p
+6|Waterline Push N' Connect Polybutylene Coupling, 1/2 x 1/2-in||8.49|waterline-push-n-connect-polybutylene-coupling-1-2-x-1-2-in-0632559p
+6|Waterline Push'NConnect EconoPack Coupling Set, 1/2-in, 4-pk||22.99|waterline-push-nconnect-econopack-coupling-set-1-2-in-1-27-cm-4-pk-0631937p
+7|Great Lakes Copper Type M Copper Pipe, 1/2-in x 12-ft||29.93|great-lakes-copper-type-m-thin-wall-copper-pipe-1-2-in-x-12-ft-0631023p
+7|Great Lakes Copper Type M Copper Pipe, 1/2-in x 4-ft||29.99|great-lakes-copper-type-m-copper-pipe-1-2-in-x-4-ft-0631007p
+7|Great Lakes Copper Type L Copper Pipe, 1/2-in x 4-ft||37.99|great-lakes-copper-type-l-copper-pipe-1-2-in-x-4-ft-0631006p
+8|Bow Copper 90-Degree Elbow Pro-Pack, 1/2-in, 40-pk||59.99|bow-copper-90-degree-elbow-fitting-pro-pack-1-2-in-40-pk-0632785p
+8|Bow Copper 90-Degree Drop Ear Elbow to FIP, 1/2-in||8.49|bow-copper-90-degree-elbow-drop-ear-to-female-thread-pipe-1-2-in-0631230p
+8|Bow Copper 90-Degree Elbow, Assorted Sizes||1.69|bow-copper-90-degree-elbow-assorted-sizes-0631212p
+9|Bow ABS P-Trap Without Clean-Out, 1-1/2-in||6.29|bow-abs-p-trap-without-clean-out-for-sewer-and-drainage-fitting-1-1-2-in-0632061p
+9|Bow ABS/DWV Adjustable P-Trap with Clean Out, Assorted Sizes||9.99|bow-abs-dwv-adjustable-p-trap-adapter-with-clean-out-black-assorted-sizes-0632371p
+9|Bow ABS P-Trap Adapter with Clean-Out, 2-in||16.99|bow-abs-p-trap-adapter-with-clean-out-fitting-2-in-0632375p
+10|Oatey Premium Grade ABS Cement, Yellow, 118-mL||7.99|oatey-premium-grade-abs-cement-yellow-118-ml-0630892p
+10|Oatey Premium Grade ABS Cement, Yellow, 237-mL||11.49|oatey-premium-grade-abs-cement-yellow-237-ml-0639950p
+10|Oatey Cleaner/ABS Handy Pack, 118-mL||14.99|oatey-cleaner-abs-handy-pack-118-ml-0630899p
+11|PlumbShop Teflon Thread Seal Tape, 1/2 x 480-in||1.79|plumbshop-plumber-s-teflon-thread-seal-tape-1-2-x-480-in-0630018p
+11|PlumbShop Teflon Thread Seal Tape, 1/2 x 300-in||2.09|plumbshop-plumber-s-teflon-thread-seal-tape-1-2-x-300-in-0630091p
+11|PlumbShop Plumber's Tape, 3/4 x 300-in||2.59|plumbshop-plumber-s-tape-3-4-x-300-in-0630089p
+11|PlumbShop Pipe Thread Dope with PTFE, 1 oz||5.99|plumbshop-pipe-thread-dope-tube-with-ptfe-1oz-1-pk-0630878p
+12|PlumbShop Thick Bowl Wax Gasket with Sleeve||7.99|plumbshop-thick-bowl-wax-gasket-with-sleeve-0630578p
+12|PlumbShop Toilet Wax Ring with Sleeve, 3 or 4-in||2.99|plumbshop-toilet-wax-sealing-ring-with-sleeve-for-3-or-4-in-waste-pipes-0630540p
+12|Korky WaxFREE Toilet Seal & Bolts||19.99|korky-waxfree-toilet-seal-bolts-0632502p
+12|Fluidmaster Better Than Wax Toilet Gasket Kit||15.99|fluildmaster-better-than-wax-toilet-gasket-kit-0630571p
+13|Fluidmaster 400ACP4 Universal Fill Valve||23.99|fluidmaster-400acp4-universal-fill-valve-0630567p
+13|Korky QuietFILL Platinum Fill Valve||23.99|korky-quietfill-platinum-fill-toilet-valve-0630559p
+13|Fluidmaster Performax High Refill Rate Fill Valve||32.99|fluidmaster-performax-high-refill-rate-fill-valve-0635271p
+13|Korky Genuine TOTO Universal Fill Valve||39.99|korky-genuine-toto-universal-fill-valve-0630566p
+14|PlumbShop Toilet Flapper||7.99|plumbshop-toilet-flapper-0632964p
+14|Fluidmaster PerforMAX Adjustable Toilet Flapper, 2-in||15.99|fluildmaster-performax-adjustable-toilet-flapper-2-in-0630570p
+14|Fluidmaster Universal Adjustable Toilet Flapper, 3-in||17.99|fluidmaster-universal-adjustable-toilet-flapper-3-in-diameter-0636353p
+14|PlumbShop Hornet Toilet Flapper, 2-in||10.99|plumbshop-hornet-toilet-flapper-2-in-1-pk-0632998p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 12-in||6.29|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-12-in-0630740p
+15|PlumbShop SS Faucet Connector, 3/8 Comp x 3/8 Comp x 12-in||9.29|plumbshop-stainless-steel-faucet-connector-3-8-in-comp-x-3-8-in-comp-x-12-in-0630849p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 16-in||6.49|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-16-in-0630850p
+15|PlumbShop Braided SS Faucet Connector, 3/8 Comp x 1/2 FIP x 20-in||8.29|plumbshop-braided-stainless-steel-faucet-connector-3-8-in-comp-x-1-2-in-fip-x-20-in-0630741p
+16|Waterline Braided Washing Machine Supply Kit with Elbows, 60-in||29.99|waterline-braided-universal-washing-machine-supply-kit-with-elbow-inlets-60-in-152-4-cm-0630859p
+16|PlumbShop Rubber Washing Machine Hose, 60-in, 2-pk||27.99|plumbshop-rubber-colour-coded-washing-machine-hose-3-8-x-60-in-2-pk-0630781p
+16|PlumbShop Stainless Steel Washing Machine Hose, 48-in||23.99|plumbshop-high-pressure-stainless-steel-washing-machine-hose-48-in-0630777p
+16|PlumbShop PVC Washing Machine Connector, 3/4-in x 6-ft||12.99|plumbshop-high-pressure-pvc-washing-machine-connector-black-3-4-in-x-6-ft-0630751p
+17|Danze Jasper Pull Down Kitchen Faucet, Stainless Steel||99.99|danze-jasper-single-handle-pull-down-kitchen-faucet-stainless-steel-0639841p
+17|Danze Terrazo Pull Down Kitchen Faucet, Stainless Steel||79.99|danze-terrazo-single-handle-pull-down-kitchen-faucet-stainless-steel-0633351p
+17|Pfister Modern Pull-Down Kitchen Faucet, Stainless Steel||269.99|pfister-modern-pull-down-kitchen-faucet-stainless-steel-0636456p
+17|Danze Terrazo Pull Down Kitchen Faucet, Matte Black||89.99|danze-terrazo-1-handle-pull-down-kitchen-faucet-matte-black-0634839p
+18|Mastercraft 1/3-HP Sump Pump with Vertical Switch||199.99|mastercraft-1-3-hp-electric-sump-pump-with-vertical-switch-0623404p
+18|Mastercraft 1/3-HP Cast-Iron Column Sump Pump||149.99|mastercraft-1-3-hpcast-iron-column-electric-sump-pump-0623585p
+18|Mastercraft 1/3-HP Cast-Iron Submersible Sump Pump, Tethered Switch||179.99|mastercraft-1-3-hp-cast-iron-submersible-electric-sump-pump-with-tethered-switch-0623584p
+18|Mastercraft 1/4-HP Submersible Sump Pump||154.99|mastercraft-1-4-hp-submersible-electric-sump-pump-0623579p
+18|Mastercraft 1/5-HP Submersible Utility Pump||79.99|mastercraft-1-5-hp-submersible-electric-utility-pump-0624146p
+19|GSW Top-Entry Electric Water Heater, 3000W, 182 L (40 gal)||699.99|gsw-g650sde-30-top-entry-electric-water-heater-3000w-240v-182-l-metallic-0630338p
+19|GSW Space Saver Electric Water Heater, 3000W, 182 L (40 gal)||599.99|gsw-ss650sde-30-space-saver-electric-water-heater-3000w-240v-182-l-metallic-0631290p
+19|GSW Bottom-Entry Electric Water Heater, 3000W, 182 L (40 gal)||679.99|gsw-g650sdeb-30-3000w-182-l-bottom-entry-electric-water-heater-0630141p
+#store sheret
+0|1/2" Vipert PEX White Pipe (per ft)|CB Supplies|0.47|155790
+0|1/2" AquaPEX White Pipe, 20' length (per ft)|Uponor|0.75|133106
+0|1/2" AquaPEX White Pipe, 300' coil (per ft)|Uponor|0.68|133098
+0|1/2" Vipert PEX Red Pipe (per ft)|CB Supplies|0.47|202969
+0|1/2" Vipert PEX Blue Pipe (per ft)|CB Supplies|0.47|202966
+1|3/4" Vipert PEX White Pipe (per ft)|CB Supplies|0.86|202974
+1|3/4" AquaPEX White Pipe, 20' length (per ft)|Uponor|1.48|133107
+1|3/4" Vipert PEX White Pipe, 100' coil (per ft)|CB Supplies|0.91|202956
+1|3/4" Vipert PEX Blue Pipe (per ft)|CB Supplies|0.91|202968
+2|1/2" PEX Brass 90 Elbow|CB Supplies|2.24|879938
+2|1/2" ProPEX EP 90 Elbow|Uponor|2.79|133192
+2|1/2" PEX Poly-Alloy 90 Elbow|CB Supplies|0.8|156086
+2|1/2" PEX x FPT Brass Drop Ear 90 Elbow|CB Supplies|7.85|879960
+2|1/2" PEX PPSU Cold Expansion 90 Elbow|CB Supplies|2.18|1488542
+3|1/2" PEX Copper Crimp Ring (each)|CB Supplies|0.55|202984
+3|1/2" CrimpRite Ring (each)|Lyn Car|0.44|1206859
+4|1/2" PEX Brass Ball Valve w/ Wing Handle|Kvc|7.56|973962
+4|1/2" PEX-Crimp Brass Mini Ball Valve w/ Wing Handle|M. A. Stewart|9.08|148302
+4|1/2" FIP Brass Ball Valve 600WOG|M. A. Stewart|14.35|2132640
+4|1/2" EZPress PEX Brass Ball Valve 400WOG|M. A. Stewart|15.62|144019
+4|1/2" FPT Brass CSA Gas Valve w/ Lever|M. A. Stewart|11.77|186652
+5|3/4" PEX Brass Ball Valve w/ Wing Handle|Kvc|10.37|973963
+5|3/4" PEX-Crimp Brass Mini Ball Valve w/ Wing Handle|M. A. Stewart|12.74|148304
+5|3/4" FIP Brass Ball Valve 600WOG|M. A. Stewart|21.1|2132641
+5|3/4" FIP Brass Full Port Ball Valve 600WOG|Kvc|17.95|1315305
+5|3/4" EZPress PEX Brass Ball Valve 400WOG|M. A. Stewart|19.51|144020
+6|1/2" x 1/2" SharkBite Max Coupling|Sharkbite|12.8|2697076
+6|1/2" x 1/2" SharkBite Max Slip Coupling|Sharkbite|26.51|2683449
+6|1/2" PB x 1/2" CTS SharkBite Max Transition Coupling|Sharkbite|18.54|2688292
+6|1/2" SharkBite CTS x PVC Sch. 40 Transition Coupling|Sharkbite|15.13|315164
+7|1/2" Type L Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|5.55|149017
+7|1/2" Type M Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|4.22|149007
+7|1/2" Type K Hard Copper Tubing, 12' length (per ft)|Great Lakes Copper|7.9|149049
+8|1/2" Wrot Copper 90 Elbow|CB Supplies|1.59|149101
+8|1/2" Wrot Copper 45 Elbow|CB Supplies|2.27|149125
+8|1/2" Wrot Copper Street 90 Elbow|CB Supplies|2.34|149110
+8|1/2" Cop x FPT Cast Copper Drop Ear 90 Elbow|CB Supplies|6.99|199681
+9|1-1/2" Hub ABS Sol Weld P-Trap|Canplas|5.99|152127
+9|1-1/2" Hub ABS P-Trap w/ Cleanout & Plug|Canplas|7.2|152123
+9|1-1/2" Hub ABS P-Trap w/ Union Connection|Canplas|7.73|152145
+9|1-1/2" Hub ABS P-Trap w/ Union & Cleanout|Canplas|7.88|152148
+10|118 mL ABS Cement Yellow|Schwartz|5.53|1794078
+10|236 mL ABS Cement Yellow|Schwartz|8.4|1794079
+10|473 mL ABS Cement Yellow|Schwartz|16.07|1794080
+10|946 mL ABS Cement Yellow|Schwartz|26.39|1794081
+11|12mm x 12m White Teflon Tape|Lyn Car|1.41|2684730
+11|12mm x 12m Pink Teflon Tape|Lyn Car|2.83|2684731
+11|12mm x 12m Yellow Teflon Gas Tape|Lyn Car|4.55|2684732
+12|Heavy Duty Wax Bowl Ring|OATEY|2.84|136396
+12|Kantleak Heavy Duty Wax Ring with Sleeve|OATEY|3.42|136397
+12|Maxwax Wax Bowl Ring|OATEY|5.6|136398
+12|Wax Free Toilet Seal|Fernco|10.83|142211
+13|Fill Valve|FLUIDMASTER|21.37|945875
+13|Fill Valve with Brass Shank|FLUIDMASTER|32.93|945876
+13|Universal Toilet Fill Valve|FLUIDMASTER|35.41|1016494
+13|KORKY 528 Universal Fill Valve|Korky|23.9|1203743
+13|Universal All-In-One Toilet Repair Kit (Fill Valve + Flapper)|FLUIDMASTER|55.13|1703659
+14|Hornet Universal Long Life Rubber Flapper|Master Plumber|8.54|17303
+14|Hornet 3" Long Life Flapper|Master Plumber|11.12|17079
+14|Universal Toilet Flapper|FLUIDMASTER|28.13|2144603
+14|Replacement Flapper for TOTO 3" Flush Valve|Toto|29.99|266627
+16|60" Flexible Washing Machine Connector 3/4" FHT|FLUIDMASTER|16.5|134987
+16|60" Flexible Washing Machine Connector 3/4" FHT|Lyn Car|21.06|1207959
+16|48" Flexible Washing Machine Connector 3/4" FHT|Lyn Car|20.36|1207958
+16|5' High Pressure Washing Machine Hose|Master Plumber|17.42|17249
+17|Chateau Kitchen Faucet|Moen|138.99|758
+17|Cast Brass Single Lever Kitchen Faucet|Chicago Faucet|374.66|618946
+18|Battery Backup Emergency Sump Pump System|Liberty Pumps|588.75|132534
+19|40 USG Natural Gas Atmospheric 40,000 Btu Water Heater|John Wood|1416.02|197091
+19|48 USG Electric 3000W Water Heater|John Wood|1248.02|197953
+#store robinson
+13|Silent Fill Toilet Valve Kit|Kohler|35.8|silent-fill-toilet-valve-kit
+13|Adjustable Fill Valve Kit|Kohler|37.6|adjustable-fill-valve-kit
+14|Flapper for Two-Piece Toilets with Class Five Technology|Kohler|22.2|flapper-for-two-piece-toilets-with-class-five-technology
+14|Flapper for One-Piece Toilets with Class Five Technology|Kohler|23.1|flapper-for-one-piece-toilets-with-class-five-technology
+14|Shark Fin Toilet Flapper|Kohler|19.85|shark-fin-toilet-flapper
+14|Flapper (Hinge)|Kohler|16.05|flapper-hinge
+17|Azure Pull Down Kitchen Faucet with 1-Jet Spray|Riobel|442|azure-pull-down-kitchen-faucet-with-1-jet-spray
+17|Studio Pull Down Kitchen Faucet|Aquabrass|269|studio-pull-down-kitchen-faucet
+17|Arte H16 Kitchen Faucet with Pull Down Spray|Baril|611|arte-h16-high-single-hole-kitchen-faucet-with-pull-down-spray
+17|Concetto Pull Out Kitchen Faucet, High Spout|Grohe|650|concetto-pull-out-kitchen-faucet-high-spout
+</script>
+<script>
+{
+const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters"];
+const STORES={
+ hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",url:id=>"https://www.homedepot.ca/search?q="+id},
+ rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",url:id=>"https://www.rona.ca/en/search?q="+id},
+ ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
+ sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
+ robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",url:id=>"https://www.robinsonco.ca/products/"+id}
+};
+const STATUS=[
+ ["Home Depot","live","Public prices pulled for the Calgary North Hill store."],
+ ["RONA","live","Public prices pulled for RONA+ Sunridge Way NE, Calgary. A few big-ticket searches (water heaters) return a landing page instead of products."],
+ ["Canadian Tire","live","Public online prices. These can differ slightly from the in-store shelf price."],
+ ["Andrew Sheret","live","Public online catalogue prices. Trade account holders may see lower customer pricing after signing in."],
+ ["BA Robinson / Robinson Supply","live","Their public store (robinsonco.ca) is a lighting and bath showroom catalogue, so it only covers faucets and toilet parts, not rough-in supplies."],
+ ["Wolseley","trade","Wolseley Express needs a trade account to show pricing."],
+ ["EMCO","trade","shop.emco.ca is for existing EMCO customers. New customers apply for credit at a branch."],
+ ["Bartle & Gibson","trade","Online catalogue and pricing are behind an account sign-in."],
+ ["Noble","none","No public online catalogue with prices was found."],
+ ["Amre Supply","none","The site blocks automated visitors with a bot check, so prices can't be collected automatically."],
+ ["Plumbateria","none","Showroom website only, with no online prices (call 403-243-9300)."],
+ ["Kasa Supply","none","Couldn't find a Calgary web store. The Kasa Supply that shows up online is in Surrey, BC."]
+];
+const STOP=new Set("in inch x the and with for of to a pex pipe ft foot each per pack pk".split(" "));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>"$"+(v<10?v.toFixed(2):v.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+// parse data
+const items=[];let store="";
+document.getElementById("raw").textContent.split("\n").forEach(l=>{
+  l=l.trim(); if(!l)return;
+  if(l.startsWith("#store ")){store=l.slice(7);return}
+  const [c,name,brand,price,id]=l.split("|");
+  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store};
+  enrich(it); it.key=items.length; items.push(it);
+});
+function enrich(it){
+  const n=it.name;
+  const m=n.match(/(\d-\d\/\d|\d\s\d\/\d|\d\/\d|\d\.\d|\d)\s*(?:-?\s*(?:in\b|inch|"|''|in\.))/i);
+  it.size=m?m[1].replace(" ","-").replace("1.5","1-1/2").replace("0.5","1/2"):"";
+  let pack=1,pm=n.match(/(?:pack of|box of|pk of)\s*(\d+)|(\d+)\s*-?\s*(?:pack|pk)\b|(\d+)\/pack/i);
+  if(pm)pack=+(pm[1]||pm[2]||pm[3]);
+  const perFt=/per ft/i.test(n);
+  const lm=n.match(/x\s*(\d+)\s*-?\s*(?:ft|foot|')/i)||n.match(/(\d+)\s*(?:-|\s)?(?:foot|ft)\b/i);
+  it.pack=pack;
+  if(perFt){it.unit=it.price;it.ul="/ft";it.note="sold by the foot"}
+  else if(lm&&[0,1,7].includes(it.cat)){it.len=+lm[1];it.unit=it.price/it.len;it.ul="/ft";it.note=it.len+" ft"}
+  else if(pack>1){it.unit=it.price/pack;it.ul="/ea";it.note=pack+" pack"}
+  else{it.unit=it.price;it.ul=""}
+  it.tok=new Set(n.toLowerCase().replace(/[^a-z0-9/ ]/g," ").split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)));
+}
+function sim(a,b){
+  if(a.cat!==b.cat)return -1;
+  let i=0;a.tok.forEach(t=>b.tok.has(t)&&i++);
+  let s=i/(a.tok.size+b.tok.size-i||1);
+  if(a.size&&a.size===b.size)s+=.35;
+  if(a.brand.toLowerCase()===b.brand.toLowerCase())s+=.1;
+  if((a.pack>1)===(b.pack>1))s+=.1;
+  return s;
+}
+const similar=(a,n=8)=>items.filter(b=>b!==a&&b.store!==a.store).map(b=>[sim(a,b),b]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1]);
+
+// state
+const S={v:"freq",fav:new Set(),cat:-1,q:"",sort:"price",store:"",sel:new Set()};
+try{const s=JSON.parse(localStorage.getItem("cpp")||"{}");if(s.sort)S.sort=s.sort;if(s.cat!=null)S.cat=s.cat;(s.fav||[]).forEach(f=>S.fav.add(f))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("cpp",JSON.stringify({sort:S.sort,cat:S.cat,fav:[...S.fav]}))}catch(e){}};
+
+$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CATS.map((c,i)=>`<button class="chip" data-c="${i}">${esc(c)}</button>`)).join("");
+$("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
+$("sort").value=S.sort;
+
+const badge=k=>`<span class="badge" style="--dot:${STORES[k].c}">${esc(STORES[k].n)}</span>`;
+function filtered(){
+  const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return items.filter(it=>(S.cat<0||it.cat===S.cat)&&(!S.store||it.store===S.store)&&q.every(w=>(it.name+" "+it.brand+" "+CATS[it.cat]+" "+STORES[it.store].n).toLowerCase().includes(w)));
+}
+function sorted(a){
+  const f={price:(x,y)=>x.price-y.price,"-price":(x,y)=>y.price-x.price,unit:(x,y)=>x.unit-y.unit,store:(x,y)=>STORES[x.store].n.localeCompare(STORES[y.store].n)||x.price-y.price,name:(x,y)=>x.name.localeCompare(y.name)}[S.sort];
+  return a.slice().sort(f);
+}
+const fk=it=>it.store+":"+it.id;
+const FREQ=[
+ ["1/2\" PEX pipe",0,it=>!/oxy/i.test(it.name)],
+ ["1/2\" PEX crimp rings",3,it=>/crimp|cinch|clamp/i.test(it.name)],
+ ["1/2\" PEX 90° elbow",2,it=>/elbow/i.test(it.name)&&!/drop/i.test(it.name)],
+ ["1/2\" ball valve",4,it=>it.pack===1&&!/gas|pvc/i.test(it.name)],
+ ["3/4\" ball valve",5,it=>it.pack===1],
+ ["1/2\" copper 90° elbow",8,it=>/90/.test(it.name)&&!/drop/i.test(it.name)],
+ ["Thread seal tape",11,it=>it.pack===1&&!/gas|yellow|dope|pink/i.test(it.name)],
+ ["ABS cement",10,it=>/cement/i.test(it.name)&&!/clean/i.test(it.name)],
+ ["Toilet wax ring",12,it=>it.pack===1&&/wax/i.test(it.name)],
+ ["Toilet fill valve",13,it=>it.pack===1&&!/kit|flapper/i.test(it.name)],
+ ["Toilet flapper",14,it=>!/kit/i.test(it.name)],
+ ["Faucet supply line",15,it=>it.pack===1]
+];
+const perStore=(c,f)=>Object.keys(STORES).map(k=>{const xs=items.filter(i=>i.cat===c&&i.store===k&&f(i));return xs.length?xs.reduce((a,x)=>x.unit<a.unit?x:a):null}).filter(Boolean).sort((a,b)=>a.unit-b.unit);
+function card(it,minUnit){
+  const sel=S.sel.has(it.key);
+  return `<article class="item${sel?" sel":""}">
+   <div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div></div>
+   <div><div class="pr">${money(it.price)}</div>${it.ul?`<div class="up">${money(it.unit)}${it.ul}${it.note?" · "+esc(it.note):""}</div>`:""}</div>
+   <div class="ft">${badge(it.store)}${minUnit!=null&&it.unit===minUnit?'<span class="best">Lowest unit price</span>':""}
+    <span class="act"><button data-fav="${it.key}" class="star${S.fav.has(fk(it))?" on":""}" aria-pressed="${S.fav.has(fk(it))}" aria-label="Save to my items"><svg class="i"><use href="#i-star"/></svg></button><button data-sim="${it.key}">Similar</button><button data-sel="${it.key}" class="${sel?"on":""}" aria-pressed="${sel}">${sel?"Added":"Compare"}</button><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener" aria-label="Open at store"><svg class="i"><use href="#i-ext"/></svg></a></span></div>
+  </article>`;
+}
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.v));
+  document.querySelectorAll("#cats .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===S.cat));
+  $("bar").style.display=S.v==="stores"||S.v==="freq"?"none":"";
+  $("sort").style.display=S.v==="browse"?"":"none";
+  const V=$("view");
+  if(S.v==="freq"){
+    $("bar").style.display="none";
+    const mine=items.filter(i=>S.fav.has(fk(i)));
+    V.innerHTML=`<h2 class="sec">Frequently bought</h2><p class="sec">Everyday parts, with the cheapest price we found and how each store stacks up. Tap one to see them side by side.</p>
+    <div class="fq">${FREQ.map(([lab,c,f],n)=>{const r=perStore(c,f);if(!r.length)return"";const b=r[0],max=r[r.length-1].unit;
+      return `<button data-fq="${n}"><b>${esc(lab)}</b><span class="big">${money(b.unit)}<small>${esc(b.ul||"")}</small></span><small>Cheapest at ${esc(STORES[b.store].n)} · ${r.length} store${r.length>1?"s":""}</small><span class="bars">${r.map(x=>`<span style="width:${Math.max(8,x.unit/max*100)}%;background:${STORES[x.store].c}" title="${esc(STORES[x.store].n)}"></span>`).join("")}</span></button>`}).join("")}</div>
+    <h2 class="sec" style="margin-top:26px">My items</h2>
+    ${mine.length?`<div class="grid">${mine.sort((a,b)=>a.cat-b.cat||a.unit-b.unit).map(it=>card(it,null)).join("")}</div>`:`<p class="sec">Tap the star on any product in Browse to keep it here for quick re-ordering. Saved on this device.</p>`}`;
+  }else if(S.v==="browse"){
+    const list=sorted(filtered());
+    $("count").textContent=list.length+" items";
+    const minUnit=S.cat>=0&&list.length?Math.min(...list.filter(x=>x.ul).map(x=>x.unit)):null;
+    V.innerHTML=list.length?`<div class="grid">${list.map(it=>card(it,minUnit)).join("")}</div>`:`<p class="empty">Nothing matches that yet. Try a shorter search like “valve” or pick another category.</p>`;
+  }else if(S.v==="compare"){
+    const cats=S.cat>=0?[S.cat]:CATS.map((_,i)=>i);
+    const all=filtered();
+    $("count").textContent="Cheapest per store";
+    V.innerHTML=cats.map(c=>{
+      const rows=Object.keys(STORES).map(k=>{const xs=all.filter(i=>i.cat===c&&i.store===k);if(!xs.length)return null;const b=xs.reduce((a,x)=>x.unit<a.unit?x:a);return b}).filter(Boolean).sort((a,b)=>a.unit-b.unit);
+      if(!rows.length)return"";
+      const max=Math.max(...rows.map(r=>r.unit));
+      const ul=rows[0].ul;
+      return `<section class="cmp"><h2>${esc(CATS[c])}</h2><p class="sub">Lowest ${ul==="/ft"?"price per foot":ul==="/ea"?"price per piece":"price"} at each store. ${esc(STORES[rows[0].store].n)} is cheapest.</p>
+      ${rows.map((r,i)=>`<div class="brow${i?"":" win"}"><span class="lab">${esc(STORES[r.store].n)}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(6,r.unit/max*100)}%;background:${STORES[r.store].c}33"></span><span class="nm2">${esc(r.name)}</span></span><span class="v">${money(r.unit)}${esc(r.ul||"")}</span></div>`).join("")}</section>`;
+    }).join("")||`<p class="empty">No prices for that search.</p>`;
+  }else{
+    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p></div>`).join("")}</div>
+    <p class="note">${items.length} prices collected on Dec 20, 2026 from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+  }
+  const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
+}
+function openDlg(title,html){$("dt").textContent=title;$("dbody").innerHTML=html;$("dlg").showModal()}
+function sideBySide(list){
+  const min=Math.min(...list.map(x=>x.unit));
+  return `<div class="side">${list.map(it=>`<div>${badge(it.store)}<p style="margin:8px 0 4px;font-weight:600;font-size:14px">${esc(it.name)}</p><div class="pr"${it.unit===min?' style="color:var(--acc)"':""}>${money(it.price)}</div>
+   <dl><dt>Unit</dt><dd>${it.ul?money(it.unit)+it.ul:"—"}</dd><dt>Brand</dt><dd>${esc(it.brand)}</dd><dt>Size</dt><dd>${esc(it.size||"—")}</dd><dt>Pack</dt><dd>${it.pack>1?it.pack:"single"}</dd><dt>Where</dt><dd>${esc(STORES[it.store].where)}</dd></dl>
+   <p style="margin:10px 0 0"><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener">View at store</a></p></div>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;if(t.dataset.fq==null&&t.closest("dialog")&&!t.dataset.sim&&t.id!=="dx")return;
+  if(t.dataset.v){S.v=t.dataset.v;render();return}
+  if(t.dataset.c!=null){S.cat=+t.dataset.c;save();render();return}
+  if(t.dataset.fav!=null){const k=fk(items[+t.dataset.fav]);S.fav.has(k)?S.fav.delete(k):S.fav.add(k);save();render();return}
+  if(t.dataset.fq!=null){const [lab,c,f]=FREQ[+t.dataset.fq];openDlg(lab,`<p style="margin:0 0 10px;font-size:14px;color:var(--mute)">The cheapest matching item at each store, lowest unit price first.</p>`+sideBySide(perStore(c,f)));return}
+  if(t.dataset.sel!=null){const k=+t.dataset.sel;S.sel.has(k)?S.sel.delete(k):S.sel.add(k);render();return}
+  if(t.dataset.sim!=null){const a=items[+t.dataset.sim];const s=similar(a);openDlg("Similar to this",`<p style="margin:0 0 10px;font-size:14px;color:var(--mute)">Closest matches from other stores, picked by size, type and pack size. The orange price is the lowest per unit.</p>`+sideBySide([a,...s]));return}
+});
+$("go").addEventListener("click",()=>openDlg("Side by side",sideBySide([...S.sel].map(k=>items[k]).sort((a,b)=>a.unit-b.unit))));
+$("clr").addEventListener("click",()=>{S.sel.clear();render()});
+$("dx").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("sf").addEventListener("submit",e=>e.preventDefault());
+$("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.v==="stores"))S.v="browse";if(S.q)S.cat=-1;render()});
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
+$("store").addEventListener("change",e=>{S.store=e.target.value;render()});
+addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
+$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 20, 2026`;
+render();
+}
+</script>
+</body>
+</html>

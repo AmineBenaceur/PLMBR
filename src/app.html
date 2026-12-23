@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PLMBR</title>
+<meta name="claude:search" content="PLMBR is a mobile-first price comparison app for plumbing supplies in Calgary. Search or pick a category, sort by store or price, compare unit prices, save frequently bought parts and see similar products from other stores side by side. Bold green block design with orange deal highlights and a bottom tab bar, like a shopping app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ecfdf5,#03140f);--ink:light-dark(#052e22,#e7fbf2);--mute:light-dark(#47605a,#9fbcb2);
+ --card:light-dark(#fff,#0b231b);--line:light-dark(#c6eedb,#173a2e);--soft:light-dark(#d9f7e8,#10352a);
+ --pri:light-dark(#047857,#10b981);--pri-d:light-dark(#064e3b,#052e22);--on-pri:light-dark(#fff,#03140f);
+ --acc:light-dark(#c2410c,#fb923c);--acc-bg:light-dark(#ffedd5,#3b1a08);
+ --shadow:0 1px 2px rgba(5,46,34,.06),0 6px 20px -8px rgba(5,46,34,.18);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,.pr,.big,.logo{font-family:Rubik,system-ui,sans-serif}
+h1,h2,h3{line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a{color:var(--pri)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto}
+header{background:var(--pri-d);color:#ecfdf5;padding:calc(16px + env(safe-area-inset-top)) 16px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-40px;width:260px;height:260px;border-radius:50%;border:38px solid #10b981;opacity:.35}
+header::before{content:"";position:absolute;right:120px;bottom:-70px;width:140px;height:140px;border-radius:50%;background:#ea580c;opacity:.85}
+header .wrap{position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(34px,7vw,50px);letter-spacing:.04em;line-height:1}
+.logo .mk{width:44px;height:44px;border-radius:12px;background:#10b981;display:grid;place-items:center;color:#052e22}
+.logo .mk svg{width:26px;height:26px;stroke-width:2.4}
+.tag{margin:10px 0 16px;font-size:17px;color:#bdf3d9;max-width:36ch}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:0 14px;height:54px;max-width:640px;box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+.search svg{color:#047857}
+.search input{flex:1;border:0;background:transparent;height:100%;font-size:16px;color:#052e22;outline:none}
+.search:focus-within{outline:3px solid #fb923c;outline-offset:2px}
+#meta{margin:12px 0 0;font-size:14px;color:#a7e9c9}
+nav.tabs{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--pri-d);padding:6px;border-radius:20px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+nav.tabs button{height:56px;border:0;border-radius:14px;background:transparent;color:#a7e9c9;display:grid;place-items:center;align-content:center;gap:2px;font-size:12px;font-weight:700;transition:background .2s var(--ease),color .2s var(--ease)}
+nav.tabs button[aria-pressed=true]{background:#10b981;color:#052e22}
+nav.tabs button:hover{color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:700;white-space:nowrap;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.chip:hover{border-color:var(--pri)}
+.chip[aria-pressed=true]{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.row2{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.row2 select{height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;font-weight:600;flex:1 1 150px;max-width:260px}
+.count{font-size:14px;color:var(--mute);margin-left:auto;font-weight:600}
+main{padding:20px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.item{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;border:2px solid transparent;box-shadow:var(--shadow);transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.item:hover{transform:translateY(-2px)}
+.item.sel{border-color:var(--pri)}
+.item .nm{font-weight:700;font-size:15px;line-height:1.3}
+.item .br{font-size:13px;color:var(--mute);margin-top:2px}
+.item .pr{font-weight:800;font-size:26px;text-align:right;line-height:1}
+.item .up{font-size:12px;color:var(--mute);text-align:right;margin-top:4px;font-weight:600}
+.item .ft{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px 4px 8px;border-radius:999px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.best{font-size:12px;font-weight:800;color:var(--acc);background:var(--acc-bg);padding:4px 10px;border-radius:999px}
+.act{margin-left:auto;display:flex;gap:6px}
+.act button,.act a{height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--ink);transition:background .2s var(--ease),border-color .2s var(--ease)}
+.act button:hover,.act a:hover{border-color:var(--pri)}
+.act button.on{background:var(--pri);color:var(--on-pri);border-color:var(--pri)}
+.act button.star{padding:0}
+.act button.star.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.act button.star.on svg{fill:currentColor}
+.act svg.i{width:18px;height:18px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+section.cmp{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+section.cmp h2{font-size:21px}
+section.cmp p.sub{margin:4px 0 10px;color:var(--mute);font-size:14px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.8em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.brow .lab{font-weight:700}
+.brow .track{height:32px;background:var(--soft);border-radius:10px;position:relative;overflow:hidden}
+.brow .fill{height:100%;border-radius:10px}
+.brow .nm2{position:absolute;left:10px;right:10px;top:0;line-height:32px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.brow .v{text-align:right;font-family:Rubik,sans-serif;font-weight:700}
+.brow.win .v{color:var(--acc)}
+.stores{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.st{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.st h3{font-size:19px}
+.st .s{display:inline-block;margin:8px 0 4px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.s.live{background:#d1fae5;color:#065f46}.s.trade{background:#ffedd5;color:#9a3412}.s.none{background:#e2e8f0;color:#334155}
+.st p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:19;width:min(560px,calc(100% - 20px));background:var(--acc);color:#fff;padding:8px 8px 8px 16px;border-radius:16px;display:none;box-shadow:0 12px 30px -10px rgba(0,0,0,.45)}
+.tray.show{display:block}
+.tray .wrap{display:flex;gap:8px;align-items:center;font-weight:700}
+.tray button{height:44px;border-radius:12px;border:0;padding:0 14px;font-weight:800}
+.tray .go{background:#fff;color:#9a3412;margin-left:auto}
+.tray .clr{background:transparent;color:#fff;text-decoration:underline}
+dialog{border:0;border-radius:24px 24px 0 0;padding:0;width:100%;max-width:860px;margin:auto auto 0;max-height:88vh;background:var(--bg);color:var(--ink)}
+@media(min-width:700px){dialog{border-radius:24px;margin:auto}}
+dialog::backdrop{background:rgba(3,20,15,.6)}
+.dh{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--pri-d);color:#ecfdf5;position:sticky;top:0}
+.dh h2{font-size:21px;flex:1}
+.dh button{height:44px;width:44px;border-radius:12px;border:0;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}
+.db{padding:14px 18px 22px;overflow:auto}
+.side{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.side>div{scroll-snap-align:start;background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+.side .pr{font-weight:800;font-size:28px}
+.side dl{margin:8px 0 0;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
+.side dt{color:var(--mute)}.side dd{margin:0;font-weight:700}
+.fq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.fq button{border:0;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
+.fq button:hover{transform:translateY(-3px)}
+.fq button:nth-child(4n+1){background:var(--pri-d);color:#ecfdf5}
+.fq button:nth-child(4n+1) small{color:#a7e9c9}
+.fq b{font-family:Rubik,sans-serif;font-size:17px}
+.fq .big{font-weight:800;font-size:32px;line-height:1.1}
+.fq .big small{font-size:15px;font-weight:600}
+.fq small{color:var(--mute);font-size:13px;font-weight:600}
+.fq .bars{display:grid;gap:4px;margin-top:8px}
+.fq .bars span{display:block;height:7px;border-radius:4px}
+h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);font-size:15px;max-width:60ch}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.item:hover,.fq button:hover{transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 7h9a4 4 0 0 1 4 4v10"/><path d="M3 12h7a1 1 0 0 1 1 1v8"/><path d="M3 5v9M14 21h4"/></symbol>
+ <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+ <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7M10 20v-4h4v4"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></symbol>
+ <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+<header><div class="wrap">
+  <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
+  <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
+  <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
+  <p id="meta">Prices checked Dec 20, 2026</p>
+</div></header>
+<nav class="tabs" aria-label="Views">
+  <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
+  <button data-v="browse" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Browse</button>
+  <button data-v="compare" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-bars"/></svg>Cheapest</button>
+  <button data-v="stores" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-store"/></svg>Stores</button>
+</nav>
+<div class="bar" id="bar"><div class="wrap">
+  <div class="chips" id="cats" role="group" aria-label="Category"></div>
+  <div class="row2">
+    <select id="sort" aria-label="Sort">
+      <option value="price">Price: low to high</option>
+      <option value="-price">Price: high to low</option>
+      <option value="unit">Unit price (per ft / each)</option>
+      <option value="store">Store</option>
+      <option value="name">Name</option>
+    </select>
+    <select id="store" aria-label="Store">
+      <option value="">All stores</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+</div></div>
+<main><div class="wrap" id="view"></div></main>
+<div class="tray" id="tray"><div class="wrap"><span id="tc"></span><button class="clr" id="clr">Clear</button><button class="go" id="go">Compare side by side</button></div></div>
+<dialog id="dlg"><div class="dh"><h2 id="dt"></h2><button id="dx" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div><div class="db" id="dbody"></div></dialog>
+
+<script id="raw" type="text/plain">/*DATA*/</script>
+<script>
+{
+const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters"];
+const STORES={
+ hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",url:id=>"https://www.homedepot.ca/search?q="+id},
+ rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",url:id=>"https://www.rona.ca/en/search?q="+id},
+ ct:{n:"Canadian Tire",c:"#d71920",where:"canadiantire.ca online price",url:id=>"https://www.canadiantire.ca/en/pdp/"+id+".html"},
+ sheret:{n:"Andrew Sheret",c:"#00704a",where:"sheret.com public price",url:id=>"https://www.sheret.com/account/catalog/product/"+id},
+ robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",url:id=>"https://www.robinsonco.ca/products/"+id}
+};
+const STATUS=[
+ ["Home Depot","live","Public prices pulled for the Calgary North Hill store."],
+ ["RONA","live","Public prices pulled for RONA+ Sunridge Way NE, Calgary. A few big-ticket searches (water heaters) return a landing page instead of products."],
+ ["Canadian Tire","live","Public online prices. These can differ slightly from the in-store shelf price."],
+ ["Andrew Sheret","live","Public online catalogue prices. Trade account holders may see lower customer pricing after signing in."],
+ ["BA Robinson / Robinson Supply","live","Their public store (robinsonco.ca) is a lighting and bath showroom catalogue, so it only covers faucets and toilet parts, not rough-in supplies."],
+ ["Wolseley","trade","Wolseley Express needs a trade account to show pricing."],
+ ["EMCO","trade","shop.emco.ca is for existing EMCO customers. New customers apply for credit at a branch."],
+ ["Bartle & Gibson","trade","Online catalogue and pricing are behind an account sign-in."],
+ ["Noble","none","No public online catalogue with prices was found."],
+ ["Amre Supply","none","The site blocks automated visitors with a bot check, so prices can't be collected automatically."],
+ ["Plumbateria","none","Showroom website only, with no online prices (call 403-243-9300)."],
+ ["Kasa Supply","none","Couldn't find a Calgary web store. The Kasa Supply that shows up online is in Surrey, BC."]
+];
+const STOP=new Set("in inch x the and with for of to a pex pipe ft foot each per pack pk".split(" "));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>"$"+(v<10?v.toFixed(2):v.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+// parse data
+const items=[];let store="";
+document.getElementById("raw").textContent.split("\n").forEach(l=>{
+  l=l.trim(); if(!l)return;
+  if(l.startsWith("#store ")){store=l.slice(7);return}
+  const [c,name,brand,price,id]=l.split("|");
+  const it={cat:+c,name,brand:brand||name.split(" ")[0],price:+price,id,store};
+  enrich(it); it.key=items.length; items.push(it);
+});
+function enrich(it){
+  const n=it.name;
+  const m=n.match(/(\d-\d\/\d|\d\s\d\/\d|\d\/\d|\d\.\d|\d)\s*(?:-?\s*(?:in\b|inch|"|''|in\.))/i);
+  it.size=m?m[1].replace(" ","-").replace("1.5","1-1/2").replace("0.5","1/2"):"";
+  let pack=1,pm=n.match(/(?:pack of|box of|pk of)\s*(\d+)|(\d+)\s*-?\s*(?:pack|pk)\b|(\d+)\/pack/i);
+  if(pm)pack=+(pm[1]||pm[2]||pm[3]);
+  const perFt=/per ft/i.test(n);
+  const lm=n.match(/x\s*(\d+)\s*-?\s*(?:ft|foot|')/i)||n.match(/(\d+)\s*(?:-|\s)?(?:foot|ft)\b/i);
+  it.pack=pack;
+  if(perFt){it.unit=it.price;it.ul="/ft";it.note="sold by the foot"}
+  else if(lm&&[0,1,7].includes(it.cat)){it.len=+lm[1];it.unit=it.price/it.len;it.ul="/ft";it.note=it.len+" ft"}
+  else if(pack>1){it.unit=it.price/pack;it.ul="/ea";it.note=pack+" pack"}
+  else{it.unit=it.price;it.ul=""}
+  it.tok=new Set(n.toLowerCase().replace(/[^a-z0-9/ ]/g," ").split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)));
+}
+function sim(a,b){
+  if(a.cat!==b.cat)return -1;
+  let i=0;a.tok.forEach(t=>b.tok.has(t)&&i++);
+  let s=i/(a.tok.size+b.tok.size-i||1);
+  if(a.size&&a.size===b.size)s+=.35;
+  if(a.brand.toLowerCase()===b.brand.toLowerCase())s+=.1;
+  if((a.pack>1)===(b.pack>1))s+=.1;
+  return s;
+}
+const similar=(a,n=8)=>items.filter(b=>b!==a&&b.store!==a.store).map(b=>[sim(a,b),b]).filter(x=>x[0]>0).sort((x,y)=>y[0]-x[0]).slice(0,n).map(x=>x[1]);
+
+// state
+const S={v:"freq",fav:new Set(),cat:-1,q:"",sort:"price",store:"",sel:new Set()};
+try{const s=JSON.parse(localStorage.getItem("cpp")||"{}");if(s.sort)S.sort=s.sort;if(s.cat!=null)S.cat=s.cat;(s.fav||[]).forEach(f=>S.fav.add(f))}catch(e){}
+const $=id=>document.getElementById(id);
+const save=()=>{try{localStorage.setItem("cpp",JSON.stringify({sort:S.sort,cat:S.cat,fav:[...S.fav]}))}catch(e){}};
+
+$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CATS.map((c,i)=>`<button class="chip" data-c="${i}">${esc(c)}</button>`)).join("");
+$("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
+$("sort").value=S.sort;
+
+const badge=k=>`<span class="badge" style="--dot:${STORES[k].c}">${esc(STORES[k].n)}</span>`;
+function filtered(){
+  const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  return items.filter(it=>(S.cat<0||it.cat===S.cat)&&(!S.store||it.store===S.store)&&q.every(w=>(it.name+" "+it.brand+" "+CATS[it.cat]+" "+STORES[it.store].n).toLowerCase().includes(w)));
+}
+function sorted(a){
+  const f={price:(x,y)=>x.price-y.price,"-price":(x,y)=>y.price-x.price,unit:(x,y)=>x.unit-y.unit,store:(x,y)=>STORES[x.store].n.localeCompare(STORES[y.store].n)||x.price-y.price,name:(x,y)=>x.name.localeCompare(y.name)}[S.sort];
+  return a.slice().sort(f);
+}
+const fk=it=>it.store+":"+it.id;
+const FREQ=[
+ ["1/2\" PEX pipe",0,it=>!/oxy/i.test(it.name)],
+ ["1/2\" PEX crimp rings",3,it=>/crimp|cinch|clamp/i.test(it.name)],
+ ["1/2\" PEX 90° elbow",2,it=>/elbow/i.test(it.name)&&!/drop/i.test(it.name)],
+ ["1/2\" ball valve",4,it=>it.pack===1&&!/gas|pvc/i.test(it.name)],
+ ["3/4\" ball valve",5,it=>it.pack===1],
+ ["1/2\" copper 90° elbow",8,it=>/90/.test(it.name)&&!/drop/i.test(it.name)],
+ ["Thread seal tape",11,it=>it.pack===1&&!/gas|yellow|dope|pink/i.test(it.name)],
+ ["ABS cement",10,it=>/cement/i.test(it.name)&&!/clean/i.test(it.name)],
+ ["Toilet wax ring",12,it=>it.pack===1&&/wax/i.test(it.name)],
+ ["Toilet fill valve",13,it=>it.pack===1&&!/kit|flapper/i.test(it.name)],
+ ["Toilet flapper",14,it=>!/kit/i.test(it.name)],
+ ["Faucet supply line",15,it=>it.pack===1]
+];
+const perStore=(c,f)=>Object.keys(STORES).map(k=>{const xs=items.filter(i=>i.cat===c&&i.store===k&&f(i));return xs.length?xs.reduce((a,x)=>x.unit<a.unit?x:a):null}).filter(Boolean).sort((a,b)=>a.unit-b.unit);
+function card(it,minUnit){
+  const sel=S.sel.has(it.key);
+  return `<article class="item${sel?" sel":""}">
+   <div><div class="nm">${esc(it.name)}</div><div class="br">${esc(it.brand)} · ${esc(CATS[it.cat])}</div></div>
+   <div><div class="pr">${money(it.price)}</div>${it.ul?`<div class="up">${money(it.unit)}${it.ul}${it.note?" · "+esc(it.note):""}</div>`:""}</div>
+   <div class="ft">${badge(it.store)}${minUnit!=null&&it.unit===minUnit?'<span class="best">Lowest unit price</span>':""}
+    <span class="act"><button data-fav="${it.key}" class="star${S.fav.has(fk(it))?" on":""}" aria-pressed="${S.fav.has(fk(it))}" aria-label="Save to my items"><svg class="i"><use href="#i-star"/></svg></button><button data-sim="${it.key}">Similar</button><button data-sel="${it.key}" class="${sel?"on":""}" aria-pressed="${sel}">${sel?"Added":"Compare"}</button><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener" aria-label="Open at store"><svg class="i"><use href="#i-ext"/></svg></a></span></div>
+  </article>`;
+}
+function render(){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.v));
+  document.querySelectorAll("#cats .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===S.cat));
+  $("bar").style.display=S.v==="stores"||S.v==="freq"?"none":"";
+  $("sort").style.display=S.v==="browse"?"":"none";
+  const V=$("view");
+  if(S.v==="freq"){
+    $("bar").style.display="none";
+    const mine=items.filter(i=>S.fav.has(fk(i)));
+    V.innerHTML=`<h2 class="sec">Frequently bought</h2><p class="sec">Everyday parts, with the cheapest price we found and how each store stacks up. Tap one to see them side by side.</p>
+    <div class="fq">${FREQ.map(([lab,c,f],n)=>{const r=perStore(c,f);if(!r.length)return"";const b=r[0],max=r[r.length-1].unit;
+      return `<button data-fq="${n}"><b>${esc(lab)}</b><span class="big">${money(b.unit)}<small>${esc(b.ul||"")}</small></span><small>Cheapest at ${esc(STORES[b.store].n)} · ${r.length} store${r.length>1?"s":""}</small><span class="bars">${r.map(x=>`<span style="width:${Math.max(8,x.unit/max*100)}%;background:${STORES[x.store].c}" title="${esc(STORES[x.store].n)}"></span>`).join("")}</span></button>`}).join("")}</div>
+    <h2 class="sec" style="margin-top:26px">My items</h2>
+    ${mine.length?`<div class="grid">${mine.sort((a,b)=>a.cat-b.cat||a.unit-b.unit).map(it=>card(it,null)).join("")}</div>`:`<p class="sec">Tap the star on any product in Browse to keep it here for quick re-ordering. Saved on this device.</p>`}`;
+  }else if(S.v==="browse"){
+    const list=sorted(filtered());
+    $("count").textContent=list.length+" items";
+    const minUnit=S.cat>=0&&list.length?Math.min(...list.filter(x=>x.ul).map(x=>x.unit)):null;
+    V.innerHTML=list.length?`<div class="grid">${list.map(it=>card(it,minUnit)).join("")}</div>`:`<p class="empty">Nothing matches that yet. Try a shorter search like “valve” or pick another category.</p>`;
+  }else if(S.v==="compare"){
+    const cats=S.cat>=0?[S.cat]:CATS.map((_,i)=>i);
+    const all=filtered();
+    $("count").textContent="Cheapest per store";
+    V.innerHTML=cats.map(c=>{
+      const rows=Object.keys(STORES).map(k=>{const xs=all.filter(i=>i.cat===c&&i.store===k);if(!xs.length)return null;const b=xs.reduce((a,x)=>x.unit<a.unit?x:a);return b}).filter(Boolean).sort((a,b)=>a.unit-b.unit);
+      if(!rows.length)return"";
+      const max=Math.max(...rows.map(r=>r.unit));
+      const ul=rows[0].ul;
+      return `<section class="cmp"><h2>${esc(CATS[c])}</h2><p class="sub">Lowest ${ul==="/ft"?"price per foot":ul==="/ea"?"price per piece":"price"} at each store. ${esc(STORES[rows[0].store].n)} is cheapest.</p>
+      ${rows.map((r,i)=>`<div class="brow${i?"":" win"}"><span class="lab">${esc(STORES[r.store].n)}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(6,r.unit/max*100)}%;background:${STORES[r.store].c}33"></span><span class="nm2">${esc(r.name)}</span></span><span class="v">${money(r.unit)}${esc(r.ul||"")}</span></div>`).join("")}</section>`;
+    }).join("")||`<p class="empty">No prices for that search.</p>`;
+  }else{
+    V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p></div>`).join("")}</div>
+    <p class="note">${items.length} prices collected on Dec 20, 2026 from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+  }
+  const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
+}
+function openDlg(title,html){$("dt").textContent=title;$("dbody").innerHTML=html;$("dlg").showModal()}
+function sideBySide(list){
+  const min=Math.min(...list.map(x=>x.unit));
+  return `<div class="side">${list.map(it=>`<div>${badge(it.store)}<p style="margin:8px 0 4px;font-weight:600;font-size:14px">${esc(it.name)}</p><div class="pr"${it.unit===min?' style="color:var(--acc)"':""}>${money(it.price)}</div>
+   <dl><dt>Unit</dt><dd>${it.ul?money(it.unit)+it.ul:"—"}</dd><dt>Brand</dt><dd>${esc(it.brand)}</dd><dt>Size</dt><dd>${esc(it.size||"—")}</dd><dt>Pack</dt><dd>${it.pack>1?it.pack:"single"}</dd><dt>Where</dt><dd>${esc(STORES[it.store].where)}</dd></dl>
+   <p style="margin:10px 0 0"><a href="${esc(STORES[it.store].url(encodeURIComponent(it.id)))}" target="_blank" rel="noopener">View at store</a></p></div>`).join("")}</div>`;
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;if(t.dataset.fq==null&&t.closest("dialog")&&!t.dataset.sim&&t.id!=="dx")return;
+  if(t.dataset.v){S.v=t.dataset.v;render();return}
+  if(t.dataset.c!=null){S.cat=+t.dataset.c;save();render();return}
+  if(t.dataset.fav!=null){const k=fk(items[+t.dataset.fav]);S.fav.has(k)?S.fav.delete(k):S.fav.add(k);save();render();return}
+  if(t.dataset.fq!=null){const [lab,c,f]=FREQ[+t.dataset.fq];openDlg(lab,`<p style="margin:0 0 10px;font-size:14px;color:var(--mute)">The cheapest matching item at each store, lowest unit price first.</p>`+sideBySide(perStore(c,f)));return}
+  if(t.dataset.sel!=null){const k=+t.dataset.sel;S.sel.has(k)?S.sel.delete(k):S.sel.add(k);render();return}
+  if(t.dataset.sim!=null){const a=items[+t.dataset.sim];const s=similar(a);openDlg("Similar to this",`<p style="margin:0 0 10px;font-size:14px;color:var(--mute)">Closest matches from other stores, picked by size, type and pack size. The orange price is the lowest per unit.</p>`+sideBySide([a,...s]));return}
+});
+$("go").addEventListener("click",()=>openDlg("Side by side",sideBySide([...S.sel].map(k=>items[k]).sort((a,b)=>a.unit-b.unit))));
+$("clr").addEventListener("click",()=>{S.sel.clear();render()});
+$("dx").addEventListener("click",()=>$("dlg").close());
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("sf").addEventListener("submit",e=>e.preventDefault());
+$("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.v==="stores"))S.v="browse";if(S.q)S.cat=-1;render()});
+$("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
+$("store").addEventListener("change",e=>{S.store=e.target.value;render()});
+addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
+$("meta").textContent=`${items.length} prices · 5 stores · checked Dec 20, 2026`;
+render();
+}
+</script>
+</body>
+</html>

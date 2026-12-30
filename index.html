@@ -152,7 +152,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
   <div class="logo"><span class="mk"><svg class="i"><use href="#i-pipe"/></svg></span>PLMBR</div>
   <p class="tag">Every Calgary plumbing price, side by side. Find the cheapest part before you drive.</p>
   <form class="search" id="sf" role="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search ball valve, 1/2 pex, wax ring…" autocomplete="off" aria-label="Search products"></form>
-  <p id="meta">Prices checked Dec 29, 2026, 7:50 PM</p>
+  <p id="meta">Prices checked Dec 30, 2026, 5:50 AM</p>
 </div></header>
 <nav class="tabs" aria-label="Views">
   <button data-v="freq" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Frequent</button>
@@ -246,7 +246,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 11|1/2-inch x 480-inch White PTFE Tape High Density (Pack of 10)|Aqua-Dynamic|9.98|1001790088
 11|1/2 inch x 480 inch Yellow T-Tape (gas)|Masters|9.47|1000421129
 12|Toilet Wax Bowl Ring with Sleeve and 2.25-inch Brass Bolts|Oatey|14.48|1000430244
-12|Extension Toilet Wax Ring With Sleeve & 3 Inch Brass Bolts|Oatey|27.97|1000430245
+12|Extension Toilet Wax Ring With Sleeve & 3 Inch Brass Bolts|Oatey|14.97|1000430245
 12|Jumbo Reinforced Flanged Wax Gasket|Oatey|8.24|1000837166
 12|WaxFree Seal Kit|Korky|19.98|1001034712
 12|Toilet Bowl Wax Ring with Flange (3-Pack)|Oatey|12.47|1000837167
@@ -369,7 +369,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 38|Cell Core 1 1/2 inch x 12 ft ABS DWV Pipe|IPEX|22.94|1000120764
 38|Cell Core 2 inch x 12 ft ABS DWV Pipe|IPEX|29.94|1000120775
 38|Cell Core 3 inch x 12 ft ABS DWV Pipe|IPEX|46.97|1000120780
-38|Cell Core 1 1/2 inch x 6 ft ABS DWV Pipe|IPEX|17.48|1000120770
+38|Cell Core 1 1/2 inch x 6 ft ABS DWV Pipe|IPEX|17.98|1000120770
 39|Pipe Insulation Self-Seal 5/8 inch x 1/2 inch wall 6 ft|Tundra|5.48|1001391015
 39|Pipe Insulation Self-Seal 7/8 inch x 1/2 inch wall 6 ft|Tundra|5.78|1001391028
 39|Pipe Insulation Self-Seal 1-1/8 inch x 1/2 inch wall 6 ft|Tundra|5.98|1001959097
@@ -1212,7 +1212,7 @@ function render(){
     }).join("")||`<p class="empty">No prices for that search.</p>`;
   }else{
     V.innerHTML=`<div class="stores">${STATUS.map(([n,s,t])=>`<div class="st"><h3>${esc(n)}</h3><span class="s ${s}">${s==="live"?"Prices included":s==="trade"?"Trade account needed":"No online prices"}</span><p>${esc(t)}</p>${SK[n]?`<div class="item"><div class="loc">${loc(SK[n])}</div></div>`:""}</div>`).join("")}</div>
-    <p class="note">${items.length} prices checked Dec 29, 2026, 7:50 PM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
+    <p class="note">${items.length} prices checked Dec 30, 2026, 5:50 AM from public store websites. Prices change often and exclude GST; confirm at the store before you buy.</p>`;
   }
   const n=S.sel.size;$("tray").classList.toggle("show",n>0);$("tc").textContent=n+" selected";
 }
@@ -1242,7 +1242,7 @@ $("q").addEventListener("input",e=>{S.q=e.target.value;if(S.q&&(S.v==="freq"||S.
 $("sort").addEventListener("change",e=>{S.sort=e.target.value;save();render()});
 $("store").addEventListener("change",e=>{S.store=e.target.value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#view",sorted(filtered()).map(it=>({Item:it.name,Brand:it.brand,Category:CATS[it.cat],Store:STORES[it.store].n,Price:money(it.price),"Unit price":it.ul?money(it.unit)+it.ul:"",Link:STORES[it.store].url(encodeURIComponent(it.id))}))));
-$("meta").textContent=`${items.length} prices · 5 stores · 50 categories · checked Dec 29, 2026, 7:50 PM`;
+$("meta").textContent=`${items.length} prices · 5 stores · 50 categories · checked Dec 30, 2026, 5:50 AM`;
 render();
 }
 </script>

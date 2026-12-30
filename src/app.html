@@ -114,6 +114,10 @@ dialog::backdrop{background:rgba(3,20,15,.6)}
 .side .pr{font-weight:800;font-size:28px}
 .side dl{margin:8px 0 0;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px}
 .side dt{color:var(--mute)}.side dd{margin:0;font-weight:700}
+.big4{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px;margin-bottom:8px}
+.big4 button{border:2px solid var(--line);text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:4px;min-height:44px;transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.big4 button:hover{transform:translateY(-3px);border-color:var(--pri)}
+.big4 b{font-size:17px}.big4 small{color:var(--mute);font-size:13px}
 .fq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
 .fq button{border:0;text-align:left;background:var(--card);color:var(--ink);border-radius:20px;padding:16px;display:grid;gap:4px;box-shadow:var(--shadow);transition:transform .2s var(--ease)}
 .fq button:hover{transform:translateY(-3px)}
@@ -179,7 +183,7 @@ h2.sec{font-size:clamp(24px,4vw,32px)}p.sec{margin:6px 0 16px;color:var(--mute);
 <script id="raw" type="text/plain">/*DATA*/</script>
 <script>
 {
-const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Water heaters","Tankless water heaters","Air conditioners","Furnaces","Boilers","Water softeners","Pressure reducing valves","Expansion tanks","Whole-house water filters","Backflow & check valves","Quarter-turn shut-off valves","Water hammer arresters","Frost-free hose bibs","Shower valves","Toilets","Garbage disposals","Gas flex connectors","Thermostats","Furnace filters","ABS pipe","Pipe insulation","Pipe hangers & straps","Solder","Soldering flux","Propane torches","Pipe cutters","PEX crimp tools","Pipe wrenches","Drain augers & snakes","Plungers","Pipe dope & sealants"];
+const CATS=["1/2\" PEX pipe","3/4\" PEX pipe","1/2\" PEX elbows & tees","1/2\" PEX crimp rings","1/2\" ball valves","3/4\" ball valves","1/2\" push-fit couplings","1/2\" copper pipe","1/2\" copper elbows","1-1/2\" ABS P-traps","ABS cement","Thread seal tape","Toilet wax rings","Toilet fill valves","Toilet flappers","Faucet supply lines","Washing machine hoses","Kitchen faucets","Sump pumps","Hot water tanks","Tankless water heaters","Air conditioners","Furnaces","Boilers","Water softeners","Pressure reducing valves","Expansion tanks","Whole-house water filters","Backflow & check valves","Quarter-turn shut-off valves","Water hammer arresters","Frost-free hose bibs","Shower valves","Toilets","Garbage disposals","Gas flex connectors","Thermostats","Furnace filters","ABS pipe","Pipe insulation","Pipe hangers & straps","Solder","Soldering flux","Propane torches","Pipe cutters","PEX crimp tools","Pipe wrenches","Drain augers & snakes","Plungers","Pipe dope & sealants"];
 const STORES={
  hd:{n:"Home Depot",c:"#f96302",where:"Calgary North Hill store",addr:"1818 16 Ave NW, Calgary T2M 0L8",tel:"403-284-7925",pro:"Pro Desk 403-284-7928",img:id=>"https://images.homedepot.ca/productimages/p_"+id+".jpg",url:id=>"https://www.homedepot.ca/search?q="+id},
  rona:{n:"RONA",c:"#0b4a8b",where:"RONA+ Sunridge Way NE, Calgary",addr:"2909 Sunridge Way NE, Calgary T1Y 7K7",tel:"403-277-0044",img:id=>"https://cdn.rona.ca/images/"+id+"_M.jpg",url:id=>"https://www.rona.ca/en/search?q="+id},
@@ -188,10 +192,10 @@ const STORES={
  robinson:{n:"Robinson (BA Robinson)",c:"#3a3a3a",where:"robinsonco.ca showroom catalogue",addr:"4120 Blackfoot Trail SE, Calgary T2G 4E6",tel:"403-245-8637",url:id=>"https://www.robinsonco.ca/products/"+id}
 };
 const STATUS=[
- ["Home Depot","live","Public prices pulled for the Calgary North Hill store."],
- ["RONA","live","Public prices pulled for RONA+ Sunridge Way NE, Calgary. A few big-ticket searches (water heaters) return a landing page instead of products."],
- ["Canadian Tire","live","Public online prices. These can differ slightly from the in-store shelf price."],
- ["Andrew Sheret","live","Public online catalogue prices. Trade account holders may see lower customer pricing after signing in."],
+ ["Home Depot","live","Public prices pulled for the Calgary North Hill store. Online it lists wall furnaces only, no central furnaces."],
+ ["RONA","live","Public prices pulled for RONA+ Sunridge Way NE, Calgary. Hot water tanks, tankless and boilers included. RONA lists only wall furnaces online, no central furnaces."],
+ ["Canadian Tire","live","Public online prices. These can differ slightly from the in-store shelf price. Sells electric hot water tanks and tankless, but no furnaces or boilers."],
+ ["Andrew Sheret","live","Public online catalogue prices. Trade account holders may see lower customer pricing after signing in. Widest range of hot water tanks, central gas furnaces and boilers."],
  ["BA Robinson / Robinson Supply","live","Their public store (robinsonco.ca) is a lighting and bath showroom catalogue, so it only covers faucets and toilet parts, not rough-in supplies."],
  ["Wolseley","trade","Wolseley Express needs a trade account to show pricing."],
  ["EMCO","trade","shop.emco.ca is for existing EMCO customers. New customers apply for credit at a branch."],
@@ -250,7 +254,10 @@ const $=id=>document.getElementById(id);
 const save=()=>{try{localStorage.setItem("cpp",JSON.stringify({sort:S.sort,cat:S.cat,fav:[...S.fav]}))}catch(e){}};
 
 const HAS=new Set(items.map(i=>i.cat));if(!HAS.has(S.cat))S.cat=-1;
-$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(CATS.map((c,i)=>HAS.has(i)?`<button class="chip" data-c="${i}">${esc(c)}</button>`:"")).join("");
+const ALIAS={19:"water heater hot water tank hwt",20:"on demand instant hot water",22:"furnace forced air heating hvac",23:"boiler hydronic combi heating",21:"ac a/c hvac cooling",26:"thermal tank"};
+const BIG=[[19,"Hot water tanks"],[20,"Tankless water heaters"],[22,"Furnaces"],[23,"Boilers"]];
+const ORDER=BIG.map(b=>b[0]).concat(CATS.map((_,i)=>i).filter(i=>!BIG.some(b=>b[0]===i)));
+$("cats").innerHTML=['<button class="chip" data-c="-1">All</button>'].concat(ORDER.map(i=>HAS.has(i)?`<button class="chip" data-c="${i}">${esc(CATS[i])}</button>`:"")).join("");
 $("store").innerHTML+=Object.entries(STORES).map(([k,s])=>`<option value="${k}">${esc(s.n)}</option>`).join("");
 $("sort").value=S.sort;
 
@@ -259,7 +266,7 @@ const loc=k=>{const s=STORES[k];return `<a href="${maps(s.addr)}" target="_blank
 const badge=k=>`<span class="badge" style="--dot:${STORES[k].c}">${esc(STORES[k].n)}</span>`;
 function filtered(){
   const q=S.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  return items.filter(it=>(S.cat<0||it.cat===S.cat)&&(!S.store||it.store===S.store)&&q.every(w=>(it.name+" "+it.brand+" "+CATS[it.cat]+" "+STORES[it.store].n).toLowerCase().includes(w)));
+  return items.filter(it=>(S.cat<0||it.cat===S.cat)&&(!S.store||it.store===S.store)&&q.every(w=>(it.name+" "+it.brand+" "+CATS[it.cat]+" "+(ALIAS[it.cat]||"")+" "+STORES[it.store].n).toLowerCase().includes(w)));
 }
 function sorted(a){
   const f={price:(x,y)=>x.price-y.price,"-price":(x,y)=>y.price-x.price,unit:(x,y)=>x.unit-y.unit,store:(x,y)=>STORES[x.store].n.localeCompare(STORES[y.store].n)||x.price-y.price,name:(x,y)=>x.name.localeCompare(y.name)}[S.sort];
@@ -300,7 +307,9 @@ function render(){
   if(S.v==="freq"){
     $("bar").style.display="none";
     const mine=items.filter(i=>S.fav.has(fk(i)));
-    V.innerHTML=`<h2 class="sec">Frequently bought</h2><p class="sec">Everyday parts, with the cheapest price we found and how each store stacks up. Tap one to see them side by side.</p>
+    V.innerHTML=`<h2 class="sec">Heating &amp; hot water</h2><p class="sec">Tanks, tankless, furnaces and boilers from every store that sells them online.</p>
+    <div class="big4">${BIG.map(([c,lab])=>{const xs=items.filter(i=>i.cat===c);if(!xs.length)return"";const st=new Set(xs.map(i=>i.store)).size,lo=Math.min(...xs.map(i=>i.price));return `<button data-big="${c}"><b>${esc(lab)}</b><small>From ${money(lo)}</small><small>${xs.length} models · ${st} store${st>1?"s":""}</small></button>`}).join("")}</div>
+    <h2 class="sec" style="margin-top:26px">Frequently bought</h2><p class="sec">Everyday parts, with the cheapest price we found and how each store stacks up. Tap one to see them side by side.</p>
     <div class="fq">${FREQ.map(([lab,c,f],n)=>{const r=perStore(c,f);if(!r.length)return"";const b=r[0],max=r[r.length-1].unit;
       return `<button data-fq="${n}"><b>${esc(lab)}</b><span class="big">${money(b.unit)}<small>${esc(b.ul||"")}</small></span><small>Cheapest at ${esc(STORES[b.store].n)} · ${r.length} store${r.length>1?"s":""}</small><span class="bars">${r.map(x=>`<span style="width:${Math.max(8,x.unit/max*100)}%;background:${STORES[x.store].c}" title="${esc(STORES[x.store].n)}"></span>`).join("")}</span></button>`}).join("")}</div>
     <h2 class="sec" style="margin-top:26px">My items</h2>
@@ -338,6 +347,7 @@ function sideBySide(list){
 document.addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;if(t.dataset.fq==null&&t.closest("dialog")&&!t.dataset.sim&&t.id!=="dx")return;
   if(t.dataset.v){S.v=t.dataset.v;render();return}
+  if(t.dataset.big!=null){S.cat=+t.dataset.big;S.v="browse";S.sort="price";S.q="";const qi=document.querySelector("#q,input[type=search]");if(qi)qi.value="";$("sort").value="price";save();render();scrollTo(0,0);return}
   if(t.dataset.c!=null){S.cat=+t.dataset.c;save();render();return}
   if(t.dataset.fav!=null){const k=fk(items[+t.dataset.fav]);S.fav.has(k)?S.fav.delete(k):S.fav.add(k);save();render();return}
   if(t.dataset.fq!=null){const [lab,c,f]=FREQ[+t.dataset.fq];openDlg(lab,`<p style="margin:0 0 10px;font-size:14px;color:var(--mute)">The cheapest matching item at each store, lowest unit price first.</p>`+sideBySide(perStore(c,f)));return}

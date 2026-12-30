@@ -59,3 +59,12 @@ The price pass (id diff method) covers new categories automatically since they a
 Store addresses/phones are in STORES in src/app.html (HD North Hill, RONA+ Sunridge, CT Pacific Place, Sheret Highfield Cres SE, Robinson Blackfoot Trail SE).
 TODO when convenient: add CT photos for the 68 original CT items (old lines have no img).
 Last artifact version: see memory/plumbing-price-app.md or get_artifact.
+
+## Dec 29: heating & hot water push (Amine: furnaces, tanks, boilers from all sources)
+Category 19 is now labelled "Hot water tanks" (still water heaters). Home view has a "Heating & hot water" row (data-big buttons for 19, 20, 22, 23) and these four chips come first. Search aliases in ALIAS (tank, hvac, hydronic, combi...).
+Added 93 items: HD 16 tanks + 6 wall furnaces, RONA 12 tanks + 3 boilers, Sheret 18 tanks + 17 furnaces + 21 boilers.
+In the price pass, include these search terms so the new ids are re-found (misses keep old price):
+- HD (pageSize=40): "gas water heater", "electric water heater", "hybrid heat pump water heater", "gas furnace", "boiler"
+- RONA: "natural gas water heater 40 gallon", "water heater 50 gallon", "hybrid water heater", "boiler", "combi boiler" ("electric water heater", "gas water heater", "hot water tank" return 0 on RONA)
+- Sheret (size=40): "gas water heater", "electric water heater", "water heater 50", "high efficiency gas furnace", "furnace 96%", "combi boiler", "boiler", "electric boiler"
+Not sold online: CT has no furnaces/boilers; Robinson only has under-sink instant hot tanks (left out); HD/RONA list wall furnaces only.
